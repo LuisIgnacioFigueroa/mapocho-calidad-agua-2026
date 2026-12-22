@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5f33c754267b1215bf35a76a8967732e {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    width: 310px;
+    max-width: calc(100vw - 40px);
+    max-height: 58vh;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid #D5DADC;
+    border-radius: 8px;
+    padding: 16px;
+    z-index: 9999;
+    font-family: Arial;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+">
+    
+    <h3 style="color: #20343C; margin-top: 0;">
+        Calidad de aguas superficiales
+    </h3>
+    
+    <b>Cuenca del río Mapocho</b>
+    
+    <p>3 de diciembre de 2026</p>
+    
+    <p>
+        Selecciona un parámetro en el menú superior
+        y pulsa sobre los puntos de muestreo.
+    </p>
+    
+    <hr>
+    
+    <b>Interpretación de los colores</b>
+    
+    <br><br>
+    
+    <span style="color: #2C6B79; font-size: 20px;">●</span>
+    Igual o inferior a la referencia para riego,
+    o pH dentro del intervalo.
+    
+    <br><br>
+    
+    <span style="color: #B2503B; font-size: 20px;">●</span>
+    Superior a la referencia para riego,
+    o pH fuera del intervalo.
+    
+    <br><br>
+    
+    <span style="color: #59666B; font-size: 20px;">●</span>
+    Manganeso disuelto, sin comparación con la referencia.
+    
+    <hr>
+    
+    <b>Interpretación del tamaño</b>
+    
+    <p>
+        Los círculos químicos representan la magnitud
+        relativa de las concentraciones dentro de cada capa,
+        con un tamaño mínimo para facilitar su selección.
+        El pH utiliza círculos de tamaño fijo.
+    </p>
+    
+    <p>
+        Los tamaños no son comparables entre capas
+        ni representan áreas contaminadas.
+    </p>
+    
+    <hr>
+    
+    <small>
+        * Fracción analítica no especificada:
+        comparación orientativa.
+        <br><br>
+        Las mediciones corresponden a aguas superficiales,
+        no a agua potable.
+        Los colores no representan categorías de toxicidad
+        ni de riesgo sanitario.
+        <br><br>
+        Fuentes: reporte presentado a la SMA,
+        tablas 3 y 6, laboratorio CEA;
+        NCh 1333 para aguas de riego.
+    </small>
+
+</div>
+    
+            <div class="folium-map" id="map_5f33c754267b1215bf35a76a8967732e" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5f33c754267b1215bf35a76a8967732e = L.map(
+                "map_5f33c754267b1215bf35a76a8967732e",
+                {
+                    center: [-33.2982333189715, -70.36157409127092],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_5f33c754267b1215bf35a76a8967732e);
+
+            
+
+        
+    
+            var tile_layer_f7f8806a8a43c842a11a0bb3aa6d953a = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f7f8806a8a43c842a11a0bb3aa6d953a.addTo(map_5f33c754267b1215bf35a76a8967732e);
+        
+    
+            var feature_group_8f35dbc1f9a4feacbf798626f551005b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_b165dd8ea3d4d90ab7ed402e8a139326 = L.circleMarker(
+                [-33.18258280232943, -70.33664971377368],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_8f35dbc1f9a4feacbf798626f551005b);
+        
+    
+        var popup_ed87faefa6cdc2c907837bb1518a3c2b = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_2b2c4fb6e1e567c8dd53d7bcdea98208 = $(`<div id="html_2b2c4fb6e1e567c8dd53d7bcdea98208" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Manganeso total:</b> 174 mg/L<br>                          Referencia para riego: 0.2 mg/L<br>Factor: 870 veces                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_ed87faefa6cdc2c907837bb1518a3c2b.setContent(html_2b2c4fb6e1e567c8dd53d7bcdea98208);
+            
+        
+
+        circle_marker_b165dd8ea3d4d90ab7ed402e8a139326.bindPopup(popup_ed87faefa6cdc2c907837bb1518a3c2b)
+        ;
+
+        
+    
+    
+            circle_marker_b165dd8ea3d4d90ab7ed402e8a139326.bindTooltip(
+                `<div>
+                     Túnel Ortiga: 174 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_47b01dd3cbd0eb981963dd392a7e341d = L.circleMarker(
+                [-33.24919872244658, -70.34491921285304],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.349419742230225, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_8f35dbc1f9a4feacbf798626f551005b);
+        
+    
+        var popup_c229f5899ea203584f4f8b0dc8494af3 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_3d8b350053044c710ba64d53489beba6 = $(`<div id="html_3d8b350053044c710ba64d53489beba6" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Manganeso total:</b> 121 mg/L<br>                          Referencia para riego: 0.2 mg/L<br>Factor: 605 veces                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_c229f5899ea203584f4f8b0dc8494af3.setContent(html_3d8b350053044c710ba64d53489beba6);
+            
+        
+
+        circle_marker_47b01dd3cbd0eb981963dd392a7e341d.bindPopup(popup_c229f5899ea203584f4f8b0dc8494af3)
+        ;
+
+        
+    
+    
+            circle_marker_47b01dd3cbd0eb981963dd392a7e341d.bindTooltip(
+                `<div>
+                     Paso Marchant: 121 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e3e62d7598a1ebacf93fdb8d31c1d4e = L.circleMarker(
+                [-33.340901554142896, -70.36411049871643],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.837479725266727, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_8f35dbc1f9a4feacbf798626f551005b);
+        
+    
+        var popup_935bf34d4cf8f434e16196f90fcaefad = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_ec85af9c7a779916db790d426ef78999 = $(`<div id="html_ec85af9c7a779916db790d426ef78999" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Manganeso total:</b> 48,86 mg/L<br>                          Referencia para riego: 0.2 mg/L<br>Factor: 244 veces                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_935bf34d4cf8f434e16196f90fcaefad.setContent(html_ec85af9c7a779916db790d426ef78999);
+            
+        
+
+        circle_marker_8e3e62d7598a1ebacf93fdb8d31c1d4e.bindPopup(popup_935bf34d4cf8f434e16196f90fcaefad)
+        ;
+
+        
+    
+    
+            circle_marker_8e3e62d7598a1ebacf93fdb8d31c1d4e.bindTooltip(
+                `<div>
+                     San Francisco antes de Yerba Loca: 48,86 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1dfb0c7bda4929ad6d45f811fd8aed6c = L.circleMarker(
+                [-33.3738928171645, -70.39811971217598],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.186546885427674, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_8f35dbc1f9a4feacbf798626f551005b);
+        
+    
+        var popup_5f47f7972a5f50a883b4a5950864340e = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_f4dbc05e4e90f1c950018cc622188ffd = $(`<div id="html_f4dbc05e4e90f1c950018cc622188ffd" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Manganeso total:</b> 18,73 mg/L<br>                          Referencia para riego: 0.2 mg/L<br>Factor: 93.6 veces                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_5f47f7972a5f50a883b4a5950864340e.setContent(html_f4dbc05e4e90f1c950018cc622188ffd);
+            
+        
+
+        circle_marker_1dfb0c7bda4929ad6d45f811fd8aed6c.bindPopup(popup_5f47f7972a5f50a883b4a5950864340e)
+        ;
+
+        
+    
+    
+            circle_marker_1dfb0c7bda4929ad6d45f811fd8aed6c.bindTooltip(
+                `<div>
+                     Mapocho en Los Almendros: 18,73 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7848c0cd8af1b5f2436cc094dd5714b3 = L.circleMarker(
+                [-33.34459069877405, -70.36407131883554],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.6083861218998114, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_8f35dbc1f9a4feacbf798626f551005b);
+        
+    
+        var popup_57386fc31ed9efde2dc29e3a26f69d2a = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_a1937bece5eb086c3de6121a2dd4fd0d = $(`<div id="html_a1937bece5eb086c3de6121a2dd4fd0d" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Manganeso total:</b> 1,51 mg/L<br>                          Referencia para riego: 0.2 mg/L<br>Factor: 7.55 veces                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_57386fc31ed9efde2dc29e3a26f69d2a.setContent(html_a1937bece5eb086c3de6121a2dd4fd0d);
+            
+        
+
+        circle_marker_7848c0cd8af1b5f2436cc094dd5714b3.bindPopup(popup_57386fc31ed9efde2dc29e3a26f69d2a)
+        ;
+
+        
+    
+    
+            circle_marker_7848c0cd8af1b5f2436cc094dd5714b3.bindTooltip(
+                `<div>
+                     Yerba Loca antes de San Francisco: 1,51 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_8f35dbc1f9a4feacbf798626f551005b.addTo(map_5f33c754267b1215bf35a76a8967732e);
+        
+    
+            var feature_group_45747b0ad1a44e20cd5d2f8e0ae2577b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_0703a36ad73842c43d3a1116f56fa3df = L.circleMarker(
+                [-33.18258280232943, -70.33664971377368],
+                {"bubblingMouseEvents": true, "color": "#59666B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#59666B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_45747b0ad1a44e20cd5d2f8e0ae2577b);
+        
+    
+        var popup_e8cb269a5652a990a841fd7cebcc6be2 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_f6fed31d2158f72363f3055e5fb89eed = $(`<div id="html_f6fed31d2158f72363f3055e5fb89eed" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Manganeso disuelto:</b> 165 mg/L<br>                          Fracción disuelta: sin comparación con la referencia en este mapa.                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_e8cb269a5652a990a841fd7cebcc6be2.setContent(html_f6fed31d2158f72363f3055e5fb89eed);
+            
+        
+
+        circle_marker_0703a36ad73842c43d3a1116f56fa3df.bindPopup(popup_e8cb269a5652a990a841fd7cebcc6be2)
+        ;
+
+        
+    
+    
+            circle_marker_0703a36ad73842c43d3a1116f56fa3df.bindTooltip(
+                `<div>
+                     Túnel Ortiga: 165 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce7efb7453589df6c4bf759f2943f7b9 = L.circleMarker(
+                [-33.24919872244658, -70.34491921285304],
+                {"bubblingMouseEvents": true, "color": "#59666B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#59666B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.678656800561722, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_45747b0ad1a44e20cd5d2f8e0ae2577b);
+        
+    
+        var popup_01237ceb637750433e04ddcc315b0935 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_e5766471438a6649ef5438a16f3ddecd = $(`<div id="html_e5766471438a6649ef5438a16f3ddecd" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Manganeso disuelto:</b> 118 mg/L<br>                          Fracción disuelta: sin comparación con la referencia en este mapa.                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_01237ceb637750433e04ddcc315b0935.setContent(html_e5766471438a6649ef5438a16f3ddecd);
+            
+        
+
+        circle_marker_ce7efb7453589df6c4bf759f2943f7b9.bindPopup(popup_01237ceb637750433e04ddcc315b0935)
+        ;
+
+        
+    
+    
+            circle_marker_ce7efb7453589df6c4bf759f2943f7b9.bindTooltip(
+                `<div>
+                     Paso Marchant: 118 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a6977c33e144c3dd9981697ebaf64bc1 = L.circleMarker(
+                [-33.340901554142896, -70.36411049871643],
+                {"bubblingMouseEvents": true, "color": "#59666B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#59666B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.287235243709361, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_45747b0ad1a44e20cd5d2f8e0ae2577b);
+        
+    
+        var popup_31f4ded799d62684d5262f369a1cdf38 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_25a762a8f620763c9602ffe309c13896 = $(`<div id="html_25a762a8f620763c9602ffe309c13896" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Manganeso disuelto:</b> 42,96 mg/L<br>                          Fracción disuelta: sin comparación con la referencia en este mapa.                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_31f4ded799d62684d5262f369a1cdf38.setContent(html_25a762a8f620763c9602ffe309c13896);
+            
+        
+
+        circle_marker_a6977c33e144c3dd9981697ebaf64bc1.bindPopup(popup_31f4ded799d62684d5262f369a1cdf38)
+        ;
+
+        
+    
+    
+            circle_marker_a6977c33e144c3dd9981697ebaf64bc1.bindTooltip(
+                `<div>
+                     San Francisco antes de Yerba Loca: 42,96 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_929fa2a6ae76702ecc63d499d312aba3 = L.circleMarker(
+                [-33.3738928171645, -70.39811971217598],
+                {"bubblingMouseEvents": true, "color": "#59666B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#59666B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.478822102298423, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_45747b0ad1a44e20cd5d2f8e0ae2577b);
+        
+    
+        var popup_f5de36fa4e0ad165e47b1bb8929c1c5e = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_7827a0484796c35e4d39ec938ecdbf80 = $(`<div id="html_7827a0484796c35e4d39ec938ecdbf80" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Manganeso disuelto:</b> 15,13 mg/L<br>                          Fracción disuelta: sin comparación con la referencia en este mapa.                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_f5de36fa4e0ad165e47b1bb8929c1c5e.setContent(html_7827a0484796c35e4d39ec938ecdbf80);
+            
+        
+
+        circle_marker_929fa2a6ae76702ecc63d499d312aba3.bindPopup(popup_f5de36fa4e0ad165e47b1bb8929c1c5e)
+        ;
+
+        
+    
+    
+            circle_marker_929fa2a6ae76702ecc63d499d312aba3.bindTooltip(
+                `<div>
+                     Mapocho en Los Almendros: 15,13 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d4b4b999c5652b3816ed6ee88682ca13 = L.circleMarker(
+                [-33.34459069877405, -70.36407131883554],
+                {"bubblingMouseEvents": true, "color": "#59666B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#59666B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.5, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_45747b0ad1a44e20cd5d2f8e0ae2577b);
+        
+    
+        var popup_840044e7457511902fbd84ec9477ca5c = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_df03e68fd79f09f3f10ee537999acdbe = $(`<div id="html_df03e68fd79f09f3f10ee537999acdbe" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Manganeso disuelto:</b> 0,542 mg/L<br>                          Fracción disuelta: sin comparación con la referencia en este mapa.                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_840044e7457511902fbd84ec9477ca5c.setContent(html_df03e68fd79f09f3f10ee537999acdbe);
+            
+        
+
+        circle_marker_d4b4b999c5652b3816ed6ee88682ca13.bindPopup(popup_840044e7457511902fbd84ec9477ca5c)
+        ;
+
+        
+    
+    
+            circle_marker_d4b4b999c5652b3816ed6ee88682ca13.bindTooltip(
+                `<div>
+                     Yerba Loca antes de San Francisco: 0,542 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_bfbb7f19a5bce34de38b1918f9c78677 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_7f935408685d691057902d731a3978e2 = L.circleMarker(
+                [-33.340901554142896, -70.36411049871643],
+                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_bfbb7f19a5bce34de38b1918f9c78677);
+        
+    
+        var popup_b0394cd27141f0d57d02c6689ad66dc1 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_2de2114735b5b9a3bab5081b7cbc38ce = $(`<div id="html_2de2114735b5b9a3bab5081b7cbc38ce" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Arsénico*:</b> 0,082 mg/L<br>                          Referencia para riego: 0.1 mg/L<br>Factor: 0.82 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_b0394cd27141f0d57d02c6689ad66dc1.setContent(html_2de2114735b5b9a3bab5081b7cbc38ce);
+            
+        
+
+        circle_marker_7f935408685d691057902d731a3978e2.bindPopup(popup_b0394cd27141f0d57d02c6689ad66dc1)
+        ;
+
+        
+    
+    
+            circle_marker_7f935408685d691057902d731a3978e2.bindTooltip(
+                `<div>
+                     San Francisco antes de Yerba Loca: 0,082 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_06ff7939f46262e0e439ecb005cb1ea2 = L.circleMarker(
+                [-33.24919872244658, -70.34491921285304],
+                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.77822194866021, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_bfbb7f19a5bce34de38b1918f9c78677);
+        
+    
+        var popup_b34867f0380130d5c032f8fca55a6592 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_33ce3b52ab806bb6eae29b0b60b6cf9e = $(`<div id="html_33ce3b52ab806bb6eae29b0b60b6cf9e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Arsénico*:</b> 0,075 mg/L<br>                          Referencia para riego: 0.1 mg/L<br>Factor: 0.75 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_b34867f0380130d5c032f8fca55a6592.setContent(html_33ce3b52ab806bb6eae29b0b60b6cf9e);
+            
+        
+
+        circle_marker_06ff7939f46262e0e439ecb005cb1ea2.bindPopup(popup_b34867f0380130d5c032f8fca55a6592)
+        ;
+
+        
+    
+    
+            circle_marker_06ff7939f46262e0e439ecb005cb1ea2.bindTooltip(
+                `<div>
+                     Paso Marchant: 0,075 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2ec9f75fb18bf0e969f47f4c73f51887 = L.circleMarker(
+                [-33.18258280232943, -70.33664971377368],
+                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.75073811433257, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_bfbb7f19a5bce34de38b1918f9c78677);
+        
+    
+        var popup_0ba919e62da75d3f8038b4a076cb63ee = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_f0bcffaba733044f9591e0ec5221977a = $(`<div id="html_f0bcffaba733044f9591e0ec5221977a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Arsénico*:</b> 0,059 mg/L<br>                          Referencia para riego: 0.1 mg/L<br>Factor: 0.59 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_0ba919e62da75d3f8038b4a076cb63ee.setContent(html_f0bcffaba733044f9591e0ec5221977a);
+            
+        
+
+        circle_marker_2ec9f75fb18bf0e969f47f4c73f51887.bindPopup(popup_0ba919e62da75d3f8038b4a076cb63ee)
+        ;
+
+        
+    
+    
+            circle_marker_2ec9f75fb18bf0e969f47f4c73f51887.bindTooltip(
+                `<div>
+                     Túnel Ortiga: 0,059 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2335b3bdd1485bcbf72b6011b373135e = L.circleMarker(
+                [-33.3738928171645, -70.39811971217598],
+                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.297325662673472, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_bfbb7f19a5bce34de38b1918f9c78677);
+        
+    
+        var popup_5efce482d32abfd7f9be40895cb47e5c = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_230be57a8194f6c1c467bbb2916e6dab = $(`<div id="html_230be57a8194f6c1c467bbb2916e6dab" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Arsénico*:</b> 0,052 mg/L<br>                          Referencia para riego: 0.1 mg/L<br>Factor: 0.52 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_5efce482d32abfd7f9be40895cb47e5c.setContent(html_230be57a8194f6c1c467bbb2916e6dab);
+            
+        
+
+        circle_marker_2335b3bdd1485bcbf72b6011b373135e.bindPopup(popup_5efce482d32abfd7f9be40895cb47e5c)
+        ;
+
+        
+    
+    
+            circle_marker_2335b3bdd1485bcbf72b6011b373135e.bindTooltip(
+                `<div>
+                     Mapocho en Los Almendros: 0,052 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea60e3d62658bf282d5807c4233b82f7 = L.circleMarker(
+                [-33.34459069877405, -70.36407131883554],
+                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.478076145554521, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_bfbb7f19a5bce34de38b1918f9c78677);
+        
+    
+        var popup_d3cbfc5c42d5bb8d85ab9e3eecaf784d = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_76d1e00abe34a3957d3bf198289ab751 = $(`<div id="html_76d1e00abe34a3957d3bf198289ab751" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Arsénico*:</b> 0,019 mg/L<br>                          Referencia para riego: 0.1 mg/L<br>Factor: 0.19 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_d3cbfc5c42d5bb8d85ab9e3eecaf784d.setContent(html_76d1e00abe34a3957d3bf198289ab751);
+            
+        
+
+        circle_marker_ea60e3d62658bf282d5807c4233b82f7.bindPopup(popup_d3cbfc5c42d5bb8d85ab9e3eecaf784d)
+        ;
+
+        
+    
+    
+            circle_marker_ea60e3d62658bf282d5807c4233b82f7.bindTooltip(
+                `<div>
+                     Yerba Loca antes de San Francisco: 0,019 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_28627b3f632dc5b8105cb1d27cf9b725 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_cbb44eb38d7a7e314d4011abb18238ed = L.circleMarker(
+                [-33.18258280232943, -70.33664971377368],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_28627b3f632dc5b8105cb1d27cf9b725);
+        
+    
+        var popup_b98533feafe0bd1b5a6806517270fc91 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_180b3d84068abdc1de1889ad3102ac32 = $(`<div id="html_180b3d84068abdc1de1889ad3102ac32" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Cadmio*:</b> 0,238 mg/L<br>                          Referencia para riego: 0.01 mg/L<br>Factor: 23.8 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_b98533feafe0bd1b5a6806517270fc91.setContent(html_180b3d84068abdc1de1889ad3102ac32);
+            
+        
+
+        circle_marker_cbb44eb38d7a7e314d4011abb18238ed.bindPopup(popup_b98533feafe0bd1b5a6806517270fc91)
+        ;
+
+        
+    
+    
+            circle_marker_cbb44eb38d7a7e314d4011abb18238ed.bindTooltip(
+                `<div>
+                     Túnel Ortiga: 0,238 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_72b81e08434f58c24e677665c1948420 = L.circleMarker(
+                [-33.24919872244658, -70.34491921285304],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.941104205701023, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_28627b3f632dc5b8105cb1d27cf9b725);
+        
+    
+        var popup_0286de225eabfa9e37562613f5e19b31 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_7aa7ad55d75d2a24f9320a38985745bb = $(`<div id="html_7aa7ad55d75d2a24f9320a38985745bb" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Cadmio*:</b> 0,174 mg/L<br>                          Referencia para riego: 0.01 mg/L<br>Factor: 17.4 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_0286de225eabfa9e37562613f5e19b31.setContent(html_7aa7ad55d75d2a24f9320a38985745bb);
+            
+        
+
+        circle_marker_72b81e08434f58c24e677665c1948420.bindPopup(popup_0286de225eabfa9e37562613f5e19b31)
+        ;
+
+        
+    
+    
+            circle_marker_72b81e08434f58c24e677665c1948420.bindTooltip(
+                `<div>
+                     Paso Marchant: 0,174 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d95c1c11ab8a64b51d70d0b5d18cd03 = L.circleMarker(
+                [-33.340901554142896, -70.36411049871643],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.612965954050914, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_28627b3f632dc5b8105cb1d27cf9b725);
+        
+    
+        var popup_ca582c55e377e338cd0467c3afcdb0ae = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_f506946de3b5f0e738a994da50dc2e92 = $(`<div id="html_f506946de3b5f0e738a994da50dc2e92" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Cadmio*:</b> 0,074 mg/L<br>                          Referencia para riego: 0.01 mg/L<br>Factor: 7.4 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_ca582c55e377e338cd0467c3afcdb0ae.setContent(html_f506946de3b5f0e738a994da50dc2e92);
+            
+        
+
+        circle_marker_6d95c1c11ab8a64b51d70d0b5d18cd03.bindPopup(popup_ca582c55e377e338cd0467c3afcdb0ae)
+        ;
+
+        
+    
+    
+            circle_marker_6d95c1c11ab8a64b51d70d0b5d18cd03.bindTooltip(
+                `<div>
+                     San Francisco antes de Yerba Loca: 0,074 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ee101ca4520858f8f8cf2758e6a532c1 = L.circleMarker(
+                [-33.3738928171645, -70.39811971217598],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.43086297592051, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_28627b3f632dc5b8105cb1d27cf9b725);
+        
+    
+        var popup_b3130c8e38598d4c673ecaa67cc03495 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_3cbbfb13d9c5dca43011223c501284fe = $(`<div id="html_3cbbfb13d9c5dca43011223c501284fe" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Cadmio*:</b> 0,027 mg/L<br>                          Referencia para riego: 0.01 mg/L<br>Factor: 2.7 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_b3130c8e38598d4c673ecaa67cc03495.setContent(html_3cbbfb13d9c5dca43011223c501284fe);
+            
+        
+
+        circle_marker_ee101ca4520858f8f8cf2758e6a532c1.bindPopup(popup_b3130c8e38598d4c673ecaa67cc03495)
+        ;
+
+        
+    
+    
+            circle_marker_ee101ca4520858f8f8cf2758e6a532c1.bindTooltip(
+                `<div>
+                     Mapocho en Los Almendros: 0,027 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5edc6574bfbfcb638221ae19305ce6b9 = L.circleMarker(
+                [-33.34459069877405, -70.36407131883554],
+                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.9265518759032685, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_28627b3f632dc5b8105cb1d27cf9b725);
+        
+    
+        var popup_40b219a9457623d996fb22af3bebecd9 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_d1aa5ba6cda8f626f557963fc8d082bf = $(`<div id="html_d1aa5ba6cda8f626f557963fc8d082bf" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Cadmio*:</b> 0,0026 mg/L<br>                          Referencia para riego: 0.01 mg/L<br>Factor: 0.26 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_40b219a9457623d996fb22af3bebecd9.setContent(html_d1aa5ba6cda8f626f557963fc8d082bf);
+            
+        
+
+        circle_marker_5edc6574bfbfcb638221ae19305ce6b9.bindPopup(popup_40b219a9457623d996fb22af3bebecd9)
+        ;
+
+        
+    
+    
+            circle_marker_5edc6574bfbfcb638221ae19305ce6b9.bindTooltip(
+                `<div>
+                     Yerba Loca antes de San Francisco: 0,0026 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_9b7406dbd1dac7bdce133aafc559b285 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_f64f97ded5fe47cbd92c8688d96eeffc = L.circleMarker(
+                [-33.18258280232943, -70.33664971377368],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9b7406dbd1dac7bdce133aafc559b285);
+        
+    
+        var popup_e4209fff039f870505a72a99543d64ef = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_fc5745d3a4b2724e4d876ea26410bbae = $(`<div id="html_fc5745d3a4b2724e4d876ea26410bbae" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Cobre*:</b> 107 mg/L<br>                          Referencia para riego: 0.2 mg/L<br>Factor: 535 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_e4209fff039f870505a72a99543d64ef.setContent(html_fc5745d3a4b2724e4d876ea26410bbae);
+            
+        
+
+        circle_marker_f64f97ded5fe47cbd92c8688d96eeffc.bindPopup(popup_e4209fff039f870505a72a99543d64ef)
+        ;
+
+        
+    
+    
+            circle_marker_f64f97ded5fe47cbd92c8688d96eeffc.bindTooltip(
+                `<div>
+                     Túnel Ortiga: 107 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_79dbbce41ebe761876752d6d9826d85c = L.circleMarker(
+                [-33.24919872244658, -70.34491921285304],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.29160131010286, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9b7406dbd1dac7bdce133aafc559b285);
+        
+    
+        var popup_e79a41f6bb01aa88f2d6bae5a8341278 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_f57b1f54c98d84744a9f4922d6164dfd = $(`<div id="html_f57b1f54c98d84744a9f4922d6164dfd" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Cobre*:</b> 74,04 mg/L<br>                          Referencia para riego: 0.2 mg/L<br>Factor: 370 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_e79a41f6bb01aa88f2d6bae5a8341278.setContent(html_f57b1f54c98d84744a9f4922d6164dfd);
+            
+        
+
+        circle_marker_79dbbce41ebe761876752d6d9826d85c.bindPopup(popup_e79a41f6bb01aa88f2d6bae5a8341278)
+        ;
+
+        
+    
+    
+            circle_marker_79dbbce41ebe761876752d6d9826d85c.bindTooltip(
+                `<div>
+                     Paso Marchant: 74,04 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8dda432091f386a55520870391b61c84 = L.circleMarker(
+                [-33.340901554142896, -70.36411049871643],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.514358739658036, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9b7406dbd1dac7bdce133aafc559b285);
+        
+    
+        var popup_aece5bf49390dc92727179cdb8f4d08c = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_ca5f16cd928d2d186a476233b4a72803 = $(`<div id="html_ca5f16cd928d2d186a476233b4a72803" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Cobre*:</b> 32,85 mg/L<br>                          Referencia para riego: 0.2 mg/L<br>Factor: 164 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_aece5bf49390dc92727179cdb8f4d08c.setContent(html_ca5f16cd928d2d186a476233b4a72803);
+            
+        
+
+        circle_marker_8dda432091f386a55520870391b61c84.bindPopup(popup_aece5bf49390dc92727179cdb8f4d08c)
+        ;
+
+        
+    
+    
+            circle_marker_8dda432091f386a55520870391b61c84.bindTooltip(
+                `<div>
+                     San Francisco antes de Yerba Loca: 32,85 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca471f419fdc376f8793280ec7736189 = L.circleMarker(
+                [-33.3738928171645, -70.39811971217598],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.650257853317393, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9b7406dbd1dac7bdce133aafc559b285);
+        
+    
+        var popup_c72bd7ace49b7d89d01644afa8b21707 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_d6790c633db49021aa26b3112d471ef3 = $(`<div id="html_d6790c633db49021aa26b3112d471ef3" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Cobre*:</b> 12,71 mg/L<br>                          Referencia para riego: 0.2 mg/L<br>Factor: 63.6 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_c72bd7ace49b7d89d01644afa8b21707.setContent(html_d6790c633db49021aa26b3112d471ef3);
+            
+        
+
+        circle_marker_ca471f419fdc376f8793280ec7736189.bindPopup(popup_c72bd7ace49b7d89d01644afa8b21707)
+        ;
+
+        
+    
+    
+            circle_marker_ca471f419fdc376f8793280ec7736189.bindTooltip(
+                `<div>
+                     Mapocho en Los Almendros: 12,71 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8180a5c607804785e9dc06b730958173 = L.circleMarker(
+                [-33.34459069877405, -70.36407131883554],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.24880048602117, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9b7406dbd1dac7bdce133aafc559b285);
+        
+    
+        var popup_c53fbfc7c3c5d8d4e252ed3dbe9c73a7 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_323db1a53ad08939480f135745024868 = $(`<div id="html_323db1a53ad08939480f135745024868" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Cobre*:</b> 3,76 mg/L<br>                          Referencia para riego: 0.2 mg/L<br>Factor: 18.8 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_c53fbfc7c3c5d8d4e252ed3dbe9c73a7.setContent(html_323db1a53ad08939480f135745024868);
+            
+        
+
+        circle_marker_8180a5c607804785e9dc06b730958173.bindPopup(popup_c53fbfc7c3c5d8d4e252ed3dbe9c73a7)
+        ;
+
+        
+    
+    
+            circle_marker_8180a5c607804785e9dc06b730958173.bindTooltip(
+                `<div>
+                     Yerba Loca antes de San Francisco: 3,76 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_c2752989ab5b9708b0331a3b2da608e0 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_dd7a369658e1e9b4e3370484966d9f7e = L.circleMarker(
+                [-33.340901554142896, -70.36411049871643],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_c2752989ab5b9708b0331a3b2da608e0);
+        
+    
+        var popup_d35651e4dd11f12ed09bdf7f2666fcec = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_6276b48c1df04285c84d78bb4e1eeff2 = $(`<div id="html_6276b48c1df04285c84d78bb4e1eeff2" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Hierro*:</b> 67,69 mg/L<br>                          Referencia para riego: 5 mg/L<br>Factor: 13.5 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_d35651e4dd11f12ed09bdf7f2666fcec.setContent(html_6276b48c1df04285c84d78bb4e1eeff2);
+            
+        
+
+        circle_marker_dd7a369658e1e9b4e3370484966d9f7e.bindPopup(popup_d35651e4dd11f12ed09bdf7f2666fcec)
+        ;
+
+        
+    
+    
+            circle_marker_dd7a369658e1e9b4e3370484966d9f7e.bindTooltip(
+                `<div>
+                     San Francisco antes de Yerba Loca: 67,69 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9ce4373e0a3a86bbd6273c5bdc624006 = L.circleMarker(
+                [-33.24919872244658, -70.34491921285304],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 25.86033604483134, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_c2752989ab5b9708b0331a3b2da608e0);
+        
+    
+        var popup_713f4bf68aa267c3180099d8c539e63c = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_50be290fcd8022c1bef97577a9b7445e = $(`<div id="html_50be290fcd8022c1bef97577a9b7445e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Hierro*:</b> 57,74 mg/L<br>                          Referencia para riego: 5 mg/L<br>Factor: 11.5 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_713f4bf68aa267c3180099d8c539e63c.setContent(html_50be290fcd8022c1bef97577a9b7445e);
+            
+        
+
+        circle_marker_9ce4373e0a3a86bbd6273c5bdc624006.bindPopup(popup_713f4bf68aa267c3180099d8c539e63c)
+        ;
+
+        
+    
+    
+            circle_marker_9ce4373e0a3a86bbd6273c5bdc624006.bindTooltip(
+                `<div>
+                     Paso Marchant: 57,74 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ab4e0bfc8e62b8034ac09efdf2342d2 = L.circleMarker(
+                [-33.3738928171645, -70.39811971217598],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 25.73012430584448, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_c2752989ab5b9708b0331a3b2da608e0);
+        
+    
+        var popup_ec6da2ae57981ea24c27f5eb6b7c25e3 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_020129929f40e4274e4bf92fcf6d24aa = $(`<div id="html_020129929f40e4274e4bf92fcf6d24aa" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Hierro*:</b> 57,16 mg/L<br>                          Referencia para riego: 5 mg/L<br>Factor: 11.4 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_ec6da2ae57981ea24c27f5eb6b7c25e3.setContent(html_020129929f40e4274e4bf92fcf6d24aa);
+            
+        
+
+        circle_marker_3ab4e0bfc8e62b8034ac09efdf2342d2.bindPopup(popup_ec6da2ae57981ea24c27f5eb6b7c25e3)
+        ;
+
+        
+    
+    
+            circle_marker_3ab4e0bfc8e62b8034ac09efdf2342d2.bindTooltip(
+                `<div>
+                     Mapocho en Los Almendros: 57,16 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e6fd7f7bd55ac5f6150702b1f6d5fb78 = L.circleMarker(
+                [-33.18258280232943, -70.33664971377368],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.905503551219077, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_c2752989ab5b9708b0331a3b2da608e0);
+        
+    
+        var popup_c259a7f416b120fcafb5b74ea32cbb58 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_3de999bdd3cf2d0b0c2092a50c3958e4 = $(`<div id="html_3de999bdd3cf2d0b0c2092a50c3958e4" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Hierro*:</b> 41,43 mg/L<br>                          Referencia para riego: 5 mg/L<br>Factor: 8.29 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_c259a7f416b120fcafb5b74ea32cbb58.setContent(html_3de999bdd3cf2d0b0c2092a50c3958e4);
+            
+        
+
+        circle_marker_e6fd7f7bd55ac5f6150702b1f6d5fb78.bindPopup(popup_c259a7f416b120fcafb5b74ea32cbb58)
+        ;
+
+        
+    
+    
+            circle_marker_e6fd7f7bd55ac5f6150702b1f6d5fb78.bindTooltip(
+                `<div>
+                     Túnel Ortiga: 41,43 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c3ab97d5d24ca6a5ce1aff906f6bd28 = L.circleMarker(
+                [-33.34459069877405, -70.36407131883554],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.915495561429239, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_c2752989ab5b9708b0331a3b2da608e0);
+        
+    
+        var popup_98ca9e3f533e7956dfdea26e2cce15b6 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_d21d2cf173e92c13b3d7f1e420553ed9 = $(`<div id="html_d21d2cf173e92c13b3d7f1e420553ed9" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Hierro*:</b> 21,87 mg/L<br>                          Referencia para riego: 5 mg/L<br>Factor: 4.37 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_98ca9e3f533e7956dfdea26e2cce15b6.setContent(html_d21d2cf173e92c13b3d7f1e420553ed9);
+            
+        
+
+        circle_marker_9c3ab97d5d24ca6a5ce1aff906f6bd28.bindPopup(popup_98ca9e3f533e7956dfdea26e2cce15b6)
+        ;
+
+        
+    
+    
+            circle_marker_9c3ab97d5d24ca6a5ce1aff906f6bd28.bindTooltip(
+                `<div>
+                     Yerba Loca antes de San Francisco: 21,87 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_5f10951675e61bdde87c78c1509b4939 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_fe808a8f85241d9b56d0bc1260f73b29 = L.circleMarker(
+                [-33.24919872244658, -70.34491921285304],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_5f10951675e61bdde87c78c1509b4939);
+        
+    
+        var popup_a9007118e21c82b231f374671920eb5d = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_d26cd64ccb290bf45d972ee5b0fb4d2f = $(`<div id="html_d26cd64ccb290bf45d972ee5b0fb4d2f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Molibdeno*:</b> 0,041 mg/L<br>                          Referencia para riego: 0.01 mg/L<br>Factor: 4.1 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_a9007118e21c82b231f374671920eb5d.setContent(html_d26cd64ccb290bf45d972ee5b0fb4d2f);
+            
+        
+
+        circle_marker_fe808a8f85241d9b56d0bc1260f73b29.bindPopup(popup_a9007118e21c82b231f374671920eb5d)
+        ;
+
+        
+    
+    
+            circle_marker_fe808a8f85241d9b56d0bc1260f73b29.bindTooltip(
+                `<div>
+                     Paso Marchant: 0,041 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c3ba8a39d83e217f488e7116de38a14b = L.circleMarker(
+                [-33.34459069877405, -70.36407131883554],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 27.656428706188507, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_5f10951675e61bdde87c78c1509b4939);
+        
+    
+        var popup_2c4bae0276af5d34e6948626402e6d24 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_2ed041447c3738a47660ab72460f949a = $(`<div id="html_2ed041447c3738a47660ab72460f949a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Molibdeno*:</b> 0,04 mg/L<br>                          Referencia para riego: 0.01 mg/L<br>Factor: 4 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_2c4bae0276af5d34e6948626402e6d24.setContent(html_2ed041447c3738a47660ab72460f949a);
+            
+        
+
+        circle_marker_c3ba8a39d83e217f488e7116de38a14b.bindPopup(popup_2c4bae0276af5d34e6948626402e6d24)
+        ;
+
+        
+    
+    
+            circle_marker_c3ba8a39d83e217f488e7116de38a14b.bindTooltip(
+                `<div>
+                     Yerba Loca antes de San Francisco: 0,04 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a8ea82899146e013345679b2ceed34c2 = L.circleMarker(
+                [-33.18258280232943, -70.33664971377368],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 27.3085352511074, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_5f10951675e61bdde87c78c1509b4939);
+        
+    
+        var popup_986d8e425619085af0219044479424ee = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_e549991a8c8b6182ea9673168e359fc7 = $(`<div id="html_e549991a8c8b6182ea9673168e359fc7" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Molibdeno*:</b> 0,039 mg/L<br>                          Referencia para riego: 0.01 mg/L<br>Factor: 3.9 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_986d8e425619085af0219044479424ee.setContent(html_e549991a8c8b6182ea9673168e359fc7);
+            
+        
+
+        circle_marker_a8ea82899146e013345679b2ceed34c2.bindPopup(popup_986d8e425619085af0219044479424ee)
+        ;
+
+        
+    
+    
+            circle_marker_a8ea82899146e013345679b2ceed34c2.bindTooltip(
+                `<div>
+                     Túnel Ortiga: 0,039 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_13e9bcb1432d4f247e03d562465c4c87 = L.circleMarker(
+                [-33.340901554142896, -70.36411049871643],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.956152291109042, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_5f10951675e61bdde87c78c1509b4939);
+        
+    
+        var popup_8c010a03a90d7ec1ff8aeb246b9da48a = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_a4124ad624b1a312ab86573b2b72005a = $(`<div id="html_a4124ad624b1a312ab86573b2b72005a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Molibdeno*:</b> 0,038 mg/L<br>                          Referencia para riego: 0.01 mg/L<br>Factor: 3.8 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_8c010a03a90d7ec1ff8aeb246b9da48a.setContent(html_a4124ad624b1a312ab86573b2b72005a);
+            
+        
+
+        circle_marker_13e9bcb1432d4f247e03d562465c4c87.bindPopup(popup_8c010a03a90d7ec1ff8aeb246b9da48a)
+        ;
+
+        
+    
+    
+            circle_marker_13e9bcb1432d4f247e03d562465c4c87.bindTooltip(
+                `<div>
+                     San Francisco antes de Yerba Loca: 0,038 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9f3be0ce72d022b6bfb0b8c1ab748f5 = L.circleMarker(
+                [-33.3738928171645, -70.39811971217598],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.03898639177531, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_5f10951675e61bdde87c78c1509b4939);
+        
+    
+        var popup_6258af276259084fc347a6488cdf2540 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_90e26ed8207c990280d390ae6962d56c = $(`<div id="html_90e26ed8207c990280d390ae6962d56c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>Molibdeno*:</b> 0,021 mg/L<br>                          Referencia para riego: 0.01 mg/L<br>Factor: 2.1 veces<br><i>Comparación orientativa: fracción no especificada.</i>                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_6258af276259084fc347a6488cdf2540.setContent(html_90e26ed8207c990280d390ae6962d56c);
+            
+        
+
+        circle_marker_a9f3be0ce72d022b6bfb0b8c1ab748f5.bindPopup(popup_6258af276259084fc347a6488cdf2540)
+        ;
+
+        
+    
+    
+            circle_marker_a9f3be0ce72d022b6bfb0b8c1ab748f5.bindTooltip(
+                `<div>
+                     Mapocho en Los Almendros: 0,021 mg/L
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_5ccb60e3cf9b4b1748b69422704df4df = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_de17761f9f8981a24d7d1c33f774bf0c = L.circleMarker(
+                [-33.34459069877405, -70.36407131883554],
+                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_5ccb60e3cf9b4b1748b69422704df4df);
+        
+    
+        var popup_5efea69ef53ece2215d7c9dfd416cc80 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_8a57bfabbc284cd0bc70d260bd0d0e7a = $(`<div id="html_8a57bfabbc284cd0bc70d260bd0d0e7a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>pH:</b> 5,965 <br>                          Referencia para riego: pH 5,5–9,0                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_5efea69ef53ece2215d7c9dfd416cc80.setContent(html_8a57bfabbc284cd0bc70d260bd0d0e7a);
+            
+        
+
+        circle_marker_de17761f9f8981a24d7d1c33f774bf0c.bindPopup(popup_5efea69ef53ece2215d7c9dfd416cc80)
+        ;
+
+        
+    
+    
+            circle_marker_de17761f9f8981a24d7d1c33f774bf0c.bindTooltip(
+                `<div>
+                     Yerba Loca antes de San Francisco: 5,965 
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c56547bcad0f81447b67cfaab435904d = L.circleMarker(
+                [-33.3738928171645, -70.39811971217598],
+                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_5ccb60e3cf9b4b1748b69422704df4df);
+        
+    
+        var popup_7239334d1534d49528aeff353a181698 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_2595d7d7d7892b39d78ecac75560f763 = $(`<div id="html_2595d7d7d7892b39d78ecac75560f763" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>pH:</b> 5,594 <br>                          Referencia para riego: pH 5,5–9,0                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_7239334d1534d49528aeff353a181698.setContent(html_2595d7d7d7892b39d78ecac75560f763);
+            
+        
+
+        circle_marker_c56547bcad0f81447b67cfaab435904d.bindPopup(popup_7239334d1534d49528aeff353a181698)
+        ;
+
+        
+    
+    
+            circle_marker_c56547bcad0f81447b67cfaab435904d.bindTooltip(
+                `<div>
+                     Mapocho en Los Almendros: 5,594 
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4bb0821315112410b46b00fb6a8728eb = L.circleMarker(
+                [-33.24919872244658, -70.34491921285304],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_5ccb60e3cf9b4b1748b69422704df4df);
+        
+    
+        var popup_7576451193270ec389a5b8fe6c36c122 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_3c082202397055834089330fa707de31 = $(`<div id="html_3c082202397055834089330fa707de31" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>pH:</b> 5,421 <br>                          Referencia para riego: pH 5,5–9,0                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_7576451193270ec389a5b8fe6c36c122.setContent(html_3c082202397055834089330fa707de31);
+            
+        
+
+        circle_marker_4bb0821315112410b46b00fb6a8728eb.bindPopup(popup_7576451193270ec389a5b8fe6c36c122)
+        ;
+
+        
+    
+    
+            circle_marker_4bb0821315112410b46b00fb6a8728eb.bindTooltip(
+                `<div>
+                     Paso Marchant: 5,421 
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6c7dd2f4b17e4caa43c9fe9c45b031ea = L.circleMarker(
+                [-33.18258280232943, -70.33664971377368],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_5ccb60e3cf9b4b1748b69422704df4df);
+        
+    
+        var popup_db905831d520278730ddd4fa7006106f = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_d76d9b03a444c8cf44fe4f6a61d8f272 = $(`<div id="html_d76d9b03a444c8cf44fe4f6a61d8f272" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>pH:</b> 5,333 <br>                          Referencia para riego: pH 5,5–9,0                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_db905831d520278730ddd4fa7006106f.setContent(html_d76d9b03a444c8cf44fe4f6a61d8f272);
+            
+        
+
+        circle_marker_6c7dd2f4b17e4caa43c9fe9c45b031ea.bindPopup(popup_db905831d520278730ddd4fa7006106f)
+        ;
+
+        
+    
+    
+            circle_marker_6c7dd2f4b17e4caa43c9fe9c45b031ea.bindTooltip(
+                `<div>
+                     Túnel Ortiga: 5,333 
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c801911985836de2d9e451cc14ae3db = L.circleMarker(
+                [-33.340901554142896, -70.36411049871643],
+                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_5ccb60e3cf9b4b1748b69422704df4df);
+        
+    
+        var popup_166d00ab384a4f538a5b6534944ba9c4 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_8d85908ef6e3c251756328b70fc9229c = $(`<div id="html_8d85908ef6e3c251756328b70fc9229c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>                          <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>                          <hr>                          <b>pH:</b> 4,672 <br>                          Referencia para riego: pH 5,5–9,0                          <hr>                          <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
+                popup_166d00ab384a4f538a5b6534944ba9c4.setContent(html_8d85908ef6e3c251756328b70fc9229c);
+            
+        
+
+        circle_marker_5c801911985836de2d9e451cc14ae3db.bindPopup(popup_166d00ab384a4f538a5b6534944ba9c4)
+        ;
+
+        
+    
+    
+            circle_marker_5c801911985836de2d9e451cc14ae3db.bindTooltip(
+                `<div>
+                     San Francisco antes de Yerba Loca: 4,672 
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_da89d18287eae557e7592e9788508634_layers = {
+                base_layers : {
+                    "Manganeso total" : feature_group_8f35dbc1f9a4feacbf798626f551005b,
+                    "Manganeso disuelto" : feature_group_45747b0ad1a44e20cd5d2f8e0ae2577b,
+                    "Ars\u00e9nico*" : feature_group_bfbb7f19a5bce34de38b1918f9c78677,
+                    "Cadmio*" : feature_group_28627b3f632dc5b8105cb1d27cf9b725,
+                    "Cobre*" : feature_group_9b7406dbd1dac7bdce133aafc559b285,
+                    "Hierro*" : feature_group_c2752989ab5b9708b0331a3b2da608e0,
+                    "Molibdeno*" : feature_group_5f10951675e61bdde87c78c1509b4939,
+                    "pH" : feature_group_5ccb60e3cf9b4b1748b69422704df4df,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_da89d18287eae557e7592e9788508634 = L.control.layers(
+                layer_control_da89d18287eae557e7592e9788508634_layers.base_layers,
+                layer_control_da89d18287eae557e7592e9788508634_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_5f33c754267b1215bf35a76a8967732e);
+
+        
+    
+            map_5f33c754267b1215bf35a76a8967732e.fitBounds(
+                [[-33.18258280232943, -70.33664971377368], [-33.24919872244658, -70.34491921285304], [-33.340901554142896, -70.36411049871643], [-33.34459069877405, -70.36407131883554], [-33.3738928171645, -70.39811971217598]],
+                {"padding": [40, 40]}
+            );
+        
+</script>
+</html>

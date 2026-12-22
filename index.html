@@ -16,7 +16,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_7ccaee0f32da37f0b7232811e1bcdd0f {
+                #map_65b1ff0083aec76e5b59f5cc063c8885 {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -258,186 +258,226 @@
 <body>
     
     
-<style>
+            <div class="folium-map" id="map_65b1ff0083aec76e5b59f5cc063c8885" ></div>
+        
+    
 
-#panel-mapa {
+<style>
+#panel-campanas {
     position: fixed;
-    bottom: 30px;
+    top: 15px;
     right: 15px;
-    width: 310px;
-    max-height: 55vh;
+    width: 365px;
+    max-height: 90vh;
     overflow-y: auto;
-    background-color: white;
-    border: 1px solid #D5DADC;
+    background: white;
     border-radius: 8px;
-    padding: 15px;
+    padding: 18px;
     z-index: 9999;
     font-family: Arial, sans-serif;
     font-size: 13px;
-    box-sizing: border-box;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
 }
 
-#panel-mapa a {
+#panel-campanas select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #D5DADC;
+    border-radius: 5px;
+}
+
+#panel-campanas table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#panel-campanas td,
+#panel-campanas th {
+    padding: 8px;
+    border-bottom: 1px solid #D5DADC;
+    text-align: left;
+}
+
+#panel-campanas a {
     color: #2C6B79;
 }
 
-#panel-mapa summary {
-    cursor: pointer;
-    font-weight: bold;
-    color: #20343C;
-}
-
 @media (max-width: 600px) {
-
-    #panel-mapa {
-        width: calc(100vw - 24px);
-        right: 12px;
+    #panel-campanas {
+        top: auto;
         bottom: 26px;
-        max-height: 35vh;
-        font-size: 12px;
+        right: 12px;
+        width: calc(100vw - 24px);
+        max-height: 42vh;
+        box-sizing: border-box;
     }
-
 }
-
 </style>
 
-<div id="panel-mapa">
-
-    <small style="color: #59666B;">
+<div id="panel-campanas">
+    
+    <small style="color:#59666B;">
         Proyecto independiente de divulgación científica
     </small>
-
-    <h3 style="color: #20343C; margin-top: 8px;">
-        Parámetros químicos en aguas superficiales
+    
+    <h3 style="color:#20343C;">
+        Calidad de aguas superficiales
     </h3>
-
+    
     <b>Cuenca del río Mapocho</b>
-
-    <p>
-        <b>Autor del análisis:</b><br>
-        Luis Ignacio Figueroa Gómez
-    </p>
-
-    <small>
-        Muestreo: 03/12/2026<br>
-        Actualización: 21/12/2026
-    </small>
-
+    
+    <p>Luis Ignacio Figueroa Gómez</p>
+    
+    <label><b>Fecha de muestreo</b></label>
+    <select id="selector-fecha"></select>
+    
+    <label><b>Parámetro químico</b></label>
+    <select id="selector-parametro"></select>
+    
+    <div id="informacion-campana"></div>
+    
     <hr>
 
-    <b>Alcance del estudio</b>
+<b>Interpretación de los colores</b>
 
+<p>
+    <span style="color:#2C6B79;">●</span>
+    Igual o inferior a la referencia, o pH dentro del intervalo.
+</p>
+
+<p>
+    <span style="color:#B2503B;">●</span>
+    Superior a la referencia, o pH fuera del intervalo.
+</p>
+
+<p>
+    <span style="color:#59666B;">●</span>
+    Sin comparación con la referencia.
+</p>
+
+<details>
+    
+    <summary><b>Cómo interpretar el mapa</b></summary>
+    
     <p>
-        Análisis exploratorio de cinco estaciones.
-        No constituye una evaluación de potabilidad,
-        toxicidad ni riesgo sanitario.
+        El tamaño de los círculos representa la magnitud
+        relativa de las concentraciones dentro del parámetro
+        seleccionado.
+    </p>
+    
+    <p>
+        Los tamaños no son comparables entre diferentes
+        parámetros ni campañas. El pH utiliza círculos
+        de tamaño fijo.
+    </p>
+    
+    <p>
+        Los círculos no representan áreas contaminadas
+        y sus colores no indican niveles de toxicidad.
     </p>
 
+</details>
+
+<hr>
+
+<details>
+    
+    <summary><b>Fuentes de información</b></summary>
+    
     <p>
-        * Fracción analítica no especificada:
-        comparación orientativa.
+        <a href="https://lobarnechea.cl/Noticias/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho/"
+           target="_blank" rel="noopener noreferrer">
+            Municipalidad de Lo Barnechea:
+            muestreo del 26/11/2026.
+        </a>
+    </p>
+    
+    <p>
+        <a href="https://snifa.sma.gob.cl/General/Descargar/2071300009351#page=10"
+           target="_blank" rel="noopener noreferrer">
+            Reporte presentado a la SMA:
+            resultados del 03/12/2026, tabla 6.
+        </a>
+    </p>
+    
+    <p>
+        <a href="https://snifa.sma.gob.cl/General/Descargar/2071300009351#page=8"
+           target="_blank" rel="noopener noreferrer">
+            Coordenadas de las estaciones CEA, tabla 3.
+        </a>
+    </p>
+    
+    <p>
+        <a href="https://radiojgm.uchile.cl/wp-content/uploads/2021/12/NCh1333-1978_Mod-1987.pdf#page=8"
+           target="_blank" rel="noopener noreferrer">
+            NCh 1333: referencias para aguas de riego.
+        </a>
+    </p>
+    
+    <p>
+        <a href="https://github.com/LuisIgnacioFigueroa/mapocho-calidad-agua-2026"
+           target="_blank" rel="noopener noreferrer">
+            Figuras, metodología y documentación del proyecto.
+        </a>
     </p>
 
-    <hr>
+</details>
 
-    <details>
+<hr>
 
-        <summary>Cómo interpretar el mapa</summary>
+<details open>
+    
+    <summary><b>Resultados de las estaciones</b></summary>
+    
+    <div id="tabla-resultados"></div>
 
-        <p>
-            Selecciona un parámetro en el menú superior
-            y pulsa sobre una estación de muestreo.
-        </p>
+</details>
 
-        <span style="color: #2C6B79;">●</span>
-        Igual o inferior a la referencia para riego,
-        o pH dentro del intervalo.
+<hr>
 
-        <br><br>
+<b>Alcance del estudio</b>
 
-        <span style="color: #B2503B;">●</span>
-        Superior a la referencia para riego,
-        o pH fuera del intervalo.
+<p>
+    Análisis exploratorio de ocho muestras de aguas
+    superficiales distribuidas en dos campañas de muestreo.
+</p>
 
-        <br><br>
-
-        <span style="color: #59666B;">●</span>
-        Manganeso disuelto, sin comparación con la referencia.
-
-        <p>
-            El tamaño de los círculos representa la magnitud
-            relativa de las concentraciones dentro de cada capa,
-            con un tamaño mínimo para facilitar su selección.
-            El pH utiliza círculos de tamaño fijo.
-        </p>
-
-        <p>
-            Los círculos no representan áreas contaminadas.
-            Los colores no indican niveles de toxicidad.
-        </p>
-
-    </details>
-
-    <hr>
-
-    <details>
-
-        <summary>Consultar fuentes de información</summary>
-
-        <p>
-            <a href="https://snifa.sma.gob.cl/General/Descargar/2071300009351#page=10"
-               target="_blank" rel="noopener noreferrer">
-               Reporte presentado a la SMA:
-               tabla 6, resultados analíticos CEA.
-            </a>
-        </p>
-
-        <p>
-            <a href="https://snifa.sma.gob.cl/General/Descargar/2071300009351#page=8"
-               target="_blank" rel="noopener noreferrer">
-               Reporte presentado a la SMA:
-               tabla 3, estaciones de muestreo.
-            </a>
-        </p>
-
-        <p>
-            <a href="https://www7.uc.cl/sw_educ/hidrologia/Capitulo_1/modulo1/nch1333.html"
-               target="_blank" rel="noopener noreferrer">
-               NCh 1333: requisitos para aguas de riego.
-            </a>
-        </p>
-
-    </details>
+<small>
+    Las mediciones son históricas y no representan
+    necesariamente las condiciones actuales del agua.
+    Este proyecto no constituye una evaluación de
+    potabilidad, toxicidad ni riesgo sanitario.
+    <br><br>
+    Actualización: 22/12/2026.
+</small>
 
 </div>
-    
-            <div class="folium-map" id="map_7ccaee0f32da37f0b7232811e1bcdd0f" ></div>
-        
+
 </body>
 <script>
     
     
-            var map_7ccaee0f32da37f0b7232811e1bcdd0f = L.map(
-                "map_7ccaee0f32da37f0b7232811e1bcdd0f",
+            var map_65b1ff0083aec76e5b59f5cc063c8885 = L.map(
+                "map_65b1ff0083aec76e5b59f5cc063c8885",
                 {
-                    center: [-33.2982333189715, -70.36157409127092],
+                    center: [-33.28, -70.37],
                     crs: L.CRS.EPSG3857,
                     ...{
-  "zoom": 10,
+  "zoom": 11,
   "zoomControl": true,
   "preferCanvas": false,
 }
 
                 }
             );
-            L.control.scale().addTo(map_7ccaee0f32da37f0b7232811e1bcdd0f);
+            L.control.scale().addTo(map_65b1ff0083aec76e5b59f5cc063c8885);
 
             
 
         
     
-            var tile_layer_34c59f258a79119299bd8b38e8449441 = L.tileLayer(
+            var tile_layer_454d451f5c945281779ec98dff1b0366 = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -454,1410 +494,430 @@
             );
         
     
-            tile_layer_34c59f258a79119299bd8b38e8449441.addTo(map_7ccaee0f32da37f0b7232811e1bcdd0f);
+            tile_layer_454d451f5c945281779ec98dff1b0366.addTo(map_65b1ff0083aec76e5b59f5cc063c8885);
         
     
-            var feature_group_a391acaef65afdc48351133053b7a483 = L.featureGroup(
+
+(function() {
+    
+    const registros = [{"Fecha":"2026-11-26","Ubicacion":"Camino La Disputada","Latitud":null,"Longitud":null,"Parametro":"Manganeso total","Fraccion":"Total","Valor":10.9,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"15:21","Informe":"15539-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino La Disputada","Latitud":null,"Longitud":null,"Parametro":"Cobre","Fraccion":"Total","Valor":8.416,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"15:21","Informe":"15539-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino La Disputada","Latitud":null,"Longitud":null,"Parametro":"Cadmio","Fraccion":"Total","Valor":0.101,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"15:21","Informe":"15539-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino La Disputada","Latitud":null,"Longitud":null,"Parametro":"Hierro","Fraccion":"Total","Valor":36.6,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"15:21","Informe":"15539-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino La Disputada","Latitud":null,"Longitud":null,"Parametro":"Cobalto","Fraccion":"Total","Valor":0.315,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"15:21","Informe":"15539-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino La Disputada","Latitud":null,"Longitud":null,"Parametro":"Aluminio","Fraccion":"Total","Valor":15.09,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"15:21","Informe":"15539-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino La Disputada","Latitud":null,"Longitud":null,"Parametro":"Zinc","Fraccion":"Total","Valor":3.57,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"15:21","Informe":"15539-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino La Disputada","Latitud":null,"Longitud":null,"Parametro":"Níquel","Fraccion":"Total","Valor":0.253,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"15:21","Informe":"15539-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino La Disputada","Latitud":null,"Longitud":null,"Parametro":"pH","Fraccion":"No aplica","Valor":3.81,"Unidad":"Sin unidad","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"15:21","Informe":"15539-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino a Farellones 40601","Latitud":null,"Longitud":null,"Parametro":"Manganeso total","Fraccion":"Total","Valor":7.254,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:09","Informe":"15547-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino a Farellones 40601","Latitud":null,"Longitud":null,"Parametro":"Cobre","Fraccion":"Total","Valor":5.882,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:09","Informe":"15547-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino a Farellones 40601","Latitud":null,"Longitud":null,"Parametro":"Cadmio","Fraccion":"Total","Valor":0.096,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:09","Informe":"15547-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino a Farellones 40601","Latitud":null,"Longitud":null,"Parametro":"Hierro","Fraccion":"Total","Valor":38.49,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:09","Informe":"15547-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino a Farellones 40601","Latitud":null,"Longitud":null,"Parametro":"Cobalto","Fraccion":"Total","Valor":0.236,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:09","Informe":"15547-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino a Farellones 40601","Latitud":null,"Longitud":null,"Parametro":"Aluminio","Fraccion":"Total","Valor":9.542,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:09","Informe":"15547-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino a Farellones 40601","Latitud":null,"Longitud":null,"Parametro":"Zinc","Fraccion":"Total","Valor":3.964,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:09","Informe":"15547-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino a Farellones 40601","Latitud":null,"Longitud":null,"Parametro":"Níquel","Fraccion":"Total","Valor":0.225,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:09","Informe":"15547-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino a Farellones 40601","Latitud":null,"Longitud":null,"Parametro":"pH","Fraccion":"No aplica","Valor":6.92,"Unidad":"Sin unidad","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:09","Informe":"15547-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino El Bajo 17300","Latitud":null,"Longitud":null,"Parametro":"Manganeso total","Fraccion":"Total","Valor":1.542,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:51","Informe":"15537-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino El Bajo 17300","Latitud":null,"Longitud":null,"Parametro":"Cobre","Fraccion":"Total","Valor":1.806,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:51","Informe":"15537-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino El Bajo 17300","Latitud":null,"Longitud":null,"Parametro":"Cadmio","Fraccion":"Total","Valor":0.088,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:51","Informe":"15537-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino El Bajo 17300","Latitud":null,"Longitud":null,"Parametro":"Hierro","Fraccion":"Total","Valor":42.07,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:51","Informe":"15537-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino El Bajo 17300","Latitud":null,"Longitud":null,"Parametro":"Cobalto","Fraccion":"Total","Valor":0.112,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:51","Informe":"15537-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino El Bajo 17300","Latitud":null,"Longitud":null,"Parametro":"Aluminio","Fraccion":"Total","Valor":7.095,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:51","Informe":"15537-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino El Bajo 17300","Latitud":null,"Longitud":null,"Parametro":"Zinc","Fraccion":"Total","Valor":2.955,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:51","Informe":"15537-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino El Bajo 17300","Latitud":null,"Longitud":null,"Parametro":"Níquel","Fraccion":"Total","Valor":null,"Unidad":"mg\/L","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"<","Limite_censura":0.2,"Hora_muestreo":"16:51","Informe":"15537-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-11-26","Ubicacion":"Camino El Bajo 17300","Latitud":null,"Longitud":null,"Parametro":"pH","Fraccion":"No aplica","Valor":6.83,"Unidad":"Sin unidad","Laboratorio":"AirTestLab","Fecha_documento":"2026-12-16","Tipo_documento":"Publicación municipal","Georreferenciada":false,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"16:51","Informe":"15537-2026","Fuente_url":"https:\/\/lobarnechea.cl\/Noticias\/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho\/"},{"Fecha":"2026-12-03","Ubicacion":"Túnel Ortiga","Latitud":-33.1825828023,"Longitud":-70.3366497138,"Parametro":"Manganeso total","Fraccion":"Total","Valor":174.0,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"09:46","Informe":"66962-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Túnel Ortiga","Latitud":-33.1825828023,"Longitud":-70.3366497138,"Parametro":"Manganeso disuelto","Fraccion":"Disuelta","Valor":165.0,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"09:46","Informe":"66962-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Túnel Ortiga","Latitud":-33.1825828023,"Longitud":-70.3366497138,"Parametro":"Arsénico","Fraccion":"No especificada","Valor":0.059,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"09:46","Informe":"66962-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Túnel Ortiga","Latitud":-33.1825828023,"Longitud":-70.3366497138,"Parametro":"Cadmio","Fraccion":"No especificada","Valor":0.238,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"09:46","Informe":"66962-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Túnel Ortiga","Latitud":-33.1825828023,"Longitud":-70.3366497138,"Parametro":"Cobre","Fraccion":"No especificada","Valor":107.0,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"09:46","Informe":"66962-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Túnel Ortiga","Latitud":-33.1825828023,"Longitud":-70.3366497138,"Parametro":"Hierro","Fraccion":"No especificada","Valor":41.43,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"09:46","Informe":"66962-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Túnel Ortiga","Latitud":-33.1825828023,"Longitud":-70.3366497138,"Parametro":"Molibdeno","Fraccion":"No especificada","Valor":0.039,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"09:46","Informe":"66962-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Túnel Ortiga","Latitud":-33.1825828023,"Longitud":-70.3366497138,"Parametro":"pH","Fraccion":"No aplica","Valor":5.333,"Unidad":"Sin unidad","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"09:46","Informe":"66962-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Paso Marchant","Latitud":-33.2491987224,"Longitud":-70.3449192129,"Parametro":"Manganeso total","Fraccion":"Total","Valor":121.0,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:19","Informe":"66966-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Paso Marchant","Latitud":-33.2491987224,"Longitud":-70.3449192129,"Parametro":"Manganeso disuelto","Fraccion":"Disuelta","Valor":118.0,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:19","Informe":"66966-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Paso Marchant","Latitud":-33.2491987224,"Longitud":-70.3449192129,"Parametro":"Arsénico","Fraccion":"No especificada","Valor":0.075,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:19","Informe":"66966-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Paso Marchant","Latitud":-33.2491987224,"Longitud":-70.3449192129,"Parametro":"Cadmio","Fraccion":"No especificada","Valor":0.174,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:19","Informe":"66966-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Paso Marchant","Latitud":-33.2491987224,"Longitud":-70.3449192129,"Parametro":"Cobre","Fraccion":"No especificada","Valor":74.04,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:19","Informe":"66966-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Paso Marchant","Latitud":-33.2491987224,"Longitud":-70.3449192129,"Parametro":"Hierro","Fraccion":"No especificada","Valor":57.74,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:19","Informe":"66966-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Paso Marchant","Latitud":-33.2491987224,"Longitud":-70.3449192129,"Parametro":"Molibdeno","Fraccion":"No especificada","Valor":0.041,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:19","Informe":"66966-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Paso Marchant","Latitud":-33.2491987224,"Longitud":-70.3449192129,"Parametro":"pH","Fraccion":"No aplica","Valor":5.421,"Unidad":"Sin unidad","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:19","Informe":"66966-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"San Francisco antes de Yerba Loca","Latitud":-33.3409015541,"Longitud":-70.3641104987,"Parametro":"Manganeso total","Fraccion":"Total","Valor":48.86,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:54","Informe":"66963-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"San Francisco antes de Yerba Loca","Latitud":-33.3409015541,"Longitud":-70.3641104987,"Parametro":"Manganeso disuelto","Fraccion":"Disuelta","Valor":42.96,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:54","Informe":"66963-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"San Francisco antes de Yerba Loca","Latitud":-33.3409015541,"Longitud":-70.3641104987,"Parametro":"Arsénico","Fraccion":"No especificada","Valor":0.082,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:54","Informe":"66963-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"San Francisco antes de Yerba Loca","Latitud":-33.3409015541,"Longitud":-70.3641104987,"Parametro":"Cadmio","Fraccion":"No especificada","Valor":0.074,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:54","Informe":"66963-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"San Francisco antes de Yerba Loca","Latitud":-33.3409015541,"Longitud":-70.3641104987,"Parametro":"Cobre","Fraccion":"No especificada","Valor":32.85,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:54","Informe":"66963-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"San Francisco antes de Yerba Loca","Latitud":-33.3409015541,"Longitud":-70.3641104987,"Parametro":"Hierro","Fraccion":"No especificada","Valor":67.69,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:54","Informe":"66963-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"San Francisco antes de Yerba Loca","Latitud":-33.3409015541,"Longitud":-70.3641104987,"Parametro":"Molibdeno","Fraccion":"No especificada","Valor":0.038,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:54","Informe":"66963-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"San Francisco antes de Yerba Loca","Latitud":-33.3409015541,"Longitud":-70.3641104987,"Parametro":"pH","Fraccion":"No aplica","Valor":4.672,"Unidad":"Sin unidad","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"10:54","Informe":"66963-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Yerba Loca antes de San Francisco","Latitud":-33.3445906988,"Longitud":-70.3640713188,"Parametro":"Manganeso total","Fraccion":"Total","Valor":1.51,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:02","Informe":"66964-1\/2026.1","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Yerba Loca antes de San Francisco","Latitud":-33.3445906988,"Longitud":-70.3640713188,"Parametro":"Manganeso disuelto","Fraccion":"Disuelta","Valor":0.542,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:02","Informe":"66964-1\/2026.1","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Yerba Loca antes de San Francisco","Latitud":-33.3445906988,"Longitud":-70.3640713188,"Parametro":"Arsénico","Fraccion":"No especificada","Valor":0.019,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:02","Informe":"66964-1\/2026.1","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Yerba Loca antes de San Francisco","Latitud":-33.3445906988,"Longitud":-70.3640713188,"Parametro":"Cadmio","Fraccion":"No especificada","Valor":0.0026,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:02","Informe":"66964-1\/2026.1","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Yerba Loca antes de San Francisco","Latitud":-33.3445906988,"Longitud":-70.3640713188,"Parametro":"Cobre","Fraccion":"No especificada","Valor":3.76,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:02","Informe":"66964-1\/2026.1","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Yerba Loca antes de San Francisco","Latitud":-33.3445906988,"Longitud":-70.3640713188,"Parametro":"Hierro","Fraccion":"No especificada","Valor":21.87,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:02","Informe":"66964-1\/2026.1","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Yerba Loca antes de San Francisco","Latitud":-33.3445906988,"Longitud":-70.3640713188,"Parametro":"Molibdeno","Fraccion":"No especificada","Valor":0.04,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:02","Informe":"66964-1\/2026.1","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Yerba Loca antes de San Francisco","Latitud":-33.3445906988,"Longitud":-70.3640713188,"Parametro":"pH","Fraccion":"No aplica","Valor":5.965,"Unidad":"Sin unidad","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:02","Informe":"66964-1\/2026.1","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Mapocho en Los Almendros","Latitud":-33.3738928172,"Longitud":-70.3981197122,"Parametro":"Manganeso total","Fraccion":"Total","Valor":18.73,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:22","Informe":"66965-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Mapocho en Los Almendros","Latitud":-33.3738928172,"Longitud":-70.3981197122,"Parametro":"Manganeso disuelto","Fraccion":"Disuelta","Valor":15.13,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:22","Informe":"66965-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Mapocho en Los Almendros","Latitud":-33.3738928172,"Longitud":-70.3981197122,"Parametro":"Arsénico","Fraccion":"No especificada","Valor":0.052,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:22","Informe":"66965-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Mapocho en Los Almendros","Latitud":-33.3738928172,"Longitud":-70.3981197122,"Parametro":"Cadmio","Fraccion":"No especificada","Valor":0.027,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:22","Informe":"66965-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Mapocho en Los Almendros","Latitud":-33.3738928172,"Longitud":-70.3981197122,"Parametro":"Cobre","Fraccion":"No especificada","Valor":12.71,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:22","Informe":"66965-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Mapocho en Los Almendros","Latitud":-33.3738928172,"Longitud":-70.3981197122,"Parametro":"Hierro","Fraccion":"No especificada","Valor":57.16,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:22","Informe":"66965-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Mapocho en Los Almendros","Latitud":-33.3738928172,"Longitud":-70.3981197122,"Parametro":"Molibdeno","Fraccion":"No especificada","Valor":0.021,"Unidad":"mg\/L","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:22","Informe":"66965-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"},{"Fecha":"2026-12-03","Ubicacion":"Mapocho en Los Almendros","Latitud":-33.3738928172,"Longitud":-70.3981197122,"Parametro":"pH","Fraccion":"No aplica","Valor":5.594,"Unidad":"Sin unidad","Laboratorio":"CEA","Fecha_documento":"2026-12-03","Tipo_documento":"Reporte presentado a la SMA","Georreferenciada":true,"Calificador":"=","Limite_censura":null,"Hora_muestreo":"11:22","Informe":"66965-1\/2026.0","Fuente_url":"https:\/\/snifa.sma.gob.cl\/General\/Descargar\/2071300009351#page=10"}];
+    const mapa = map_65b1ff0083aec76e5b59f5cc063c8885;
+    
+    const capa = L.layerGroup().addTo(mapa);
+    
+    const selectorFecha =
+        document.getElementById("selector-fecha");
+    
+    const selectorParametro =
+        document.getElementById("selector-parametro");
+    
+    // Valores de referencia para riego según NCh 1333.
+    
+    const referencias = {
+        "Manganeso total": 0.2,
+        "Arsénico": 0.1,
+        "Cadmio": 0.01,
+        "Cobre": 0.2,
+        "Hierro": 5,
+        "Molibdeno": 0.01,
+        "Cobalto": 0.05,
+        "Aluminio": 5,
+        "Zinc": 2,
+        "Níquel": 0.2
+    };
+    
+    function escapar(texto) {
+        return String(texto ?? "").replace(
+            /[&<>"']/g,
+            c => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[c]
+        );
+    }
+    
+    function fechaTexto(fecha) {
+        return fecha.split("-").reverse().join("/");
+    }
+    
+    function numero(valor) {
+        return Number(valor).toLocaleString(
+            "es-CL",
+            {
+                maximumFractionDigits: 6,
+                useGrouping: false
+            }
+        );
+    }
+    
+    function resultado(r) {
+        
+        if (r.Calificador === "<") {
+            return "<" +
+                Number(r.Limite_censura).toFixed(3)
+                    .replace(".", ",") + " mg/L";
+        }
+        
+        if (r.Valor === null) {
+            return "Sin dato numérico";
+        }
+        
+        return numero(r.Valor) +
+            (r.Parametro === "pH" ? "" : " mg/L");
+    }
+    
+    // Identificamos la referencia del parámetro seleccionado.
+    
+    function referenciaTexto(r) {
+        
+        if (r.Parametro === "pH") {
+            return "Intervalo de referencia: 5,5–9,0";
+        }
+        
+        if (r.Parametro in referencias) {
+            return "Referencia para riego: " +
+                numero(referencias[r.Parametro]) + " mg/L";
+        }
+        
+        return "Sin comparación con referencia";
+    }
+    
+    function comparar(r) {
+        
+        if (r.Parametro === "pH") {
+            
+            if (r.Valor === null) {
+                return "Sin dato";
+            }
+            
+            return r.Valor >= 5.5 && r.Valor <= 9
+                ? "Dentro del intervalo de referencia"
+                : "Fuera del intervalo de referencia";
+        }
+        
+        if (!(r.Parametro in referencias)) {
+            return "Sin comparación con referencia";
+        }
+        
+        const referencia = referencias[r.Parametro];
+        
+        if (r.Calificador === "<") {
+            return r.Limite_censura <= referencia
+                ? "Inferior a la referencia"
+                : "Comparación indeterminada";
+        }
+        
+        if (r.Valor === null) {
+            return "Sin dato numérico";
+        }
+        
+        const factor = r.Valor / referencia;
+        
+        return numero(
+            Math.round(factor * 100) / 100
+        ) + "× la referencia";
+    }
+    
+    function colorResultado(r) {
+        
+        if (r.Valor === null) {
+            return "#59666B";
+        }
+        
+        if (r.Parametro === "pH") {
+            return r.Valor >= 5.5 && r.Valor <= 9
+                ? "#2C6B79"
+                : "#B2503B";
+        }
+        
+        if (!(r.Parametro in referencias)) {
+            return "#59666B";
+        }
+        
+        return r.Valor > referencias[r.Parametro]
+            ? "#B2503B"
+            : "#2C6B79";
+    }
+    
+    // Selector de campañas de muestreo.
+    
+    const fechas = [...new Set(
+        registros.map(r => r.Fecha)
+    )].sort();
+    
+    fechas.forEach(fecha => {
+        
+        const opcion = document.createElement("option");
+        
+        opcion.value = fecha;
+        opcion.textContent = fechaTexto(fecha);
+        
+        selectorFecha.appendChild(opcion);
+    });
+    
+    selectorFecha.value = fechas[fechas.length - 1];
+    
+    // Actualizamos los parámetros disponibles
+    // para la campaña seleccionada.
+    
+    function actualizarParametros() {
+        
+        const anterior = selectorParametro.value;
+        
+        const parametros = [...new Set(
+            registros
+                .filter(r => r.Fecha === selectorFecha.value)
+                .map(r => r.Parametro)
+        )];
+        
+        selectorParametro.innerHTML = "";
+        
+        parametros.forEach(parametro => {
+            
+            const opcion = document.createElement("option");
+            
+            opcion.value = parametro;
+            opcion.textContent = parametro;
+            
+            selectorParametro.appendChild(opcion);
+        });
+        
+        if (parametros.includes(anterior)) {
+            selectorParametro.value = anterior;
+        }
+        
+        actualizarMapa();
+    }
+    
+    function actualizarMapa() {
+        
+        capa.clearLayers();
+        
+        const seleccionados = registros.filter(r =>
+            r.Fecha === selectorFecha.value &&
+            r.Parametro === selectorParametro.value
+        );
+        
+        if (!seleccionados.length) {
+            return;
+        }
+        
+        const primero = seleccionados[0];
+        
+        const conCoordenadas = seleccionados.filter(r =>
+            r.Georreferenciada &&
+            r.Latitud !== null &&
+            r.Longitud !== null
+        );
+        
+        const maximo = Math.max(
+            0.000001,
+            ...conCoordenadas
+                .filter(r => r.Valor !== null)
+                .map(r => r.Valor)
+        );
+        
+        // Información documental de la campaña.
+        
+        document.getElementById(
+            "informacion-campana"
+        ).innerHTML = `
+            
+            <p>
+                <b>Laboratorio:</b>
+                ${escapar(primero.Laboratorio)}<br>
+                
+                <b>${escapar(primero.Tipo_documento)}:</b>
+                ${fechaTexto(primero.Fecha_documento)}
+            </p>
+            
+            <p>
+                <b>${escapar(referenciaTexto(primero))}</b>
+            </p>
+            
+            <p>
+                <a href="${escapar(primero.Fuente_url)}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Consultar fuente original
+                </a>
+            </p>
+            
+            <p>
+                ${conCoordenadas.length} de
+                ${seleccionados.length} muestras
+                georreferenciadas.
+            </p>
+            
+            ${conCoordenadas.length === 0
+                ? `<p style="color:#B2503B;">
+                    Coordenadas pendientes de verificación.
+                    Los resultados se presentan en la tabla,
+                    sin marcadores geográficos.
+                   </p>`
+                : ""}
+        `;
+        
+        // Tabla de resultados de todas las estaciones.
+        
+        let tabla = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>Estación</th>
+                        <th>Resultado</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+        
+        seleccionados.forEach(r => {
+            
+            tabla += `
+                <tr>
+                    <td>
+                        ${escapar(r.Ubicacion)}<br>
+                        
+                        <small>
+                            Hora: ${escapar(r.Hora_muestreo)}<br>
+                            Informe: ${escapar(r.Informe)}
+                        </small>
+                    </td>
+                    
+                    <td>
+                        <b>${escapar(resultado(r))}</b><br>
+                        
+                        <small>
+                            ${escapar(comparar(r))}<br>
+                            Fracción: ${escapar(r.Fraccion)}
+                            
+                            ${r.Fraccion === "No especificada"
+                                ? " — comparación orientativa"
+                                : ""}
+                        </small>
+                    </td>
+                </tr>
+            `;
+        
+        });
+        
+        tabla += "</tbody></table>";
+        
+        document.getElementById(
+            "tabla-resultados"
+        ).innerHTML = tabla;
+        
+        // Marcadores de las estaciones con coordenadas.
+        
+        conCoordenadas.forEach(r => {
+            
+            if (r.Valor === null) {
+                return;
+            }
+            
+            const radio = r.Parametro === "pH"
+                ? 9
+                : 7 + 23 * Math.sqrt(
+                    Math.max(0, r.Valor) / maximo
+                );
+            
+            L.circleMarker(
+                
+                [r.Latitud, r.Longitud],
+                
                 {
-}
-            );
-        
-    
-            var circle_marker_d524ddc7c588bc21fd7e1895ec86f534 = L.circleMarker(
-                [-33.18258280232943, -70.33664971377368],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_a391acaef65afdc48351133053b7a483);
-        
-    
-        var popup_4c6787a0429798fd59337d3e1976e4bd = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_0203672843bf8e294f99287fc5c8ff57 = $(`<div id="html_0203672843bf8e294f99287fc5c8ff57" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Manganeso total:</b> 174 mg/L<br>              Referencia para riego: 0.2 mg/L<br>Factor: 870 veces              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_4c6787a0429798fd59337d3e1976e4bd.setContent(html_0203672843bf8e294f99287fc5c8ff57);
-            
-        
-
-        circle_marker_d524ddc7c588bc21fd7e1895ec86f534.bindPopup(popup_4c6787a0429798fd59337d3e1976e4bd)
-        ;
-
-        
-    
-    
-            circle_marker_d524ddc7c588bc21fd7e1895ec86f534.bindTooltip(
-                `<div>
-                     Túnel Ortiga: 174 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_9c0e94946cfaebe88107154e923f6068 = L.circleMarker(
-                [-33.24919872244658, -70.34491921285304],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.349419742230225, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_a391acaef65afdc48351133053b7a483);
-        
-    
-        var popup_2679e97099acd476eb4d678a805e48ce = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_5ba8f3bb43ded3862ec7429c8f09b219 = $(`<div id="html_5ba8f3bb43ded3862ec7429c8f09b219" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Manganeso total:</b> 121 mg/L<br>              Referencia para riego: 0.2 mg/L<br>Factor: 605 veces              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_2679e97099acd476eb4d678a805e48ce.setContent(html_5ba8f3bb43ded3862ec7429c8f09b219);
-            
-        
-
-        circle_marker_9c0e94946cfaebe88107154e923f6068.bindPopup(popup_2679e97099acd476eb4d678a805e48ce)
-        ;
-
-        
-    
-    
-            circle_marker_9c0e94946cfaebe88107154e923f6068.bindTooltip(
-                `<div>
-                     Paso Marchant: 121 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_03426bde7870e038b98ca54053feb806 = L.circleMarker(
-                [-33.340901554142896, -70.36411049871643],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.837479725266727, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_a391acaef65afdc48351133053b7a483);
-        
-    
-        var popup_395315687957f601b6e50a22cf60f600 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_edacd51d6743c50059a890ed86c090c2 = $(`<div id="html_edacd51d6743c50059a890ed86c090c2" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Manganeso total:</b> 48,86 mg/L<br>              Referencia para riego: 0.2 mg/L<br>Factor: 244 veces              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_395315687957f601b6e50a22cf60f600.setContent(html_edacd51d6743c50059a890ed86c090c2);
-            
-        
-
-        circle_marker_03426bde7870e038b98ca54053feb806.bindPopup(popup_395315687957f601b6e50a22cf60f600)
-        ;
-
-        
-    
-    
-            circle_marker_03426bde7870e038b98ca54053feb806.bindTooltip(
-                `<div>
-                     San Francisco antes de Yerba Loca: 48,86 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_1122f4e610c4f966046d4232df998dc8 = L.circleMarker(
-                [-33.3738928171645, -70.39811971217598],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.186546885427674, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_a391acaef65afdc48351133053b7a483);
-        
-    
-        var popup_c8a42741661acf78d40e12365ea80ef8 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_3daec2eced6dd68edd9a89d4a0079f01 = $(`<div id="html_3daec2eced6dd68edd9a89d4a0079f01" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Manganeso total:</b> 18,73 mg/L<br>              Referencia para riego: 0.2 mg/L<br>Factor: 93.6 veces              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_c8a42741661acf78d40e12365ea80ef8.setContent(html_3daec2eced6dd68edd9a89d4a0079f01);
-            
-        
-
-        circle_marker_1122f4e610c4f966046d4232df998dc8.bindPopup(popup_c8a42741661acf78d40e12365ea80ef8)
-        ;
-
-        
-    
-    
-            circle_marker_1122f4e610c4f966046d4232df998dc8.bindTooltip(
-                `<div>
-                     Mapocho en Los Almendros: 18,73 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_ebc3cfb2b28f3d2e612910c3dd245736 = L.circleMarker(
-                [-33.34459069877405, -70.36407131883554],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.6083861218998114, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_a391acaef65afdc48351133053b7a483);
-        
-    
-        var popup_7da1ccad2e61066f1bc8065cfb40925d = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_525707a46c157ceb5b6c53253ddafbc1 = $(`<div id="html_525707a46c157ceb5b6c53253ddafbc1" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Manganeso total:</b> 1,51 mg/L<br>              Referencia para riego: 0.2 mg/L<br>Factor: 7.55 veces              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_7da1ccad2e61066f1bc8065cfb40925d.setContent(html_525707a46c157ceb5b6c53253ddafbc1);
-            
-        
-
-        circle_marker_ebc3cfb2b28f3d2e612910c3dd245736.bindPopup(popup_7da1ccad2e61066f1bc8065cfb40925d)
-        ;
-
-        
-    
-    
-            circle_marker_ebc3cfb2b28f3d2e612910c3dd245736.bindTooltip(
-                `<div>
-                     Yerba Loca antes de San Francisco: 1,51 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            feature_group_a391acaef65afdc48351133053b7a483.addTo(map_7ccaee0f32da37f0b7232811e1bcdd0f);
-        
-    
-            var feature_group_0dd2216f1cc12f187cebdc9dfb7b2e45 = L.featureGroup(
-                {
-}
-            );
-        
-    
-            var circle_marker_5e05c73eab5497ebc7e9822cef1e2a57 = L.circleMarker(
-                [-33.18258280232943, -70.33664971377368],
-                {"bubblingMouseEvents": true, "color": "#59666B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#59666B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_0dd2216f1cc12f187cebdc9dfb7b2e45);
-        
-    
-        var popup_86046f659d36b537a62a49b61b55a995 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_2bd164e7425393a7235905d235187fcf = $(`<div id="html_2bd164e7425393a7235905d235187fcf" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Manganeso disuelto:</b> 165 mg/L<br>              Fracción disuelta: sin comparación con la referencia en este mapa.              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_86046f659d36b537a62a49b61b55a995.setContent(html_2bd164e7425393a7235905d235187fcf);
-            
-        
-
-        circle_marker_5e05c73eab5497ebc7e9822cef1e2a57.bindPopup(popup_86046f659d36b537a62a49b61b55a995)
-        ;
-
-        
-    
-    
-            circle_marker_5e05c73eab5497ebc7e9822cef1e2a57.bindTooltip(
-                `<div>
-                     Túnel Ortiga: 165 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_7f5ab337c2ec4b2aab5b6dadf3981fb2 = L.circleMarker(
-                [-33.24919872244658, -70.34491921285304],
-                {"bubblingMouseEvents": true, "color": "#59666B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#59666B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.678656800561722, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_0dd2216f1cc12f187cebdc9dfb7b2e45);
-        
-    
-        var popup_33eb5b6dd43fcbc920bd5de0c73029a3 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_b72a06bb3e5dc7f6e0232e60dee056c5 = $(`<div id="html_b72a06bb3e5dc7f6e0232e60dee056c5" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Manganeso disuelto:</b> 118 mg/L<br>              Fracción disuelta: sin comparación con la referencia en este mapa.              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_33eb5b6dd43fcbc920bd5de0c73029a3.setContent(html_b72a06bb3e5dc7f6e0232e60dee056c5);
-            
-        
-
-        circle_marker_7f5ab337c2ec4b2aab5b6dadf3981fb2.bindPopup(popup_33eb5b6dd43fcbc920bd5de0c73029a3)
-        ;
-
-        
-    
-    
-            circle_marker_7f5ab337c2ec4b2aab5b6dadf3981fb2.bindTooltip(
-                `<div>
-                     Paso Marchant: 118 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_cf77a96c964450a7572e904e3b8245e6 = L.circleMarker(
-                [-33.340901554142896, -70.36411049871643],
-                {"bubblingMouseEvents": true, "color": "#59666B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#59666B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.287235243709361, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_0dd2216f1cc12f187cebdc9dfb7b2e45);
-        
-    
-        var popup_49d05a0850b9037e9636eaaa5f55b478 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_1bc6b1f770e86fe656aca935fcddc717 = $(`<div id="html_1bc6b1f770e86fe656aca935fcddc717" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Manganeso disuelto:</b> 42,96 mg/L<br>              Fracción disuelta: sin comparación con la referencia en este mapa.              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_49d05a0850b9037e9636eaaa5f55b478.setContent(html_1bc6b1f770e86fe656aca935fcddc717);
-            
-        
-
-        circle_marker_cf77a96c964450a7572e904e3b8245e6.bindPopup(popup_49d05a0850b9037e9636eaaa5f55b478)
-        ;
-
-        
-    
-    
-            circle_marker_cf77a96c964450a7572e904e3b8245e6.bindTooltip(
-                `<div>
-                     San Francisco antes de Yerba Loca: 42,96 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_97f1c4b9660fa95bb64558ca86cc25ea = L.circleMarker(
-                [-33.3738928171645, -70.39811971217598],
-                {"bubblingMouseEvents": true, "color": "#59666B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#59666B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.478822102298423, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_0dd2216f1cc12f187cebdc9dfb7b2e45);
-        
-    
-        var popup_94af52e06d00cd88abed4f39b5eb6ebb = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_556fcc82b89ecc168f9818cb159bbf7c = $(`<div id="html_556fcc82b89ecc168f9818cb159bbf7c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Manganeso disuelto:</b> 15,13 mg/L<br>              Fracción disuelta: sin comparación con la referencia en este mapa.              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_94af52e06d00cd88abed4f39b5eb6ebb.setContent(html_556fcc82b89ecc168f9818cb159bbf7c);
-            
-        
-
-        circle_marker_97f1c4b9660fa95bb64558ca86cc25ea.bindPopup(popup_94af52e06d00cd88abed4f39b5eb6ebb)
-        ;
-
-        
-    
-    
-            circle_marker_97f1c4b9660fa95bb64558ca86cc25ea.bindTooltip(
-                `<div>
-                     Mapocho en Los Almendros: 15,13 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_3d05b98acd83758f8b96087932be5644 = L.circleMarker(
-                [-33.34459069877405, -70.36407131883554],
-                {"bubblingMouseEvents": true, "color": "#59666B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#59666B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.5, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_0dd2216f1cc12f187cebdc9dfb7b2e45);
-        
-    
-        var popup_0b211a6d617abac12b467479da0ff88b = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_d67194e12168ed695be6a9c001406d34 = $(`<div id="html_d67194e12168ed695be6a9c001406d34" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Manganeso disuelto:</b> 0,542 mg/L<br>              Fracción disuelta: sin comparación con la referencia en este mapa.              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_0b211a6d617abac12b467479da0ff88b.setContent(html_d67194e12168ed695be6a9c001406d34);
-            
-        
-
-        circle_marker_3d05b98acd83758f8b96087932be5644.bindPopup(popup_0b211a6d617abac12b467479da0ff88b)
-        ;
-
-        
-    
-    
-            circle_marker_3d05b98acd83758f8b96087932be5644.bindTooltip(
-                `<div>
-                     Yerba Loca antes de San Francisco: 0,542 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var feature_group_9519257fc0988db51ff88e1e9e5d70cb = L.featureGroup(
-                {
-}
-            );
-        
-    
-            var circle_marker_359a3aca161b67a94159a151c5f2ff70 = L.circleMarker(
-                [-33.340901554142896, -70.36411049871643],
-                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_9519257fc0988db51ff88e1e9e5d70cb);
-        
-    
-        var popup_efa53f3f693ba7b8a4d405d2719221c0 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_546eeb3db0bb90bb8aa44dca373cac98 = $(`<div id="html_546eeb3db0bb90bb8aa44dca373cac98" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Arsénico*:</b> 0,082 mg/L<br>              Referencia para riego: 0.1 mg/L<br>Factor: 0.82 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_efa53f3f693ba7b8a4d405d2719221c0.setContent(html_546eeb3db0bb90bb8aa44dca373cac98);
-            
-        
-
-        circle_marker_359a3aca161b67a94159a151c5f2ff70.bindPopup(popup_efa53f3f693ba7b8a4d405d2719221c0)
-        ;
-
-        
-    
-    
-            circle_marker_359a3aca161b67a94159a151c5f2ff70.bindTooltip(
-                `<div>
-                     San Francisco antes de Yerba Loca: 0,082 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_9ce98a044b351710c57aa3ff95265a36 = L.circleMarker(
-                [-33.24919872244658, -70.34491921285304],
-                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.77822194866021, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_9519257fc0988db51ff88e1e9e5d70cb);
-        
-    
-        var popup_9a67750f20070717a36df9c130cc9c35 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_fbad367bb4fec110864d70982cce768c = $(`<div id="html_fbad367bb4fec110864d70982cce768c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Arsénico*:</b> 0,075 mg/L<br>              Referencia para riego: 0.1 mg/L<br>Factor: 0.75 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_9a67750f20070717a36df9c130cc9c35.setContent(html_fbad367bb4fec110864d70982cce768c);
-            
-        
-
-        circle_marker_9ce98a044b351710c57aa3ff95265a36.bindPopup(popup_9a67750f20070717a36df9c130cc9c35)
-        ;
-
-        
-    
-    
-            circle_marker_9ce98a044b351710c57aa3ff95265a36.bindTooltip(
-                `<div>
-                     Paso Marchant: 0,075 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_cc13e37897eb5db4ab3e60a0618cf8e2 = L.circleMarker(
-                [-33.18258280232943, -70.33664971377368],
-                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.75073811433257, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_9519257fc0988db51ff88e1e9e5d70cb);
-        
-    
-        var popup_7792b391d15d71237b6f141371f121a0 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_d52126d9b3b12b6cf99e13d2acf9d6c9 = $(`<div id="html_d52126d9b3b12b6cf99e13d2acf9d6c9" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Arsénico*:</b> 0,059 mg/L<br>              Referencia para riego: 0.1 mg/L<br>Factor: 0.59 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_7792b391d15d71237b6f141371f121a0.setContent(html_d52126d9b3b12b6cf99e13d2acf9d6c9);
-            
-        
-
-        circle_marker_cc13e37897eb5db4ab3e60a0618cf8e2.bindPopup(popup_7792b391d15d71237b6f141371f121a0)
-        ;
-
-        
-    
-    
-            circle_marker_cc13e37897eb5db4ab3e60a0618cf8e2.bindTooltip(
-                `<div>
-                     Túnel Ortiga: 0,059 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_18cc16d5afb7bf8bd4b87df374179fc8 = L.circleMarker(
-                [-33.3738928171645, -70.39811971217598],
-                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.297325662673472, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_9519257fc0988db51ff88e1e9e5d70cb);
-        
-    
-        var popup_5801cd114c0a7ac5191d12b029083d57 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_15c562a1e1c3964ec8f4a479bc1f3819 = $(`<div id="html_15c562a1e1c3964ec8f4a479bc1f3819" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Arsénico*:</b> 0,052 mg/L<br>              Referencia para riego: 0.1 mg/L<br>Factor: 0.52 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_5801cd114c0a7ac5191d12b029083d57.setContent(html_15c562a1e1c3964ec8f4a479bc1f3819);
-            
-        
-
-        circle_marker_18cc16d5afb7bf8bd4b87df374179fc8.bindPopup(popup_5801cd114c0a7ac5191d12b029083d57)
-        ;
-
-        
-    
-    
-            circle_marker_18cc16d5afb7bf8bd4b87df374179fc8.bindTooltip(
-                `<div>
-                     Mapocho en Los Almendros: 0,052 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_c637c2e727c0702fbe5742ce284d6a1c = L.circleMarker(
-                [-33.34459069877405, -70.36407131883554],
-                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.478076145554521, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_9519257fc0988db51ff88e1e9e5d70cb);
-        
-    
-        var popup_541dc09bf53a199dac566ae2a46f76b0 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_b32ab2dc5f4319256e361e695d21e761 = $(`<div id="html_b32ab2dc5f4319256e361e695d21e761" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Arsénico*:</b> 0,019 mg/L<br>              Referencia para riego: 0.1 mg/L<br>Factor: 0.19 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_541dc09bf53a199dac566ae2a46f76b0.setContent(html_b32ab2dc5f4319256e361e695d21e761);
-            
-        
-
-        circle_marker_c637c2e727c0702fbe5742ce284d6a1c.bindPopup(popup_541dc09bf53a199dac566ae2a46f76b0)
-        ;
-
-        
-    
-    
-            circle_marker_c637c2e727c0702fbe5742ce284d6a1c.bindTooltip(
-                `<div>
-                     Yerba Loca antes de San Francisco: 0,019 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var feature_group_45b2ced68cfb3abeb20ed28f26078a6a = L.featureGroup(
-                {
-}
-            );
-        
-    
-            var circle_marker_1f993c6c975037cef511aedad11bd159 = L.circleMarker(
-                [-33.18258280232943, -70.33664971377368],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_45b2ced68cfb3abeb20ed28f26078a6a);
-        
-    
-        var popup_32b6930d86d26dfdb3c9fc25c177b689 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_4007ac827847df85bea5ba397d69f14d = $(`<div id="html_4007ac827847df85bea5ba397d69f14d" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Cadmio*:</b> 0,238 mg/L<br>              Referencia para riego: 0.01 mg/L<br>Factor: 23.8 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_32b6930d86d26dfdb3c9fc25c177b689.setContent(html_4007ac827847df85bea5ba397d69f14d);
-            
-        
-
-        circle_marker_1f993c6c975037cef511aedad11bd159.bindPopup(popup_32b6930d86d26dfdb3c9fc25c177b689)
-        ;
-
-        
-    
-    
-            circle_marker_1f993c6c975037cef511aedad11bd159.bindTooltip(
-                `<div>
-                     Túnel Ortiga: 0,238 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_9c02de984d5b8aee3c3125d0901b1ea4 = L.circleMarker(
-                [-33.24919872244658, -70.34491921285304],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.941104205701023, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_45b2ced68cfb3abeb20ed28f26078a6a);
-        
-    
-        var popup_80f42c54fbf8678e8aa58d94e8a93c4a = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_1dca788a4b6fd0a855ffa6afea87407f = $(`<div id="html_1dca788a4b6fd0a855ffa6afea87407f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Cadmio*:</b> 0,174 mg/L<br>              Referencia para riego: 0.01 mg/L<br>Factor: 17.4 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_80f42c54fbf8678e8aa58d94e8a93c4a.setContent(html_1dca788a4b6fd0a855ffa6afea87407f);
-            
-        
-
-        circle_marker_9c02de984d5b8aee3c3125d0901b1ea4.bindPopup(popup_80f42c54fbf8678e8aa58d94e8a93c4a)
-        ;
-
-        
-    
-    
-            circle_marker_9c02de984d5b8aee3c3125d0901b1ea4.bindTooltip(
-                `<div>
-                     Paso Marchant: 0,174 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_3014d177096941f54aac87d4f1e11cc5 = L.circleMarker(
-                [-33.340901554142896, -70.36411049871643],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.612965954050914, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_45b2ced68cfb3abeb20ed28f26078a6a);
-        
-    
-        var popup_69c558e16eccc1ad12930247f3d8b306 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_254390bef9a61e683a76af03a7641320 = $(`<div id="html_254390bef9a61e683a76af03a7641320" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Cadmio*:</b> 0,074 mg/L<br>              Referencia para riego: 0.01 mg/L<br>Factor: 7.4 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_69c558e16eccc1ad12930247f3d8b306.setContent(html_254390bef9a61e683a76af03a7641320);
-            
-        
-
-        circle_marker_3014d177096941f54aac87d4f1e11cc5.bindPopup(popup_69c558e16eccc1ad12930247f3d8b306)
-        ;
-
-        
-    
-    
-            circle_marker_3014d177096941f54aac87d4f1e11cc5.bindTooltip(
-                `<div>
-                     San Francisco antes de Yerba Loca: 0,074 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_a24cc0a9e128d09d381960a901f601d4 = L.circleMarker(
-                [-33.3738928171645, -70.39811971217598],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.43086297592051, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_45b2ced68cfb3abeb20ed28f26078a6a);
-        
-    
-        var popup_9abaf3922bd0b4967fbc760b25c2c595 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_7528ab0cf8d91f78c3157cee4de8e428 = $(`<div id="html_7528ab0cf8d91f78c3157cee4de8e428" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Cadmio*:</b> 0,027 mg/L<br>              Referencia para riego: 0.01 mg/L<br>Factor: 2.7 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_9abaf3922bd0b4967fbc760b25c2c595.setContent(html_7528ab0cf8d91f78c3157cee4de8e428);
-            
-        
-
-        circle_marker_a24cc0a9e128d09d381960a901f601d4.bindPopup(popup_9abaf3922bd0b4967fbc760b25c2c595)
-        ;
-
-        
-    
-    
-            circle_marker_a24cc0a9e128d09d381960a901f601d4.bindTooltip(
-                `<div>
-                     Mapocho en Los Almendros: 0,027 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_595735b7fbce6fc262646de29f80c72a = L.circleMarker(
-                [-33.34459069877405, -70.36407131883554],
-                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.9265518759032685, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_45b2ced68cfb3abeb20ed28f26078a6a);
-        
-    
-        var popup_0f99e92d633feff8e5de626a3f5e1863 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_f2dce2631122ed013bfaceeb18c889cb = $(`<div id="html_f2dce2631122ed013bfaceeb18c889cb" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Cadmio*:</b> 0,0026 mg/L<br>              Referencia para riego: 0.01 mg/L<br>Factor: 0.26 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_0f99e92d633feff8e5de626a3f5e1863.setContent(html_f2dce2631122ed013bfaceeb18c889cb);
-            
-        
-
-        circle_marker_595735b7fbce6fc262646de29f80c72a.bindPopup(popup_0f99e92d633feff8e5de626a3f5e1863)
-        ;
-
-        
-    
-    
-            circle_marker_595735b7fbce6fc262646de29f80c72a.bindTooltip(
-                `<div>
-                     Yerba Loca antes de San Francisco: 0,0026 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var feature_group_9ca15dd501e50e2a7f01b5363bd23510 = L.featureGroup(
-                {
-}
-            );
-        
-    
-            var circle_marker_50f5b9163aa8706a4c48ae55ab7dbe9e = L.circleMarker(
-                [-33.18258280232943, -70.33664971377368],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_9ca15dd501e50e2a7f01b5363bd23510);
-        
-    
-        var popup_1b0510c7b39327ce4587a6b87199d3d1 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_7af9a631d8cd99ec895e7be2f3698036 = $(`<div id="html_7af9a631d8cd99ec895e7be2f3698036" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Cobre*:</b> 107 mg/L<br>              Referencia para riego: 0.2 mg/L<br>Factor: 535 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_1b0510c7b39327ce4587a6b87199d3d1.setContent(html_7af9a631d8cd99ec895e7be2f3698036);
-            
-        
-
-        circle_marker_50f5b9163aa8706a4c48ae55ab7dbe9e.bindPopup(popup_1b0510c7b39327ce4587a6b87199d3d1)
-        ;
-
-        
-    
-    
-            circle_marker_50f5b9163aa8706a4c48ae55ab7dbe9e.bindTooltip(
-                `<div>
-                     Túnel Ortiga: 107 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_388a85e2dba447831567d4cd7979252c = L.circleMarker(
-                [-33.24919872244658, -70.34491921285304],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.29160131010286, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_9ca15dd501e50e2a7f01b5363bd23510);
-        
-    
-        var popup_650312e152bf545f2f081599043bb34d = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_7cc0a4d91c8fe5ee95b1e5b2b92f64cc = $(`<div id="html_7cc0a4d91c8fe5ee95b1e5b2b92f64cc" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Cobre*:</b> 74,04 mg/L<br>              Referencia para riego: 0.2 mg/L<br>Factor: 370 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_650312e152bf545f2f081599043bb34d.setContent(html_7cc0a4d91c8fe5ee95b1e5b2b92f64cc);
-            
-        
-
-        circle_marker_388a85e2dba447831567d4cd7979252c.bindPopup(popup_650312e152bf545f2f081599043bb34d)
-        ;
-
-        
-    
-    
-            circle_marker_388a85e2dba447831567d4cd7979252c.bindTooltip(
-                `<div>
-                     Paso Marchant: 74,04 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_9526b74600a9d487c98c3b7b68f6ab72 = L.circleMarker(
-                [-33.340901554142896, -70.36411049871643],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.514358739658036, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_9ca15dd501e50e2a7f01b5363bd23510);
-        
-    
-        var popup_17b63034dba8b4a3fa732756a4fed5bf = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_635aac5e96a4b34e6b6ed1f15930319e = $(`<div id="html_635aac5e96a4b34e6b6ed1f15930319e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Cobre*:</b> 32,85 mg/L<br>              Referencia para riego: 0.2 mg/L<br>Factor: 164 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_17b63034dba8b4a3fa732756a4fed5bf.setContent(html_635aac5e96a4b34e6b6ed1f15930319e);
-            
-        
-
-        circle_marker_9526b74600a9d487c98c3b7b68f6ab72.bindPopup(popup_17b63034dba8b4a3fa732756a4fed5bf)
-        ;
-
-        
-    
-    
-            circle_marker_9526b74600a9d487c98c3b7b68f6ab72.bindTooltip(
-                `<div>
-                     San Francisco antes de Yerba Loca: 32,85 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_c67c2bc2a496b4afa92a8f69a8243b26 = L.circleMarker(
-                [-33.3738928171645, -70.39811971217598],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.650257853317393, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_9ca15dd501e50e2a7f01b5363bd23510);
-        
-    
-        var popup_f525e9c6dc15331f4dba9ecf0b9fc917 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_f0411154ed0ed6c0d21ca240c1096df7 = $(`<div id="html_f0411154ed0ed6c0d21ca240c1096df7" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Cobre*:</b> 12,71 mg/L<br>              Referencia para riego: 0.2 mg/L<br>Factor: 63.6 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_f525e9c6dc15331f4dba9ecf0b9fc917.setContent(html_f0411154ed0ed6c0d21ca240c1096df7);
-            
-        
-
-        circle_marker_c67c2bc2a496b4afa92a8f69a8243b26.bindPopup(popup_f525e9c6dc15331f4dba9ecf0b9fc917)
-        ;
-
-        
-    
-    
-            circle_marker_c67c2bc2a496b4afa92a8f69a8243b26.bindTooltip(
-                `<div>
-                     Mapocho en Los Almendros: 12,71 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_390f44b41150bb0de41b698efa7db5a7 = L.circleMarker(
-                [-33.34459069877405, -70.36407131883554],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.24880048602117, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_9ca15dd501e50e2a7f01b5363bd23510);
-        
-    
-        var popup_faf47a7938aa88c780ca14695a0dfada = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_b079a33e45f32a33a600335ea608da68 = $(`<div id="html_b079a33e45f32a33a600335ea608da68" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Cobre*:</b> 3,76 mg/L<br>              Referencia para riego: 0.2 mg/L<br>Factor: 18.8 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_faf47a7938aa88c780ca14695a0dfada.setContent(html_b079a33e45f32a33a600335ea608da68);
-            
-        
-
-        circle_marker_390f44b41150bb0de41b698efa7db5a7.bindPopup(popup_faf47a7938aa88c780ca14695a0dfada)
-        ;
-
-        
-    
-    
-            circle_marker_390f44b41150bb0de41b698efa7db5a7.bindTooltip(
-                `<div>
-                     Yerba Loca antes de San Francisco: 3,76 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var feature_group_975898298e1fd71e415101ff1189eda7 = L.featureGroup(
-                {
-}
-            );
-        
-    
-            var circle_marker_c19da10f71b2de340919164bb60480ab = L.circleMarker(
-                [-33.340901554142896, -70.36411049871643],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_975898298e1fd71e415101ff1189eda7);
-        
-    
-        var popup_9a1ad1947ba9770b4a1c6a6281571c45 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_311dc1580269557cc4bef9780e2577e4 = $(`<div id="html_311dc1580269557cc4bef9780e2577e4" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Hierro*:</b> 67,69 mg/L<br>              Referencia para riego: 5 mg/L<br>Factor: 13.5 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_9a1ad1947ba9770b4a1c6a6281571c45.setContent(html_311dc1580269557cc4bef9780e2577e4);
-            
-        
-
-        circle_marker_c19da10f71b2de340919164bb60480ab.bindPopup(popup_9a1ad1947ba9770b4a1c6a6281571c45)
-        ;
-
-        
-    
-    
-            circle_marker_c19da10f71b2de340919164bb60480ab.bindTooltip(
-                `<div>
-                     San Francisco antes de Yerba Loca: 67,69 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_d96cd419c2f4029e26af56795044550c = L.circleMarker(
-                [-33.24919872244658, -70.34491921285304],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 25.86033604483134, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_975898298e1fd71e415101ff1189eda7);
-        
-    
-        var popup_1774b07d2129a8ca3922075c4f3c0f53 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_51dbbff7e51bf27fcecf80461eb02f45 = $(`<div id="html_51dbbff7e51bf27fcecf80461eb02f45" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Hierro*:</b> 57,74 mg/L<br>              Referencia para riego: 5 mg/L<br>Factor: 11.5 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_1774b07d2129a8ca3922075c4f3c0f53.setContent(html_51dbbff7e51bf27fcecf80461eb02f45);
-            
-        
-
-        circle_marker_d96cd419c2f4029e26af56795044550c.bindPopup(popup_1774b07d2129a8ca3922075c4f3c0f53)
-        ;
-
-        
-    
-    
-            circle_marker_d96cd419c2f4029e26af56795044550c.bindTooltip(
-                `<div>
-                     Paso Marchant: 57,74 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_eb6c3c712b340bb0f7fc986484e05375 = L.circleMarker(
-                [-33.3738928171645, -70.39811971217598],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 25.73012430584448, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_975898298e1fd71e415101ff1189eda7);
-        
-    
-        var popup_ca1feee2b001f0ca212b5b1d4a8000f8 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_dd578b9546ce0b5fce19fd6ad9876e5a = $(`<div id="html_dd578b9546ce0b5fce19fd6ad9876e5a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Hierro*:</b> 57,16 mg/L<br>              Referencia para riego: 5 mg/L<br>Factor: 11.4 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_ca1feee2b001f0ca212b5b1d4a8000f8.setContent(html_dd578b9546ce0b5fce19fd6ad9876e5a);
-            
-        
-
-        circle_marker_eb6c3c712b340bb0f7fc986484e05375.bindPopup(popup_ca1feee2b001f0ca212b5b1d4a8000f8)
-        ;
-
-        
-    
-    
-            circle_marker_eb6c3c712b340bb0f7fc986484e05375.bindTooltip(
-                `<div>
-                     Mapocho en Los Almendros: 57,16 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_0dbc7a76b61d4e0ee3f9224bd9b6c681 = L.circleMarker(
-                [-33.18258280232943, -70.33664971377368],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.905503551219077, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_975898298e1fd71e415101ff1189eda7);
-        
-    
-        var popup_f9ea709f62176d66d224e588fd49188c = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_a8ee4b16f269f34c6be6540e8fe4d66f = $(`<div id="html_a8ee4b16f269f34c6be6540e8fe4d66f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Hierro*:</b> 41,43 mg/L<br>              Referencia para riego: 5 mg/L<br>Factor: 8.29 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_f9ea709f62176d66d224e588fd49188c.setContent(html_a8ee4b16f269f34c6be6540e8fe4d66f);
-            
-        
-
-        circle_marker_0dbc7a76b61d4e0ee3f9224bd9b6c681.bindPopup(popup_f9ea709f62176d66d224e588fd49188c)
-        ;
-
-        
-    
-    
-            circle_marker_0dbc7a76b61d4e0ee3f9224bd9b6c681.bindTooltip(
-                `<div>
-                     Túnel Ortiga: 41,43 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_25176c8327dcabddcc22d960403964b0 = L.circleMarker(
-                [-33.34459069877405, -70.36407131883554],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.915495561429239, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_975898298e1fd71e415101ff1189eda7);
-        
-    
-        var popup_78f4a3bf737d8caf890f8f9ee28382ec = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_f47620018bff03accac5846459042fb6 = $(`<div id="html_f47620018bff03accac5846459042fb6" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Hierro*:</b> 21,87 mg/L<br>              Referencia para riego: 5 mg/L<br>Factor: 4.37 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_78f4a3bf737d8caf890f8f9ee28382ec.setContent(html_f47620018bff03accac5846459042fb6);
-            
-        
-
-        circle_marker_25176c8327dcabddcc22d960403964b0.bindPopup(popup_78f4a3bf737d8caf890f8f9ee28382ec)
-        ;
-
-        
-    
-    
-            circle_marker_25176c8327dcabddcc22d960403964b0.bindTooltip(
-                `<div>
-                     Yerba Loca antes de San Francisco: 21,87 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var feature_group_28f0c30ab5f8156b89758a603c147045 = L.featureGroup(
-                {
-}
-            );
-        
-    
-            var circle_marker_9942695bd11b7ac357d18ecc8656f50d = L.circleMarker(
-                [-33.24919872244658, -70.34491921285304],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28.0, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_28f0c30ab5f8156b89758a603c147045);
-        
-    
-        var popup_309d2e9d0dfd00ea4f0d02cc19c96f8d = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_59e046ebb1e357f2b857a58b368db14f = $(`<div id="html_59e046ebb1e357f2b857a58b368db14f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Molibdeno*:</b> 0,041 mg/L<br>              Referencia para riego: 0.01 mg/L<br>Factor: 4.1 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_309d2e9d0dfd00ea4f0d02cc19c96f8d.setContent(html_59e046ebb1e357f2b857a58b368db14f);
-            
-        
-
-        circle_marker_9942695bd11b7ac357d18ecc8656f50d.bindPopup(popup_309d2e9d0dfd00ea4f0d02cc19c96f8d)
-        ;
-
-        
-    
-    
-            circle_marker_9942695bd11b7ac357d18ecc8656f50d.bindTooltip(
-                `<div>
-                     Paso Marchant: 0,041 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_30c48c154745126dd40c1462dc8327af = L.circleMarker(
-                [-33.34459069877405, -70.36407131883554],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 27.656428706188507, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_28f0c30ab5f8156b89758a603c147045);
-        
-    
-        var popup_eaaf54e81b704bf6d678a9be5d0c2ed0 = L.popup({
-  "maxWidth": 340,
-});
+                    radius: radio,
+                    color: colorResultado(r),
+                    fillColor: colorResultado(r),
+                    fillOpacity: 0.75,
+                    weight: 1.5
+                }
+            
+            ).bindTooltip(
+                
+                escapar(r.Ubicacion) + ": " +
+                escapar(resultado(r))
+            
+            ).bindPopup(`
+                
+                <div style="width:280px;">
+                    
+                    <h4>${escapar(r.Ubicacion)}</h4>
+                    
+                    <b>Fecha de muestreo:</b>
+                    ${fechaTexto(r.Fecha)}<br>
+                    
+                    <b>Hora:</b>
+                    ${escapar(r.Hora_muestreo)} h<br>
+                    
+                    <b>${escapar(r.Tipo_documento)}:</b>
+                    ${fechaTexto(r.Fecha_documento)}<br>
+                    
+                    <b>Matriz:</b> Agua superficial
+                    
+                    <hr>
+                    
+                    <b>${escapar(r.Parametro)}:</b>
+                    ${escapar(resultado(r))}<br>
+                    
+                    ${escapar(referenciaTexto(r))}<br>
+                    
+                    ${escapar(comparar(r))}<br>
+                    
+                    Fracción: ${escapar(r.Fraccion)}
+                    
+                    ${r.Fraccion === "No especificada"
+                        ? "<br>Comparación orientativa."
+                        : ""}
+                    
+                    <hr>
+                    
+                    <b>Laboratorio:</b>
+                    ${escapar(r.Laboratorio)}<br>
+                    
+                    <b>Informe:</b>
+                    ${escapar(r.Informe)}<br><br>
+                    
+                    <a href="${escapar(r.Fuente_url)}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Consultar fuente original
+                    </a>
+                    
+                    <p>
+                        <small>
+                            Medición histórica.
+                            No corresponde a un dato
+                            en tiempo real.
+                        </small>
+                    </p>
+                
+                </div>
+            
+            `).addTo(capa);
+        
+        });
+    
+    }
+    
+    // Activamos la actualización interactiva.
+    
+    selectorFecha.addEventListener(
+        "change",
+        actualizarParametros
+    );
+    
+    selectorParametro.addEventListener(
+        "change",
+        actualizarMapa
+    );
+    
+    actualizarParametros();
+
+})();
 
-        
-            
-                var html_bbd06b86b5d32233e1db064423381e4a = $(`<div id="html_bbd06b86b5d32233e1db064423381e4a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Molibdeno*:</b> 0,04 mg/L<br>              Referencia para riego: 0.01 mg/L<br>Factor: 4 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_eaaf54e81b704bf6d678a9be5d0c2ed0.setContent(html_bbd06b86b5d32233e1db064423381e4a);
-            
-        
-
-        circle_marker_30c48c154745126dd40c1462dc8327af.bindPopup(popup_eaaf54e81b704bf6d678a9be5d0c2ed0)
-        ;
-
-        
-    
-    
-            circle_marker_30c48c154745126dd40c1462dc8327af.bindTooltip(
-                `<div>
-                     Yerba Loca antes de San Francisco: 0,04 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_326e6fcc31a30ec90e42146b7ccd9b09 = L.circleMarker(
-                [-33.18258280232943, -70.33664971377368],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 27.3085352511074, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_28f0c30ab5f8156b89758a603c147045);
-        
-    
-        var popup_2a99566eae853b4910ad0b5f173733d7 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_b2170e4f8b0f2435dafbd27757687f58 = $(`<div id="html_b2170e4f8b0f2435dafbd27757687f58" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Molibdeno*:</b> 0,039 mg/L<br>              Referencia para riego: 0.01 mg/L<br>Factor: 3.9 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_2a99566eae853b4910ad0b5f173733d7.setContent(html_b2170e4f8b0f2435dafbd27757687f58);
-            
-        
-
-        circle_marker_326e6fcc31a30ec90e42146b7ccd9b09.bindPopup(popup_2a99566eae853b4910ad0b5f173733d7)
-        ;
-
-        
-    
-    
-            circle_marker_326e6fcc31a30ec90e42146b7ccd9b09.bindTooltip(
-                `<div>
-                     Túnel Ortiga: 0,039 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_60a821b62240fb2784853f176df272d0 = L.circleMarker(
-                [-33.340901554142896, -70.36411049871643],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.956152291109042, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_28f0c30ab5f8156b89758a603c147045);
-        
-    
-        var popup_2904de1e9ca3e9bd52ee772a21e4244f = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_a6523bb0402130ff3336b8d25cc8f64a = $(`<div id="html_a6523bb0402130ff3336b8d25cc8f64a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Molibdeno*:</b> 0,038 mg/L<br>              Referencia para riego: 0.01 mg/L<br>Factor: 3.8 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_2904de1e9ca3e9bd52ee772a21e4244f.setContent(html_a6523bb0402130ff3336b8d25cc8f64a);
-            
-        
-
-        circle_marker_60a821b62240fb2784853f176df272d0.bindPopup(popup_2904de1e9ca3e9bd52ee772a21e4244f)
-        ;
-
-        
-    
-    
-            circle_marker_60a821b62240fb2784853f176df272d0.bindTooltip(
-                `<div>
-                     San Francisco antes de Yerba Loca: 0,038 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_d56f6d8f1dc08f26e80d1bb427e9f036 = L.circleMarker(
-                [-33.3738928171645, -70.39811971217598],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.03898639177531, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_28f0c30ab5f8156b89758a603c147045);
-        
-    
-        var popup_3300c0e4331aa8430c8f5fc5076435f8 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_b2ca57f994d0e55fe3e1d0d52d3189a2 = $(`<div id="html_b2ca57f994d0e55fe3e1d0d52d3189a2" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>Molibdeno*:</b> 0,021 mg/L<br>              Referencia para riego: 0.01 mg/L<br>Factor: 2.1 veces<br><i>Comparación orientativa: fracción no especificada.</i>              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_3300c0e4331aa8430c8f5fc5076435f8.setContent(html_b2ca57f994d0e55fe3e1d0d52d3189a2);
-            
-        
-
-        circle_marker_d56f6d8f1dc08f26e80d1bb427e9f036.bindPopup(popup_3300c0e4331aa8430c8f5fc5076435f8)
-        ;
-
-        
-    
-    
-            circle_marker_d56f6d8f1dc08f26e80d1bb427e9f036.bindTooltip(
-                `<div>
-                     Mapocho en Los Almendros: 0,021 mg/L
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var feature_group_dcf3f05a6f80655d8e2c5d0eee3c4475 = L.featureGroup(
-                {
-}
-            );
-        
-    
-            var circle_marker_a00adfeb81f739b6aac426fd7d3fd54b = L.circleMarker(
-                [-33.34459069877405, -70.36407131883554],
-                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_dcf3f05a6f80655d8e2c5d0eee3c4475);
-        
-    
-        var popup_95501518a934e7f66b885a04646ab5a0 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_65b96f71c94c51d6d338c61dffa1f9d3 = $(`<div id="html_65b96f71c94c51d6d338c61dffa1f9d3" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Yerba Loca antes de San Francisco             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>pH:</b> 5,965 <br>              Referencia para riego: pH 5,5–9,0              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_95501518a934e7f66b885a04646ab5a0.setContent(html_65b96f71c94c51d6d338c61dffa1f9d3);
-            
-        
-
-        circle_marker_a00adfeb81f739b6aac426fd7d3fd54b.bindPopup(popup_95501518a934e7f66b885a04646ab5a0)
-        ;
-
-        
-    
-    
-            circle_marker_a00adfeb81f739b6aac426fd7d3fd54b.bindTooltip(
-                `<div>
-                     Yerba Loca antes de San Francisco: 5,965 
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_6c1fb1ee81880d42f4632ca1f040870c = L.circleMarker(
-                [-33.3738928171645, -70.39811971217598],
-                {"bubblingMouseEvents": true, "color": "#2C6B79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2C6B79", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_dcf3f05a6f80655d8e2c5d0eee3c4475);
-        
-    
-        var popup_009c52fc8dfaa548e0b11f952ee93381 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_c6da9a177b5274232cc4489e760f5eb0 = $(`<div id="html_c6da9a177b5274232cc4489e760f5eb0" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Mapocho en Los Almendros             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>pH:</b> 5,594 <br>              Referencia para riego: pH 5,5–9,0              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_009c52fc8dfaa548e0b11f952ee93381.setContent(html_c6da9a177b5274232cc4489e760f5eb0);
-            
-        
-
-        circle_marker_6c1fb1ee81880d42f4632ca1f040870c.bindPopup(popup_009c52fc8dfaa548e0b11f952ee93381)
-        ;
-
-        
-    
-    
-            circle_marker_6c1fb1ee81880d42f4632ca1f040870c.bindTooltip(
-                `<div>
-                     Mapocho en Los Almendros: 5,594 
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_73ee10937cb90826dbc76fc797662498 = L.circleMarker(
-                [-33.24919872244658, -70.34491921285304],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_dcf3f05a6f80655d8e2c5d0eee3c4475);
-        
-    
-        var popup_191c1f5f208c4b5268803690b5c276b5 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_0a1540b2cb18e125909245fc54ff7d1e = $(`<div id="html_0a1540b2cb18e125909245fc54ff7d1e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Paso Marchant             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>pH:</b> 5,421 <br>              Referencia para riego: pH 5,5–9,0              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_191c1f5f208c4b5268803690b5c276b5.setContent(html_0a1540b2cb18e125909245fc54ff7d1e);
-            
-        
-
-        circle_marker_73ee10937cb90826dbc76fc797662498.bindPopup(popup_191c1f5f208c4b5268803690b5c276b5)
-        ;
-
-        
-    
-    
-            circle_marker_73ee10937cb90826dbc76fc797662498.bindTooltip(
-                `<div>
-                     Paso Marchant: 5,421 
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_b70b1a7033d09396eef690989b49d0b2 = L.circleMarker(
-                [-33.18258280232943, -70.33664971377368],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_dcf3f05a6f80655d8e2c5d0eee3c4475);
-        
-    
-        var popup_e8f07d19abf6fbcdafa67787b6008ae2 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_64718a59e707e63628f0816986ef8d2a = $(`<div id="html_64718a59e707e63628f0816986ef8d2a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 Túnel Ortiga             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>pH:</b> 5,333 <br>              Referencia para riego: pH 5,5–9,0              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_e8f07d19abf6fbcdafa67787b6008ae2.setContent(html_64718a59e707e63628f0816986ef8d2a);
-            
-        
-
-        circle_marker_b70b1a7033d09396eef690989b49d0b2.bindPopup(popup_e8f07d19abf6fbcdafa67787b6008ae2)
-        ;
-
-        
-    
-    
-            circle_marker_b70b1a7033d09396eef690989b49d0b2.bindTooltip(
-                `<div>
-                     Túnel Ortiga: 5,333 
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_788860d4c48be8fb79da9fe9dd0660e5 = L.circleMarker(
-                [-33.340901554142896, -70.36411049871643],
-                {"bubblingMouseEvents": true, "color": "#B2503B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B2503B", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 1.5}
-            ).addTo(feature_group_dcf3f05a6f80655d8e2c5d0eee3c4475);
-        
-    
-        var popup_623ecb37fb2d711c9e5cc84d118a9817 = L.popup({
-  "maxWidth": 340,
-});
-
-        
-            
-                var html_dd8e27acb667b0b7c94a117721b3e946 = $(`<div id="html_dd8e27acb667b0b7c94a117721b3e946" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 280px;">             <h4 style="color: #20343C;">                 San Francisco antes de Yerba Loca             </h4>              <b>Fecha:</b> 03/12/2026<br>             <b>Matriz:</b> Agua superficial<br>              <hr>              <b>pH:</b> 4,672 <br>              Referencia para riego: pH 5,5–9,0              <hr>              <small>             Fuente: reporte presentado a la SMA,             tabla 6, laboratorio CEA.             </small>         </div>         </div>`)[0];
-                popup_623ecb37fb2d711c9e5cc84d118a9817.setContent(html_dd8e27acb667b0b7c94a117721b3e946);
-            
-        
-
-        circle_marker_788860d4c48be8fb79da9fe9dd0660e5.bindPopup(popup_623ecb37fb2d711c9e5cc84d118a9817)
-        ;
-
-        
-    
-    
-            circle_marker_788860d4c48be8fb79da9fe9dd0660e5.bindTooltip(
-                `<div>
-                     San Francisco antes de Yerba Loca: 4,672 
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var layer_control_c44bf02e1925433be9bd0f97358bc7a2_layers = {
-                base_layers : {
-                    "Manganeso total" : feature_group_a391acaef65afdc48351133053b7a483,
-                    "Manganeso disuelto" : feature_group_0dd2216f1cc12f187cebdc9dfb7b2e45,
-                    "Ars\u00e9nico*" : feature_group_9519257fc0988db51ff88e1e9e5d70cb,
-                    "Cadmio*" : feature_group_45b2ced68cfb3abeb20ed28f26078a6a,
-                    "Cobre*" : feature_group_9ca15dd501e50e2a7f01b5363bd23510,
-                    "Hierro*" : feature_group_975898298e1fd71e415101ff1189eda7,
-                    "Molibdeno*" : feature_group_28f0c30ab5f8156b89758a603c147045,
-                    "pH" : feature_group_dcf3f05a6f80655d8e2c5d0eee3c4475,
-                },
-                overlays :  {
-                },
-            };
-            let layer_control_c44bf02e1925433be9bd0f97358bc7a2 = L.control.layers(
-                layer_control_c44bf02e1925433be9bd0f97358bc7a2_layers.base_layers,
-                layer_control_c44bf02e1925433be9bd0f97358bc7a2_layers.overlays,
-                {
-  "position": "topright",
-  "collapsed": false,
-  "autoZIndex": true,
-}
-            ).addTo(map_7ccaee0f32da37f0b7232811e1bcdd0f);
-
-        
-    
-            map_7ccaee0f32da37f0b7232811e1bcdd0f.fitBounds(
-                [[-33.18258280232943, -70.33664971377368], [-33.24919872244658, -70.34491921285304], [-33.340901554142896, -70.36411049871643], [-33.34459069877405, -70.36407131883554], [-33.3738928171645, -70.39811971217598]],
-                {"padding": [40, 40]}
-            );
-        
 </script>
 </html>

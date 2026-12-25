@@ -4,6 +4,16 @@ Proyecto independiente de análisis de datos y divulgación científica.
 
 **Autor:** Luis Ignacio Figueroa Gómez, Bioquímico.
 
+## Informes de divulgación científica
+
+- **[Segunda versión — 25 de diciembre de 2026](Informe_calidad_aguas_Mapocho_2026_v2.pdf)**  
+  Análisis histórico, temporal, multielemental, fisicoquímico e hidrográfico, con datos de muestreo hasta el 22 de diciembre de 2026.
+
+- [Primera versión — 22 de diciembre de 2026](Informe_calidad_aguas_Mapocho_2026.pdf)  
+  Antecedente documental del proyecto y análisis exploratorio inicial.
+
+Ambos informes forman parte de un proyecto independiente de divulgación científica.
+
 ## Visor interactivo
 
 [Explorar el visor de calidad de aguas superficiales](https://luisignaciofigueroa.github.io/mapocho-calidad-agua-2026/)

@@ -98,71 +98,154 @@ body:has(#figures-dialog[open]){overflow:hidden}
 .figure-actions a{text-decoration:none;display:inline-block}
 @media(max-width:680px){#figures-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}.figure-header{padding:12px}.figure-header h2{font-size:18px}.figure-content{padding:12px}.figure-grid{grid-template-columns:1fr;gap:12px}.figure-preview img{height:auto;max-height:280px}}
 @media(max-width:380px){#figures-open{margin-left:0}}
+/* Interfaz 3.0: navegación por tareas, selección histórica y rótulos del mapa. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:white}
+#topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 23px 11px;border-bottom:1px solid var(--line);background:#fff}
+.brand{min-width:0}.brand .eyebrow{margin:0 0 4px;font-size:11px}.brand h1{font-size:25px;margin:0}.brand .subtitle{font-weight:normal;font-size:13px;margin:5px 0 0}.byline{color:var(--muted);font-size:12px}.brand-separator{color:var(--muted)}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;flex-shrink:0}.top-actions .btn{text-decoration:none;white-space:nowrap;padding:8px 12px}.top-actions #figures-open{margin:0}
+.view-nav{display:flex;justify-content:space-between;align-items:center;background:white;padding:0 23px;border-bottom:1px solid var(--line);gap:14px}.view-nav .tabs{border:0;flex-shrink:0;margin:0;gap:20px}.view-nav .tabs button{font-size:14px;padding:11px 3px 9px;white-space:nowrap}.view-hint{font-size:12px;color:var(--muted);text-align:right}
+#app{height:auto;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(410px,440px);min-height:0}
+body.history-view #app{grid-template-columns:minmax(0,1fr) minmax(500px,54%)}
+#map-area{min-height:440px}
+@media(min-width:900px){body{height:100vh;height:100dvh;overflow:hidden}#app{overflow:hidden}#map-area{min-height:0}aside{padding:18px 22px 22px;min-width:0}}
+aside{box-shadow:none;border-left:1px solid var(--line);padding:17px 19px 22px;min-width:0}
+.coverage{padding:8px 10px;gap:9px;margin:0 0 8px;border-radius:7px}.coverage strong{font-size:19px}.coverage span{font-size:11px}.coverage .dates{padding-top:6px}
+#status{margin:3px 0 14px;font-size:11px;min-height:0}
+.section-title{font-size:16px;margin:4px 0 12px;font-weight:700}.results-heading{margin:16px 0 6px}.tight{margin:4px 0 8px}
+.filters{gap:11px;margin-bottom:15px}label{font-size:12px;margin-bottom:5px}select,input[type=date]{font:inherit;border:1px solid #bbc9cc;border-radius:6px;background:white;color:var(--ink);padding:8px 9px;min-width:0;width:100%;min-height:38px}button:disabled{opacity:.55;cursor:default}
+.summary{border-radius:7px}.summary-grid b{font-size:21px}.summary-grid{gap:10px}
+#table-scroll{max-height:45vh;border-radius:7px}td:first-child{width:auto}
+#advanced{margin-top:16px;padding:10px;border-radius:7px}.advanced-fields{gap:10px}.reset-btn{margin-top:11px}.map-controls{position:absolute;z-index:600;top:12px;right:12px;max-width:min(245px,54%);padding:8px 10px;background:white;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 5px #0002;font-size:12px}.map-controls .check-line{margin:0;font-size:12px}.map-controls .note{display:block;font-size:10px;margin-top:4px}.map-controls .note:empty{display:none}
+.check-line{display:flex;gap:6px;align-items:center;font-weight:normal;margin:8px 0 0;cursor:pointer}.check-line input{accent-color:var(--teal);margin:0;flex-shrink:0}.map-key{position:absolute;z-index:600;left:12px;bottom:80px;display:grid;gap:3px;background:white;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11px;box-shadow:0 1px 5px #0002}.map-key span{display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;display:inline-block;border-radius:50%}.dot.rust{background:var(--rust)}.dot.teal{background:var(--teal)}.dot.gray{background:var(--muted)}.triangle{color:var(--teal);font-style:normal;font-weight:700;font-size:14px;line-height:11px}.map-factor-label{background:none;border:0;pointer-events:none!important}.map-factor-label span{display:block;background:#fff;color:#973d2c;border:1px solid #cf978b;border-radius:4px;text-align:center;padding:2px 5px;font-weight:700;font-size:12px;line-height:17px;white-space:nowrap;box-shadow:0 1px 2px #0001}
+.builder{display:grid;gap:8px;border:1px solid var(--line);border-radius:9px;background:var(--pale);padding:13px;margin:0 0 15px}.builder-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}.builder-head label{margin:0}.builder .tight{margin:-3px 0 0;font-size:11px}.add-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.add-row .btn{padding:7px 12px}.text-btn{color:var(--teal);background:transparent;border:0;text-decoration:underline;text-underline-offset:2px;font:inherit;font-size:11px;padding:3px;cursor:pointer}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips:empty::before{content:"Ninguna selección";color:var(--muted);font-size:11px}.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #c0d1d4;border-radius:5px;padding:5px 7px;background:white;font-size:11px;color:var(--ink);max-width:100%;white-space:normal;text-align:left}.chip:hover{background:#e7eeee}.chip .chip-x{font-size:15px;color:var(--muted);line-height:1}.small-label{font-size:11px;color:var(--muted);font-weight:normal}.builder .chart-controls{margin:0}.date-checks{max-height:170px;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;padding:6px 0}.date-tools{display:flex;justify-content:flex-start;gap:12px}.date-checks label{font-weight:normal;font-size:11px;margin:0;display:flex;gap:6px;align-items:center}.date-checks input{accent-color:var(--teal)}
+#campaign-dates{padding:5px 0 0;border-top:1px solid var(--line)}#campaign-dates summary,#chart-advanced summary{font-size:12px;color:var(--teal)}#chart-advanced{padding:8px 0;margin-bottom:8px}.chart-controls{gap:8px;margin:0 0 8px}.chart-card{border:1px solid var(--line);border-radius:8px;margin-top:12px;padding:10px;background:white}.chart-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.chart-card h3{margin:0;font-size:13px}.chart-card canvas{display:block;width:100%;height:280px}.series-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;margin:5px 0 6px}.series-legend span{display:inline-flex;align-items:center;gap:5px;overflow-wrap:anywhere;max-width:100%}.chart-card .note{font-size:11px;margin:5px 0 0}.chart-card .btn{white-space:nowrap;flex-shrink:0;font-size:10px;padding:5px 7px}.chart-tooltip{white-space:pre-line;max-width:calc(100% - 10px);line-height:1.4}.export-row{margin:12px 0 4px}#history-points{max-height:350px;overflow:auto;border:1px solid var(--line);border-radius:6px}#history-points tr.excluded{opacity:.55}.point-check{accent-color:var(--teal)}#history-points th:first-child,#history-points td:first-child{width:30px;padding-right:4px}#history-data-details{margin:10px 0}.builder input[type=date]{font-size:12px}
+#map-history-hint{font-size:12px;line-height:1.35}.history-view #map-key{display:none}.station-selected-icon{border:2px solid white;border-radius:50%;box-shadow:0 0 0 2px #20343c77;text-align:center;color:white;font-size:12px;line-height:20px;font-weight:bold}
+@media(min-width:1450px){#app{grid-template-columns:minmax(0,1fr) 470px}.brand h1{font-size:28px}}
+@media(max-width:899px){body{height:auto;display:block}#topbar{align-items:flex-start;padding:12px 16px;gap:10px;flex-wrap:wrap}.brand h1{font-size:22px}.brand .subtitle{font-size:12px}.top-actions{justify-content:flex-start;gap:7px}.top-actions .btn{font-size:11px;padding:7px 9px}.view-nav{padding:0 16px;gap:4px}.view-nav .tabs{width:100%;gap:12px}.view-nav .tabs button{font-size:13px;flex:1}.view-hint{display:none}#app,body.history-view #app{display:flex;flex-direction:column}#map-area{height:45vh;min-height:300px}aside{border-left:0;padding:15px;min-height:0;overflow:visible}.map-key{bottom:78px;font-size:10px;padding:6px 8px}.map-controls{max-width:55%;padding:6px 8px}.map-controls .check-line{font-size:11px}.chart-card canvas{height:250px}#table-scroll{max-height:52vh}}
+@media(max-width:420px){.coverage{grid-template-columns:repeat(2,minmax(0,1fr))}.coverage .dates{grid-column:span 2}.brand-separator{display:none}.byline{display:block;margin-top:2px}.map-controls{max-width:65%}.map-key{padding:5px 7px}.chart-card{padding:8px}.chart-controls{gap:6px}.chart-controls select{font-size:12px}.chart-card canvas{height:240px}}
+
+
+/* Interfaz 3.1: selección compacta y codificación independiente de estación y parámetro. */
+body.history-view #coverage{display:none}
+body.history-view #status{margin:0 0 7px}
+.history-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.history-heading .section-title{margin:0}
+.history-heading .btn{white-space:nowrap}
+.builder{gap:10px;padding:10px;margin-bottom:10px}
+.builder-group{display:grid;gap:5px;min-width:0;align-content:start}
+.builder-head{margin-top:0}
+.builder .tight{margin:0}
+.builder .chips{max-height:112px;overflow:auto;align-content:start}
+.builder .chip{padding:3px 6px;gap:5px}
+.builder-group .add-row select,.builder-group input[type=date]{min-height:33px;padding:5px 8px}
+.period-group{border-top:1px solid var(--line);padding-top:8px}
+@media(min-width:1280px){.builder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.period-group{grid-column:1/-1}.builder-group .add-row .btn{padding:5px 8px}}
+.map-bottom-actions{position:absolute;z-index:600;bottom:39px;left:12px;display:flex;gap:5px;flex-wrap:wrap;max-width:90%}
+#center-map,#show-all-stations{position:static;background:white;border:1px solid #b8c7ca;border-radius:5px;padding:8px 10px;box-shadow:0 1px 5px #0002;font-weight:bold}
+.selected-station-marker{background:none;border:0;filter:drop-shadow(0 1px 1px #20343c66)}
+.shape-icon{flex:0 0 auto;display:block}
+.color-swatch{width:12px;height:10px;border-radius:2px;display:inline-block;flex:0 0 auto}
+.chart-legends{display:grid;gap:4px;margin:5px 0 4px}
+.legend-group>b{font-size:10px;color:var(--muted);display:block}
+.legend-group .series-legend{margin:3px 0 0;gap:4px 10px}
+.series-legend small{font-size:10px;color:var(--muted)}
+#chart-advanced .check-line{margin:6px 0 9px}
+#history-summary{padding:6px 10px}
+#history-summary .summary-grid{margin:3px 0}
+@media(max-width:480px){.history-heading .section-title{font-size:15px}.history-heading .btn{font-size:11px;padding:6px 8px}}
+
 </style>
 </head>
 <body>
+<header id="topbar">
+  <div class="brand">
+    <p class="eyebrow">Proyecto independiente de divulgación científica</p>
+    <h1>Calidad de aguas superficiales</h1>
+    <p class="subtitle">Cuenca del río Mapocho y otros cauces del Maipo <span class="brand-separator">·</span> <span class="byline">Luis Ignacio Figueroa Gómez</span></p>
+  </div>
+  <div class="top-actions">
+    <button type="button" id="figures-open" class="btn" aria-haspopup="dialog" aria-controls="figures-dialog">Figuras científicas</button>
+    <a class="btn primary" href="Informe_calidad_aguas_Mapocho_2026_v2.pdf" target="_blank" rel="noopener noreferrer">Informe actualizado (PDF)</a>
+  </div>
+</header>
+<nav class="view-nav" aria-label="Modo de exploración">
+  <div class="tabs" role="tablist" aria-label="Modo de exploración">
+    <button id="tab-results" role="tab" aria-selected="true" aria-controls="results" disabled>Mapa por campaña</button>
+    <button id="tab-history" role="tab" aria-selected="false" aria-controls="history" disabled>Comparación histórica</button>
+  </div>
+  <span class="view-hint" id="view-hint">Selecciona un parámetro y una fecha.</span>
+</nav>
 <div id="app">
 <main id="map-area" aria-label="Mapa de estaciones de monitoreo">
-<div id="map"></div>
-<div id="map-message" role="status">Cargando cartografía…</div>
-<button id="center-map" disabled>Centrar resultados</button>
+  <div id="map"></div>
+  <div id="map-message" role="status">Cargando cartografía…</div>
+  <div class="map-controls" id="map-controls">
+    <label class="check-line" id="label-toggle-wrap"><input type="checkbox" id="show-labels" checked> Rótulos de superación</label>
+    <span class="note" id="label-status" aria-live="polite"></span>
+    <div id="map-history-hint" hidden>Haz clic en una estación para añadirla o quitarla del gráfico.</div>
+  </div>
+  <div id="map-key" class="map-key">
+    <span><i class="dot rust"></i> Sobre referencia</span><span><i class="dot teal"></i> Sin superación</span><span><i class="triangle">▽</i> Censurado</span><span><i class="dot gray"></i> Sin comparación</span>
+  </div>
+  <div class="map-bottom-actions"><button id="center-map" disabled>Centrar resultados</button><button id="show-all-stations" hidden>Ver todas</button></div>
 </main>
 <aside id="panel-campanas">
-<header>
-<p class="eyebrow">Proyecto independiente de divulgación científica</p>
-<h1>Calidad de aguas superficiales</h1>
-<p class="subtitle">Cuenca del río Mapocho y otros cauces del Maipo</p>
-<p class="author">Luis Ignacio Figueroa Gómez</p>
-<p class="note">
-    <a href="Informe_calidad_aguas_Mapocho_2026_v2.pdf"
-       target="_blank" rel="noopener noreferrer">
-        <strong>Consultar informe científico actualizado (PDF)</strong>
-    </a>
-    <br>
-    <a href="Informe_calidad_aguas_Mapocho_2026.pdf"
-       target="_blank" rel="noopener noreferrer">
-        Consultar primera versión
-    </a>
-</p> 
-<div id="coverage" class="coverage" aria-label="Cobertura de la base">
-<div><strong>—</strong><span>Determinaciones</span></div><div><strong>—</strong><span>Identidades de monitoreo</span></div><div><strong>—</strong><span>Estaciones en el mapa</span></div><div><strong>—</strong><span>Parámetros</span></div>
-</div>
-</header>
-<div class="filters" aria-label="Filtros de consulta">
-<div class="field wide"><label for="station">Estación o punto de monitoreo</label><select id="station" disabled></select></div>
-<div class="field"><label for="date">Fecha de muestreo</label><select id="date" disabled></select></div>
-<div class="field"><label for="mode">Representación</label><select id="mode" disabled><option value="raw">Resultado original</option><option value="factor">Veces la referencia</option></select></div>
-<div class="field wide"><label for="parameter">Parámetro y unidad</label><select id="parameter" disabled></select></div>
-<details id="advanced"><summary id="advanced-label">Filtros adicionales</summary><div class="advanced-fields">
-<div class="field wide"><label for="sector">Sector hidrográfico</label><select id="sector" disabled></select></div>
-<div class="field"><label for="source">Fuente</label><select id="source" disabled></select></div>
-<div class="field"><label for="matrix">Clasificación de matriz</label><select id="matrix" disabled></select></div>
-</div></details>
-</div>
-<div class="button-row"><button id="reset" class="btn" disabled>Restablecer filtros</button><button type="button" id="figures-open" class="btn" aria-haspopup="dialog" aria-controls="figures-dialog">Figuras científicas</button></div>
-<div id="status" role="status" aria-live="polite">Cargando datos auditados…</div>
-<div class="tabs" role="tablist" aria-label="Visualización de resultados">
-<button id="tab-results" role="tab" aria-selected="true" aria-controls="results" disabled>Resultados</button>
-<button id="tab-history" role="tab" aria-selected="false" aria-controls="history" disabled>Evolución temporal</button>
-</div>
-<section id="results" role="tabpanel" aria-labelledby="tab-results">
-<div id="selection-summary" class="summary" hidden></div>
-<div id="table-scroll"><table><thead><tr><th>Estación / documento</th><th>Resultado</th></tr></thead><tbody id="rows"><tr><td colspan="2">Cargando…</td></tr></tbody></table></div>
-<div id="detail-panel" hidden></div>
-</section>
-<section id="history" role="tabpanel" aria-labelledby="tab-history" hidden>
-<p class="note">Incluye todas las fechas de la estación seleccionada dentro de los filtros activos, independientemente de la fecha del mapa.</p>
-<div id="history-empty" class="history-empty">Selecciona una estación para consultar su evolución.</div>
-<div id="history-content" hidden>
-<h2 id="history-title"></h2>
-<div class="chart-controls"><div><label for="chart-scale">Escala vertical</label><select id="chart-scale"><option value="linear">Lineal</option><option value="log">Logarítmica</option></select></div>
-<div><label for="chart-time">Espaciado horizontal</label><select id="chart-time"><option value="campaign">Campañas equidistantes</option><option value="real">Fechas cronológicas</option></select></div></div>
-<div class="chart-wrap"><canvas id="history-chart" role="img" aria-label="Gráfico temporal de observaciones"></canvas><div id="chart-tooltip" class="chart-tooltip" hidden></div></div>
-<p id="chart-note" class="note"></p>
-<div id="history-points"></div>
-</div>
-</section>
-<details open><summary>Cómo interpretar el mapa</summary>
+  <div class="panel-top">
+    <div id="coverage" class="coverage" aria-label="Cobertura de la base">
+      <div><strong>—</strong><span>Determinaciones</span></div><div><strong>—</strong><span>Identidades de monitoreo</span></div><div><strong>—</strong><span>Estaciones en el mapa</span></div><div><strong>—</strong><span>Parámetros</span></div>
+    </div>
+    <p id="status" role="status" aria-live="polite">Cargando datos auditados…</p>
+  </div>
+  <section id="results" role="tabpanel" aria-labelledby="tab-results">
+    <h2 class="section-title">Explorar una campaña</h2>
+    <div class="filters">
+      <div class="field wide"><label for="parameter">¿Qué parámetro quieres consultar?</label><select id="parameter" disabled></select></div>
+      <div class="field wide"><label for="date">Fecha de muestreo</label><select id="date" disabled></select></div>
+    </div>
+    <div id="selection-summary" class="summary" hidden></div>
+    <h2 class="section-title results-heading">Resultados de la campaña</h2>
+    <p class="note tight">Selecciona un punto en el mapa o una fila para consultar la medición y su fuente.</p>
+    <div id="table-scroll"><table><thead><tr><th>Estación / documento</th><th>Resultado</th></tr></thead><tbody id="rows"><tr><td colspan="2">Cargando…</td></tr></tbody></table></div>
+  </section>
+  <section id="history" role="tabpanel" aria-labelledby="tab-history" hidden>
+    <div class="history-heading"><h2 class="section-title">Construye tu comparación</h2><button class="btn primary" type="button" id="history-toggle" aria-expanded="true" aria-controls="history-builder" disabled>Ver gráficos</button></div>
+    <div class="builder" id="history-builder">
+      <div class="builder-group">
+      <div class="builder-head"><label for="history-station">Estaciones seleccionadas</label><button id="clear-stations" class="text-btn" type="button">Quitar todas</button></div>
+      <p class="note tight">Pulsa estaciones en el mapa o añádelas desde la lista (incluye puntos sin coordenadas).</p>
+      <div class="chips" id="station-chips"></div>
+      <div class="add-row"><select id="history-station" aria-label="Añadir estación" disabled></select><button class="btn" id="add-station" disabled>Añadir</button></div>
+      </div><div class="builder-group">
+      <div class="builder-head"><label for="history-parameter">Parámetros</label><button id="clear-parameters" class="text-btn" type="button">Quitar todos</button></div>
+      <div class="chips" id="parameter-chips"></div>
+      <div class="add-row"><select id="history-parameter" aria-label="Añadir parámetro" disabled></select><button class="btn" id="add-parameter" disabled>Añadir</button></div>
+      </div><div class="builder-group period-group">
+      <div class="builder-head"><label>Periodo de muestreo</label><button id="dates-reset" class="text-btn" type="button">Todo el periodo</button></div>
+      <div class="chart-controls"><div><label for="date-from" class="small-label">Desde</label><input id="date-from" type="date"></div><div><label for="date-to" class="small-label">Hasta</label><input id="date-to" type="date"></div></div>
+      <details id="campaign-dates"><summary id="campaign-summary">Elegir campañas concretas</summary><div class="date-tools"><button class="text-btn" id="dates-all">Incluir todas</button><button class="text-btn" id="dates-none">Excluir todas</button></div><div id="date-checks" class="date-checks"></div></details>
+      </div>
+    </div>
+    <div id="history-empty" class="history-empty">Selecciona una o más estaciones para construir el gráfico histórico.</div>
+    <div id="history-content" hidden>
+      <div class="chart-controls"><div><label for="history-mode">Representación</label><select id="history-mode"><option value="raw">Concentración / valor original</option><option value="factor">Veces la referencia</option></select></div><div><label for="chart-scale">Escala vertical</label><select id="chart-scale"><option value="linear">Lineal</option><option value="log">Logarítmica</option></select></div></div>
+      <details id="chart-advanced"><summary>Opciones del gráfico</summary><label class="check-line" id="group-choice"><input id="group-params" type="checkbox" checked> Agrupar parámetros con la misma unidad</label><label for="chart-time">Espaciado horizontal</label><select id="chart-time"><option value="real">Fechas cronológicas</option><option value="campaign">Campañas equidistantes</option></select><label class="check-line"><input id="connect-series" type="checkbox"> Unir observaciones consecutivas disponibles</label></details>
+      <div id="history-summary" class="summary"></div>
+      <div id="charts"></div>
+      <div class="button-row export-row"><button class="btn primary" id="download-data">Descargar selección (CSV)</button><button class="btn" id="restore-points">Reincorporar determinaciones</button></div>
+      <details id="history-data-details"><summary id="history-data-title">Determinaciones de la selección</summary><p class="note tight">Desmarca una determinación para excluirla del gráfico y de la descarga. La base original no cambia.</p><div id="history-points"></div></details>
+    </div>
+  </section>
+  <div id="detail-panel" hidden></div>
+  <details id="advanced"><summary id="advanced-label">Filtros adicionales</summary>
+    <div class="advanced-fields">
+      <div class="field wide"><label for="sector">Sector hidrográfico</label><select id="sector" disabled></select></div>
+      <div class="field"><label for="source">Fuente</label><select id="source" disabled></select></div>
+      <div class="field"><label for="matrix">Clasificación de matriz</label><select id="matrix" disabled></select></div>
+      <div class="field wide" id="map-mode-field"><label for="mode">Representación de la campaña</label><select id="mode" disabled><option value="raw">Resultado original</option><option value="factor">Veces la referencia</option></select></div>
+    </div>
+    <button id="reset" class="btn reset-btn" disabled>Restablecer todos los filtros</button>
+  </details>
+<details><summary>Cómo interpretar el mapa</summary>
 <div class="legend">
 <div><span class="legend-symbol" style="color:#2c6b79">●</span> Cuantificado sin superación de la referencia</div>
 <div><span class="legend-symbol" style="color:#b2503b">●</span> Superación cuantificada</div>
@@ -172,11 +255,13 @@ body:has(#figures-dialog[open]){overflow:hidden}
 </div>
 <p class="note">Los círculos cuantificados cambian de tamaño según la magnitud relativa dentro del parámetro y campaña seleccionados. Los tamaños no son comparables entre campañas ni parámetros. Los límites censurados no son concentraciones y se dibujan con triángulos de tamaño fijo. pH y variables de escala no proporcional mantienen tamaño fijo.</p>
 <p class="note">Las estaciones utilizan coordenadas oficiales BNA o nominales CEA/RCA. Los puntos sin coordenadas se muestran únicamente en la tabla. Si hay varios registros en una estación, el marcador permite revisar cada uno; no se promedian.</p>
-<p class="note">Los colores no representan toxicidad, riesgo sanitario ni áreas contaminadas. Las comparaciones de matrices probables son exploratorias.</p>
+<p class="note">Los colores no representan toxicidad, riesgo sanitario ni áreas contaminadas. Las comparaciones de matrices probables son exploratorias. Los rótulos de superación corresponden a factores cuantificados; si un lugar tiene varios valores superiores a la referencia, el rótulo muestra su rango. La ubicación del símbolo no cambia. En comparación histórica, las formas identifican estaciones y los colores identifican parámetros, no superaciones.</p>
 </details>
 <details><summary>Fuentes y metodología</summary>
 <p id="scope" class="note"></p>
 <ul class="linklist">
+<li><a href="Informe_calidad_aguas_Mapocho_2026_v2.pdf" target="_blank" rel="noopener noreferrer">Segunda versión del informe científico (25/12/2026)</a></li>
+<li><a href="Informe_calidad_aguas_Mapocho_2026.pdf" target="_blank" rel="noopener noreferrer">Primera versión del informe científico (22/12/2026)</a></li>
 <li><a href="https://lobarnechea.cl/Noticias/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho/" target="_blank" rel="noopener noreferrer">Municipalidad de Lo Barnechea: muestreo del 26/11/2026</a></li>
 <li><a href="https://snifa.sma.gob.cl/General/Descargar/2071300009351#page=10" target="_blank" rel="noopener noreferrer">Reporte a la SMA: resultados del 03/12/2026, tabla 6</a></li>
 <li><a href="https://snifa.sma.gob.cl/General/Descargar/2071300009351#page=8" target="_blank" rel="noopener noreferrer">Coordenadas CEA, tabla 3</a></li>
@@ -342,8 +427,38 @@ document.addEventListener("DOMContentLoaded", async () => {
  function safeLink(url){try{const u=new URL(url);return ["http:","https:"].includes(u.protocol)?u.href:null}catch{return null}}
  function linkSource(r){const u=safeLink(r.fuente_documental);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Consultar fuente original</a>':esc(r.fuente_documental||"No informada");}
  const fixedRadius = r => !r.unidad_homologada || /^pH_/.test(r.parametro_homologado)||["temperatura","potencial_redox"].includes(r.parametro_homologado);
- let mapa=null,capa=null,positions=[],selected=[],historyRows=[],rowsByID=new Map(),stationByID=new Map(),paramByKey=new Map(),all=[],stations=[],params=[],meta={},selectedTab="results";
- let mapTilesFailed=false,chartMarkers=[];
+ let mapa=null,capa=null,labels=null,positions=[],selected=[],rowsByID=new Map(),stationByID=new Map(),paramByKey=new Map(),all=[],stations=[],params=[],meta={},selectedTab="results",mapTilesFailed=false,labelsData=[],ready=false,chartModels=[];
+ const selectedStations=new Set(),selectedParams=new Set(),excludedDates=new Set(),excludedRecords=new Set();
+ const PALETTE=["#2c6b79","#b2503b","#77639c","#ae7629","#457b55","#5b6d99","#a34b70","#5b7379","#846039","#2e8790","#705f39","#43577d","#934535","#3c793d","#196d9c","#a14b96","#6c4b25","#4e6762","#7d5c85","#8b5c69"];
+ const stationShapes=new Map(),paramColors=new Map();
+ const shapeKinds=["circle","square","triangle","diamond","hexagon","pentagon","down","star","cross","x","left","right"];
+ const stationInk="#20343c";
+ function shapeForStation(id){
+  if(!stationShapes.has(id))stationShapes.set(id,stationShapes.size);
+  const index=stationShapes.get(id);
+  return {kind:shapeKinds[index%shapeKinds.length],number:index>=shapeKinds.length?String(index+1):""};
+ }
+ function colorForParam(k){if(!paramColors.has(k))paramColors.set(k,seriesColor(paramColors.size));return paramColors.get(k);}
+ function vertices(kind){
+  const polygons={square:[[-.83,-.83],[.83,-.83],[.83,.83],[-.83,.83]],triangle:[[0,-1],[.95,.8],[-.95,.8]],diamond:[[0,-1],[1,0],[0,1],[-1,0]],down:[[-.95,-.8],[.95,-.8],[0,1]],left:[[1,-.85],[1,.85],[-1,0]],right:[[-1,-.85],[1,0],[-1,.85]],cross:[[-.36,-1],[.36,-1],[.36,-.36],[1,-.36],[1,.36],[.36,.36],[.36,1],[-.36,1],[-.36,.36],[-1,.36],[-1,-.36],[-.36,-.36]],x:[[-.72,-1],[0,-.28],[.72,-1],[1,-.72],[.28,0],[1,.72],[.72,1],[0,.28],[-.72,1],[-1,.72],[-.28,0],[-1,-.72]]};
+  if(polygons[kind])return polygons[kind];
+  const n=kind==="hexagon"?6:kind==="pentagon"?5:10;
+  return Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,r=kind==="star"&&i%2?.48:1;return [Math.cos(a)*r,Math.sin(a)*r];});
+ }
+ function shapeSVG(s,color,size=15){
+  const r=8.3,shape=s.kind==="circle"?'<circle cx="10" cy="10" r="'+r+'"/>':'<polygon points="'+vertices(s.kind).map(([x,y])=>(10+x*r).toFixed(2)+","+(10+y*r).toFixed(2)).join(" ")+'"/>';
+  return '<svg class="shape-icon" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 20 20"><g fill="'+color+'" stroke="#fff" stroke-width="1.2" stroke-linejoin="round">'+shape+'</g>'+(s.number?'<text x="10" y="12.5" text-anchor="middle" font-size="8" font-weight="bold" font-family="Arial" fill="#fff">'+s.number+'</text>':'')+'</svg>';
+ }
+ function drawSymbol(ctx,s,color,x,y,r=5.8,limited=false){
+  ctx.save();ctx.translate(x,y);ctx.beginPath();
+  if(s.kind==="circle")ctx.arc(0,0,r,0,Math.PI*2);
+  else{vertices(s.kind).forEach(([px,py],i)=>i?ctx.lineTo(px*r,py*r):ctx.moveTo(px*r,py*r));ctx.closePath();}
+  ctx.lineJoin="round";ctx.fillStyle=limited?"#fff":color;ctx.fill();ctx.strokeStyle=limited?color:"#fff";ctx.lineWidth=limited?1.65:.75;ctx.stroke();
+  if(s.number){ctx.font="bold "+Math.max(7,r*.95)+"px Arial";ctx.fillStyle=limited?color:"#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(s.number,0,0);}
+  if(limited){ctx.strokeStyle=color;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,r+1);ctx.lineTo(0,r+6);ctx.moveTo(-2.5,r+3.5);ctx.lineTo(0,r+6);ctx.lineTo(2.5,r+3.5);ctx.stroke();}
+  ctx.restore();
+ }
+ function seriesColor(i){return i<PALETTE.length?PALETTE[i]:("hsl("+((i*137.508)%360).toFixed(2)+", 58%, "+(34+((i%4)*5))+"%)");}
  function mapMessage(text){$("map-message").textContent=text;$("map-message").hidden=!text;}
  try {
   if(!window.L)throw Error("No se cargó Leaflet");
@@ -352,8 +467,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   tiles.on("tileerror",()=>{mapTilesFailed=true;if(positions.length)mapMessage("No se pudo cargar el fondo OpenStreetMap. Los resultados permanecen disponibles.");});
   tiles.on("tileload",()=>{if(mapTilesFailed){mapTilesFailed=false;if(positions.length)mapMessage("");}});
   tiles.addTo(mapa);L.control.scale({imperial:false}).addTo(mapa);capa=L.layerGroup().addTo(mapa);
+  mapa.createPane("factorLabels");mapa.getPane("factorLabels").style.zIndex=630;mapa.getPane("factorLabels").style.pointerEvents="none";
+  labels=L.layerGroup().addTo(mapa);
+  mapa.on("moveend zoomend resize",()=>requestAnimationFrame(renderLabels));
   mapMessage("");
- } catch(error){console.warn(error);mapMessage("La cartografía no está disponible. Puedes consultar la tabla de resultados.");}
+ } catch(error){console.warn(error);mapMessage("La cartografía no está disponible. Puedes consultar los resultados y construir gráficos con los selectores.");}
  const coord = s => s&&s.apto_mapa_estacion===true&&valid(s.latitud_estacion_web)&&valid(s.longitud_estacion_web)&&Math.abs(s.latitud_estacion_web)<=90&&Math.abs(s.longitud_estacion_web)<=180;
  const geo = r => r.apto_mapa_integrado===true&&coord(stationByID.get(r.id_estacion_web));
  async function load(name){const res=await fetch("datos/"+name);if(!res.ok)throw Error(name+": HTTP "+res.status);return res.json();}
@@ -374,26 +492,10 @@ document.addEventListener("DOMContentLoaded", async () => {
  function filteredBase(){
   return all.filter(r=>(!$("sector").value||r.sector_hidrografico===$("sector").value)&&(!$("source").value||r.base_origen===$("source").value)&&(!$("matrix").value||r.matriz_clasificada===$("matrix").value));
  }
- function filteredStation(){return filteredBase().filter(r=>!$("station").value||r.id_estacion_web===$("station").value);}
- function updateOptions({station,date,parameter}={}){
-  const base=filteredBase(), ids=new Set(base.map(r=>r.id_estacion_web));
-  const active=["sector","source","matrix"].filter(k=>$(k).value).length;$("advanced-label").textContent="Filtros adicionales"+(active?" · "+active+" activo(s)":"");
-  setOptions("station",[["","Todas las estaciones y puntos"],...stations.filter(s=>ids.has(s.id_estacion_web)).sort((a,b)=>sort(a.etiqueta_selector,b.etiqueta_selector)).map(s=>[s.id_estacion_web,s.etiqueta_selector])],station,"");
-  const sub=filteredStation();const dates=unique(sub.map(r=>r.fecha_muestreo)).sort().reverse();
-  setOptions("date",dates.map(d=>[d,fecha(d)]),date,dates[0]);
-  const available=new Set(sub.filter(r=>r.fecha_muestreo===$("date").value).map(paramKey));
-  const options=params.filter(p=>available.has(paramKey(p))).sort((a,b)=>sort(paramLabel(a.parametro_homologado,a.unidad_homologada),paramLabel(b.parametro_homologado,b.unidad_homologada))).map(p=>[paramKey(p),paramLabel(p.parametro_homologado,p.unidad_homologada)]);
-  setOptions("parameter",options,parameter,JSON.stringify(["Mn_total","mg/L"]));
-  const p=paramByKey.get($("parameter").value);const factorOption=$("mode").querySelector('option[value="factor"]');
-  factorOption.disabled=!p||!valid(p.Referencia_nch1333);if(factorOption.disabled&&$("mode").value==="factor")$("mode").value="raw";
-  $("mode").disabled=!options.length||factorOption.disabled;
-  render();
- }
- function openStation(id){setTab("history");updateOptions({station:id});$("tab-history").focus();}
  function renderCoverage(){
   $("coverage").innerHTML=[["determinaciones","Determinaciones"],["identidades_estaciones","Identidades de monitoreo"],["estaciones_georreferenciadas","Estaciones en el mapa"],["parametros","Parámetros"]].map(([k,label])=>'<div><strong>'+esc(intFmt(meta[k]))+'</strong><span>'+esc(label)+'</span></div>').join("")+'<span class="dates">Muestreos: '+fecha(meta.primera_fecha_muestreo)+' – '+fecha(meta.ultima_fecha_muestreo)+'</span>';
   $("scope").textContent=meta.alcance+" "+meta.cartografia;
-  $("version").textContent="Versión de datos "+meta.version_datos+" · Interfaz 2.2 · Último muestreo: "+fecha(meta.ultima_fecha_muestreo)+".";
+  $("version").textContent="Versión de datos "+meta.version_datos+" · Interfaz 3.1 · Último muestreo: "+fecha(meta.ultima_fecha_muestreo)+".";
  }
  function renderSummary(){
   const e=$("selection-summary");e.hidden=false;
@@ -421,73 +523,281 @@ document.addEventListener("DOMContentLoaded", async () => {
   const panel=$("detail-panel");panel.innerHTML='<button class="close" aria-label="Cerrar detalle" data-close>×</button><h2>Detalle de la determinación</h2><dl class="detail-list">'+fields.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v??"No informado")+'</dd>').join("")+'</dl><p>'+linkSource(r)+'</p><button class="btn" data-history="'+esc(r.id_estacion_web)+'">Ver evolución de esta estación</button>';panel.hidden=false;panel.scrollIntoView({block:"nearest",behavior:"smooth"});
  }
  function popup(rows,s){
-  return '<div class="popup-detail"><h3>'+esc(s.etiqueta_selector)+'</h3><p>'+fecha(rows[0].fecha_muestreo)+' · '+esc(s.tipo_coordenada_estacion_web)+'</p>'+rows.map(r=>'<hr><p><b>'+esc(resultText(r,$("mode").value))+'</b> · '+esc(stateText(r))+'</p><p>'+esc(matrixLabel(r.matriz_clasificada))+' · '+esc(r.informe_laboratorio||"Informe no informado")+'</p>'+(r.advertencia_geografica?'<p class="warning">'+esc(r.advertencia_geografica)+'</p>':'')+'<p>'+linkSource(r)+'</p><button class="btn" data-detail="'+esc(r.id_registro)+'">Detalle de la medición</button>').join("")+'<hr><button class="btn primary" data-history="'+esc(s.id_estacion_web)+'">Ver evolución temporal</button></div>';
+  return '<div class="popup-detail"><h3>'+esc(s.etiqueta_selector)+'</h3><p>'+fecha(rows[0].fecha_muestreo)+' · '+esc(s.tipo_coordenada_estacion_web)+'</p>'+rows.map(r=>'<hr><p><b>'+esc(resultText(r,$("mode").value))+'</b>'+(hasRef(r)&&$("mode").value==="raw"?' · '+esc(resultText(r,"factor"))+' referencia para riego':'')+' · '+esc(stateText(r))+'</p><p>'+esc(matrixLabel(r.matriz_clasificada))+' · '+esc(r.informe_laboratorio||"Informe no informado")+'</p>'+(r.advertencia_geografica?'<p class="warning">'+esc(r.advertencia_geografica)+'</p>':'')+'<p>'+linkSource(r)+'</p><button class="btn" data-detail="'+esc(r.id_registro)+'">Detalle de la medición</button>').join("")+'<hr><button class="btn primary" data-history="'+esc(s.id_estacion_web)+'">Ver evolución temporal</button></div>';
  }
- function fit(){if(mapa&&positions.length)mapa.fitBounds(positions,{padding:[36,36],maxZoom:13,animate:false});}
- function renderMap(){
-  positions=[];if(!mapa||!capa){$("center-map").disabled=true;return;}
-  capa.clearLayers();
+ function paramOptions(keys){return params.filter(p=>keys.has(paramKey(p))).sort((a,b)=>sort(paramLabel(a.parametro_homologado,a.unidad_homologada),paramLabel(b.parametro_homologado,b.unidad_homologada))).map(p=>[paramKey(p),paramLabel(p.parametro_homologado,p.unidad_homologada)]);}
+ function updateCampaignOptions({parameter,date}={}){
+  const base=filteredBase(),options=paramOptions(new Set(base.map(paramKey)));
+  setOptions("parameter",options,parameter,JSON.stringify(["Mn_total","mg/L"]));
+  const dates=unique(base.filter(r=>paramKey(r)===$("parameter").value).map(r=>r.fecha_muestreo)).sort().reverse();
+  setOptions("date",dates.map(d=>[d,fecha(d)]),date,dates[0]);
+  const p=paramByKey.get($("parameter").value),fo=$("mode").querySelector('option[value="factor"]');
+  fo.disabled=!p||!valid(p.Referencia_nch1333);
+  if(fo.disabled&&$("mode").value==="factor")$("mode").value="raw";
+  $("mode").disabled=!options.length||fo.disabled;
+  updateAdvancedLabel();
+ }
+ function updateAdvancedLabel(){
+  const active=["sector","source","matrix"].filter(k=>$(k).value).length;
+  $("advanced-label").textContent="Filtros adicionales"+(active?" · "+active+" activo(s)":"");
+ }
+ function selectedGeoPositions(){return [...selectedStations].map(id=>stationByID.get(id)).filter(coord).map(s=>[s.latitud_estacion_web,s.longitud_estacion_web]);}
+ function fit(allStations=false){
+  const chosen=selectedTab==="history"&&allStations!==true?selectedGeoPositions():[];
+  const target=chosen.length?chosen:positions;
+  if(mapa&&target.length)mapa.fitBounds(target,{padding:[45,45],maxZoom:13,animate:false});
+ }
+ function shortFactor(n){return new Intl.NumberFormat("es-CL",{maximumSignificantDigits:4,useGrouping:false}).format(n)+"×";}
+ function collides(a,b){return a.x<b.x+b.w+3&&a.x+a.w+3>b.x&&a.y<b.y+b.h+3&&a.y+a.h+3>b.y;}
+ function renderLabels(){
+  if(!mapa||!labels)return;
+  labels.clearLayers();
+  $("label-status").textContent="";
+  if(selectedTab!=="results"||!$("show-labels").checked||!labelsData.length)return;
+  const size=mapa.getSize(),mapRect=$("map").getBoundingClientRect();
+  const obstacles=positions.map(pos=>{const q=mapa.latLngToContainerPoint(pos);return {x:q.x-11,y:q.y-11,w:22,h:22};});
+  for(const el of [$("map-controls"),$("map-key"),$("center-map"),...$("map").querySelectorAll(".leaflet-control")]){
+   if(el.hidden)continue;const b=el.getBoundingClientRect();if(b.width&&b.height)obstacles.push({x:b.left-mapRect.left-3,y:b.top-mapRect.top-3,w:b.width+6,h:b.height+6});
+  }
+  let visible=0,placed=0;
+  // Largest observed factors get priority when text would overlap. No coordinates are moved.
+  const data=[...labelsData].sort((a,b)=>b.priority-a.priority);
+  for(const item of data){
+   const p=mapa.latLngToContainerPoint(item.pos);
+   if(p.x<0||p.y<0||p.x>size.x||p.y>size.y)continue;
+   visible++;
+   const w=Math.max(48,item.text.length*7.3+14),h=23;
+   const offsets=[];
+   for(const n of [18,30,45,62,82,108,138]){
+    for(const [dx,dy] of [[n,-n*.65],[-n,-n*.65],[n,n*.65],[-n,n*.65],[n,0],[-n,0],[0,-n],[0,n]])offsets.push([dx,dy]);
+   }
+   let box=null;
+   for(const [dx,dy] of offsets){
+    const x=dx>0?p.x+dx:dx<0?p.x+dx-w:p.x-w/2;
+    const y=p.y+dy-h/2;
+    const b={x,y,w,h};
+    if(x<5||y<5||x+w>size.x-5||y+h>size.y-5||obstacles.some(a=>collides(a,b)))continue;
+    box=b;break;
+   }
+   if(!box)continue;
+   obstacles.push(box);placed++;
+   const tx=Math.max(box.x,Math.min(box.x+box.w,p.x)),ty=Math.max(box.y,Math.min(box.y+box.h,p.y));
+   const tip=mapa.containerPointToLatLng([tx,ty]);
+   L.polyline([item.pos,tip],{pane:"factorLabels",weight:1.2,color:"#a95745",opacity:.85,interactive:false}).addTo(labels);
+   L.marker(mapa.containerPointToLatLng([box.x,box.y]),{pane:"factorLabels",interactive:false,keyboard:false,icon:L.divIcon({className:"map-factor-label",html:"<span>"+esc(item.text)+"</span>",iconAnchor:[0,0],iconSize:[box.w,box.h]})}).addTo(labels);
+  }
+  $("label-status").textContent=visible>placed?placed+" de "+visible+" rótulos visibles. Acerca el mapa para ver más.":"Factores respecto de la referencia para riego.";
+ }
+ function renderCampaignMap(){
+  positions=[];labelsData=[];
+  $("center-map").textContent="Centrar resultados";$("show-all-stations").hidden=true;
+  if(!mapa||!capa){$("center-map").disabled=true;return;}
+  capa.clearLayers();labels.clearLayers();
   const groups=new Map(),mode=$("mode").value;
   for(const r of selected.filter(geo)){if(!groups.has(r.id_estacion_web))groups.set(r.id_estacion_web,[]);groups.get(r.id_estacion_web).push(r);}
   const max=Math.max(0,...selected.filter(geo).filter(interpreted).map(r=>viewValue(r,mode)).filter(valid).map(n=>Math.max(0,n)));
   for(const [id,rs] of groups){
    const s=stationByID.get(id),pos=[s.latitud_estacion_web,s.longitud_estacion_web];positions.push(pos);
-   // Include every record from the selected station in the popup, even missing observations.
    const allRows=selected.filter(r=>r.id_estacion_web===id);
-   const known=rs.filter(r=>valid(viewValue(r,mode))), r=known[0]||rs[0];let marker;
+   const known=rs.filter(r=>valid(viewValue(r,mode))),r=known[0]||rs[0];let marker;
+   const superados=rs.filter(x=>interpreted(x)&&x.estado_comparacion==="Superación cuantificada"&&valid(x.factor_nch1333));
+   if(superados.length){
+    const fs=superados.map(x=>x.factor_nch1333),low=Math.min(...fs),high=Math.max(...fs);
+    // Multiple observations use an explicit range, rather than silently selecting a maximum.
+    const label=fs.length>1&&low!==high?shortFactor(low)+"–"+shortFactor(high):shortFactor(high);
+    labelsData.push({pos,text:label,priority:high});
+   }
    if(known.length>1){
-    marker=L.marker(pos,{icon:L.divIcon({className:"",html:'<div class="marker-group">'+known.length+'</div>',iconSize:[24,24],iconAnchor:[12,12]})});
+    const border=superados.length?RUST:GRAY;
+    marker=L.marker(pos,{icon:L.divIcon({className:"",html:'<div class="marker-group" style="border-color:'+border+';color:'+border+'">'+known.length+'</div>',iconSize:[24,24],iconAnchor:[12,12]})});
    }else if(censored(r)&&valid(viewValue(r,mode))){
     marker=L.marker(pos,{icon:L.divIcon({className:"marker-triangle",html:'<span style="color:'+stateColor(r)+'">▽</span>',iconSize:[20,20],iconAnchor:[10,10]})});
    }else{
-    const n=viewValue(r,mode),has=interpreted(r)&&valid(n),radius=groups.size===1?8:has&&!fixedRadius(r)&&max>0?5+8*Math.sqrt(Math.max(n,0)/max):7;
-    marker=L.circleMarker(pos,{radius,color:has?stateColor(r):GRAY,fillColor:has?stateColor(r):"#fff",fillOpacity:has?.72:0,weight:1.4});
+    const n=viewValue(r,mode),has=interpreted(r)&&valid(n),radius=groups.size===1?7:has&&!fixedRadius(r)&&max>0?4.5+5.5*Math.sqrt(Math.max(n,0)/max):6;
+    marker=L.circleMarker(pos,{radius,color:has?stateColor(r):GRAY,fillColor:has?stateColor(r):"#fff",fillOpacity:has?.73:0,weight:1.5});
    }
    marker.bindTooltip(esc(s.etiqueta_selector)+": "+esc(known.length>1?known.length+" resultados":resultText(r,mode)),{direction:"top"}).bindPopup(popup(allRows,s),{maxWidth:330}).addTo(capa);
   }
   $("center-map").disabled=!positions.length;
   mapMessage(positions.length?(mapTilesFailed?"No se pudo cargar el fondo OpenStreetMap. Los resultados permanecen disponibles.":""):"Esta selección no tiene coordenadas utilizables. Consulta la tabla.");
-  if(positions.length)fit();
+  requestAnimationFrame(renderLabels);
  }
- function setTab(tab){
-  selectedTab=tab;for(const t of ["results","history"]){$("tab-"+t).setAttribute("aria-selected",String(tab===t));$(t).hidden=tab!==t;}if(tab==="history")drawHistory();
+ function renderHistoryMap(){
+  positions=[];labelsData=[];$("label-status").textContent="";
+  if(!mapa||!capa){$("center-map").disabled=true;return;}
+  capa.clearLayers();labels.clearLayers();
+  const possible=new Set(historyBase().filter(geo).map(r=>r.id_estacion_web));
+  // A selected site remains selectable for removal even when a new filter hides its available measurements.
+  for(const id of selectedStations)if(coord(stationByID.get(id)))possible.add(id);
+  for(const id of possible){
+   const s=stationByID.get(id);if(!coord(s))continue;
+   const pos=[s.latitud_estacion_web,s.longitud_estacion_web],active=selectedStations.has(id),color="#697e85";
+   positions.push(pos);
+   const marker=active?L.marker(pos,{icon:L.divIcon({className:"selected-station-marker",html:shapeSVG(shapeForStation(id),stationInk,22),iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:100}):L.circleMarker(pos,{radius:4.7,color,fillColor:color,fillOpacity:.45,weight:1.3});
+   marker.bindTooltip(esc(s.etiqueta_selector)+(active?" · Seleccionada (clic para quitar)":" · Clic para añadir"),{direction:"top"});
+   marker.on("click",()=>toggleStation(id));marker.addTo(capa);
+  }
+  const canCenter=selectedGeoPositions().length>0;
+  $("center-map").textContent=canCenter?"Centrar selección":"Centrar estaciones";$("show-all-stations").hidden=!canCenter;
+  $("center-map").disabled=!positions.length;
+  mapMessage(positions.length?(mapTilesFailed?"No se pudo cargar el fondo OpenStreetMap. Puedes seleccionar estaciones en la lista.":""):"No hay estaciones cartografiables para estos filtros. Puedes utilizar la lista.");
  }
- function historyData(){
-  const id=$("station").value,p=$("parameter").value;
-  return id?filteredStation().filter(r=>paramKey(r)===p).sort((a,b)=>sort(a.fecha_muestreo,b.fecha_muestreo)||sort(a.hora_muestreo,b.hora_muestreo)||sort(a.id_registro,b.id_registro)):[];
+ function historyBase(){
+  const start=$("date-from").value,end=$("date-to").value;
+  return filteredBase().filter(r=>(!selectedParams.size||selectedParams.has(paramKey(r)))&&(!start||r.fecha_muestreo>=start)&&(!end||r.fecha_muestreo<=end)&&!excludedDates.has(r.fecha_muestreo));
  }
- function renderHistory(){
-  historyRows=historyData();const id=$("station").value,p=paramByKey.get($("parameter").value);
+ function historyPossibleDates(){
+  const a=$("date-from").value,b=$("date-to").value;
+  return unique(filteredBase().filter(r=>(!selectedStations.size||selectedStations.has(r.id_estacion_web))&&(!selectedParams.size||selectedParams.has(paramKey(r)))&&(!a||r.fecha_muestreo>=a)&&(!b||r.fecha_muestreo<=b)).map(r=>r.fecha_muestreo)).sort();
+ }
+ function stationName(id){return stationByID.get(id)?.etiqueta_selector||id;}
+ function labelForParam(k){const p=paramByKey.get(k);return p?paramLabel(p.parametro_homologado,p.unidad_homologada):k;}
+ function renderBuilder(){
+  const base=filteredBase();
+  const ids=new Set(base.map(r=>r.id_estacion_web));
+  setOptions("history-station",[["","Selecciona una estación"],...stations.filter(s=>ids.has(s.id_estacion_web)&&!selectedStations.has(s.id_estacion_web)).sort((a,b)=>sort(a.etiqueta_selector,b.etiqueta_selector)).map(s=>[s.id_estacion_web,s.etiqueta_selector+(coord(s)?"":" (sin coordenadas)")])]);
+  setOptions("history-parameter",[["","Selecciona un parámetro"],...paramOptions(new Set(base.filter(r=>!selectedParams.has(paramKey(r))).map(paramKey)))]);
+  $("add-station").disabled=!$("history-station").value;$("add-parameter").disabled=!$("history-parameter").value;
+  $("clear-stations").disabled=!selectedStations.size;$("clear-parameters").disabled=!selectedParams.size;
+  $("station-chips").innerHTML=[...selectedStations].map(id=>'<button class="chip" type="button" data-remove-station="'+esc(id)+'" aria-label="Quitar '+esc(stationName(id))+'">'+shapeSVG(shapeForStation(id),stationInk,17)+esc(stationName(id))+' <span class="chip-x">×</span></button>').join("");
+  $("parameter-chips").innerHTML=[...selectedParams].map(k=>'<button class="chip" type="button" data-remove-parameter="'+esc(k)+'" aria-label="Quitar '+esc(labelForParam(k))+'"><i class="color-swatch" style="background:'+colorForParam(k)+'"></i>'+esc(labelForParam(k))+' <span class="chip-x">×</span></button>').join("");
+  const dates=historyPossibleDates(),count=dates.filter(d=>!excludedDates.has(d)).length;
+  $("campaign-summary").textContent="Elegir campañas concretas · "+count+" de "+dates.length;
+  $("date-checks").innerHTML=dates.length?dates.map(d=>'<label><input type="checkbox" data-date="'+esc(d)+'" '+(!excludedDates.has(d)?"checked":"")+'> '+fecha(d)+'</label>').join(""):"<p class='note'>No hay campañas en este intervalo para la selección.</p>";
+ }
+ function toggleStation(id){if(selectedStations.has(id))selectedStations.delete(id);else {selectedStations.add(id);shapeForStation(id);}renderHistorical();}
+ function addStation(id){if(id&&stationByID.has(id)){selectedStations.add(id);shapeForStation(id);$("history-station").value="";renderHistorical();}}
+ function addParam(k){if(k&&paramByKey.has(k)){selectedParams.add(k);$("history-parameter").value="";renderHistorical();}}
+ function openStation(id){if(!selectedParams.size&&$("parameter").value)selectedParams.add($("parameter").value);selectedStations.add(id);shapeForStation(id);setTab("history");}
+ let builderCollapsed=false;
+ function updateBuilderVisibility(){
+  $("history-builder").hidden=builderCollapsed;
+  $("history-toggle").textContent=builderCollapsed?"Editar selección":"Ver gráficos";
+  $("history-toggle").setAttribute("aria-expanded",String(!builderCollapsed));
+  $("history-toggle").disabled=!builderCollapsed&&!historyRows.length;
+ }
+ function toggleBuilder(){
+  builderCollapsed=!builderCollapsed;updateBuilderVisibility();
+  if(builderCollapsed){fit();$("panel-campanas").scrollTop=0;$("history-toggle").scrollIntoView({block:"nearest"});}
+  else {$("history-builder").scrollIntoView({block:"nearest"});}
+  requestAnimationFrame(drawCharts);
+ }
+ function setTab(tab,{center=true}={}){
+  if(!ready)return;
+  selectedTab=tab;document.body.classList.toggle("history-view",tab==="history");
+  for(const t of ["results","history"]){$("tab-"+t).setAttribute("aria-selected",String(tab===t));$(t).hidden=tab!==t;}
+  $("map-mode-field").hidden=tab==="history";$("label-toggle-wrap").hidden=tab==="history";$("map-history-hint").hidden=tab!=="history";
+  $("view-hint").textContent=tab==="results"?"Selecciona un parámetro y una fecha.":"Añade estaciones desde el mapa y compara sus campañas.";
+  $("detail-panel").hidden=true;
+  if(tab==="history"){
+   if(!selectedParams.size&&$("parameter").value)selectedParams.add($("parameter").value);
+   renderHistorical();
+  }else {updateCampaignOptions();renderCampaign();}
+  requestAnimationFrame(()=>{if(mapa){mapa.invalidateSize();if(center)fit();}drawCharts();});
+ }
+ function historyRowsAll(){
+  if(!selectedStations.size||!selectedParams.size)return [];
+  return historyBase().filter(r=>selectedStations.has(r.id_estacion_web)&&selectedParams.has(paramKey(r))).sort((a,b)=>sort(a.fecha_muestreo,b.fecha_muestreo)||sort(a.etiqueta_selector,b.etiqueta_selector)||sort(a.parametro_homologado,b.parametro_homologado)||sort(a.hora_muestreo,b.hora_muestreo)||sort(a.id_registro,b.id_registro));
+ }
+ let historyRows=[],historyIncluded=[];
+ function makeChartModels(){
+  const mode=$("history-mode").value,log=$("chart-scale").value==="log",group=$("group-params").checked;
+  $("group-choice").hidden=mode==="factor";
+  const models=[];
+  const build=(key,name,rows,refs,unit)=>{
+   const keys=unique(rows.map(paramKey)),ids=unique(rows.map(r=>r.id_estacion_web));
+   const seriesKey=r=>r.id_estacion_web+"\n"+paramKey(r);
+   const seriesKeys=unique(rows.map(seriesKey));
+   const colors=new Map(seriesKeys.map(k=>[k,colorForParam(k.split("\n")[1])]));
+   models.push({key,name,rows,refs,unit,mode,log,colors,keys,ids,seriesKeys,markers:[],seriesKey});
+  };
+  if(mode==="factor"){
+   const conRef=historyIncluded.filter(r=>hasRef(r));
+   if(conRef.length)build("factor","Parámetros respecto de la referencia para riego (×)",conRef,[{value:1,keys:unique(conRef.map(paramKey))}],"×");
+  }else{
+   const groups=new Map();
+   for(const k of selectedParams){
+    const p=paramByKey.get(k),rows=historyIncluded.filter(r=>paramKey(r)===k);
+    if(!rows.length)continue;
+    const unit=p?.unidad_homologada||null,g=group&&unit?"unit:"+unit:k;
+    if(!groups.has(g))groups.set(g,{unit,keys:[],rows:[],refs:[]});
+    const m=groups.get(g);m.keys.push(k);m.rows.push(...rows);
+    if(valid(p?.Referencia_nch1333)){
+     const ref=m.refs.find(r=>r.value===p.Referencia_nch1333);
+     if(ref)ref.keys.push(k);else m.refs.push({value:p.Referencia_nch1333,keys:[k]});
+    }
+   }
+   for(const [k,m] of groups)build(k,m.keys.length===1?labelForParam(m.keys[0]):"Comparación de parámetros · "+m.unit,m.rows,m.refs,m.unit);
+  }
+  return models;
+ }
+ function legendHtml(m){
+  const stations=m.ids.map(id=>'<span>'+shapeSVG(shapeForStation(id),stationInk,17)+esc(stationName(id))+'</span>').join("");
+  const analytes=m.keys.map(k=>{
+   const r=m.refs.find(ref=>ref.keys.includes(k));
+   return '<span><i class="color-swatch" style="background:'+colorForParam(k)+'"></i>'+esc(labelForParam(k))+(m.mode==="raw"&&r?' <small>· ref. '+esc(fmt(r.value))+' '+esc(m.unit||"")+'</small>':'')+'</span>';
+  }).join("");
+  return '<div class="legend-group"><b>Estaciones · forma</b><div class="series-legend">'+stations+'</div></div><div class="legend-group"><b>Parámetros · color</b><div class="series-legend">'+analytes+'</div></div>';
+ }
+ function renderChartCards(){
+  chartModels=makeChartModels();const area=$("charts");area.replaceChildren();
+  if(!chartModels.length){area.innerHTML='<div class="history-empty">No hay valores representables para el modo elegido. Consulta la tabla o cambia la representación.</div>';return;}
+  chartModels.forEach((m,i)=>{
+   const card=document.createElement("article");card.className="chart-card";
+   const legend=legendHtml(m);
+   card.innerHTML='<div class="chart-card-head"><h3>'+esc(m.name)+'</h3><button class="btn" data-download-chart="'+i+'">PNG</button></div><div class="chart-legends">'+legend+'</div><div class="chart-wrap"><canvas role="img" aria-label="'+esc(m.name)+'"></canvas><div class="chart-tooltip" hidden></div></div><p class="note chart-info"></p>';
+   area.append(card);m.canvas=card.querySelector("canvas");m.tip=card.querySelector(".chart-tooltip");m.info=card.querySelector(".chart-info");
+   m.canvas.addEventListener("pointermove",ev=>chartHover(ev,m));m.canvas.addEventListener("pointerleave",()=>m.tip.hidden=true);m.canvas.addEventListener("click",ev=>chartClick(ev,m));
+  });
+  requestAnimationFrame(drawCharts);
+ }
+ function renderHistorical(){
+  if(!ready||selectedTab!=="history")return;
+  updateAdvancedLabel();renderBuilder();
+  const bad=$("date-from").value&&$("date-to").value&&$("date-from").value>$("date-to").value;
+  historyRows=bad?[]:historyRowsAll();historyIncluded=historyRows.filter(r=>!excludedRecords.has(r.id_registro));
   $("history-empty").hidden=!!historyRows.length;$("history-content").hidden=!historyRows.length;
-  $("history-empty").textContent=id?"No hay registros disponibles para esta serie.":"Selecciona una estación para consultar su evolución.";
-  if(!historyRows.length)return;
-  $("history-title").textContent=stationByID.get(id).etiqueta_selector+" · "+paramName(p.parametro_homologado)+" · "+($("mode").value==="factor"?"Veces la referencia":p.unidad_homologada||"Unidad pendiente");
-  const mode=$("mode").value;
-  $("history-points").innerHTML='<table><thead><tr><th>Fecha / hora</th><th>Resultado</th></tr></thead><tbody>'+historyRows.map(r=>'<tr><td><button class="row-button" data-detail="'+esc(r.id_registro)+'">'+fecha(r.fecha_muestreo)+'</button><span class="data-meta">'+esc(r.hora_muestreo||"")+' · '+esc(r.informe_laboratorio||"")+'</span><span class="data-meta">'+esc(r.base_origen)+'</span></td><td>'+esc(resultText(r,mode))+(mode==="factor"?'<span class="data-meta">'+esc(resultText(r))+'</span>':'')+'<span class="data-meta">'+esc(stateText(r))+'</span></td></tr>').join("")+'</tbody></table>';
-  if(selectedTab==="history")drawHistory();
+  $("history-empty").textContent=bad?"La fecha inicial debe ser anterior o igual a la fecha final.":!selectedStations.size?"Selecciona una o más estaciones para construir el gráfico histórico.":!selectedParams.size?"Añade uno o más parámetros.":"No hay determinaciones para la estación, parámetro y periodo seleccionados.";
+  $("status").textContent=selectedStations.size+(selectedStations.size===1?" estación seleccionada":" estaciones seleccionadas")+" · "+selectedParams.size+(selectedParams.size===1?" parámetro":" parámetros");
+  updateBuilderVisibility();
+  renderHistoryMap();
+  if(!historyRows.length){$("charts").replaceChildren();chartModels=[];return;}
+  const mode=$("history-mode").value,missingRef=mode==="factor"?historyIncluded.filter(r=>!hasRef(r)).length:0;
+  const excluded=historyRows.length-historyIncluded.length,dates=unique(historyIncluded.map(r=>r.fecha_muestreo)).length;
+  $("history-summary").innerHTML='<div class="summary-grid"><div><b>'+historyIncluded.length+'</b>Determinaciones incluidas</div><div><b>'+new Set(historyIncluded.map(r=>r.id_estacion_web)).size+'</b>Estaciones con datos</div><div><b>'+dates+'</b>Fechas</div></div>'+(excluded?'<div>'+excluded+' determinaciones omitidas por elección del usuario; siguen en la base.</div>':"")+(missingRef?'<div class="warning">'+missingRef+' resultados sin referencia no se grafican como factores; permanecen en la tabla y en la descarga.</div>':"")+(mode==="factor"?'<div class="note">1× referencia para riego. Los factores no representan equivalencias de toxicidad ni riesgo.</div>':"");
+  $("history-data-title").textContent="Determinaciones de la selección ("+historyIncluded.length+" de "+historyRows.length+")";
+  $("download-data").disabled=!historyIncluded.length;$("restore-points").disabled=!excludedRecords.size;
+  $("history-points").innerHTML='<table><thead><tr><th>Incluir</th><th>Fecha · estación</th><th>Parámetro y resultado</th></tr></thead><tbody>'+historyRows.map(r=>'<tr class="'+(excludedRecords.has(r.id_registro)?"excluded":"")+'"><td><input class="point-check" aria-label="Incluir '+esc(r.id_registro)+'" type="checkbox" data-include-record="'+esc(r.id_registro)+'" '+(!excludedRecords.has(r.id_registro)?"checked":"")+'></td><td><button class="row-button" data-detail="'+esc(r.id_registro)+'">'+fecha(r.fecha_muestreo)+' · '+esc(r.etiqueta_selector)+'</button><span class="data-meta">'+esc(r.hora_muestreo||"")+' · '+esc(r.informe_laboratorio||"")+'</span><span class="data-meta">'+esc(r.base_origen)+'</span></td><td><strong>'+esc(paramName(r.parametro_homologado))+'</strong><span class="data-meta">'+esc(resultText(r,mode))+(mode==="factor"?" · "+esc(resultText(r)):"")+'</span><span class="data-meta">'+esc(stateText(r))+'</span></td></tr>').join("")+'</tbody></table>';
+  renderChartCards();
  }
- function drawHistory(){
-  if(!historyRows.length||selectedTab!=="history")return;
-  const c=$("history-chart"),rect=c.getBoundingClientRect();if(rect.width<20)return;
-  const mode=$("mode").value,log=$("chart-scale").value==="log",campaign=$("chart-time").value!=="real",p=paramByKey.get($("parameter").value);
-  const ds=unique(historyRows.map(r=>r.fecha_muestreo)).sort(), dateIndex=new Map(ds.map((d,i)=>[d,i]));
+ function drawCharts(){
+  if(selectedTab!=="history")return;
+  for(const m of chartModels)drawChart(m);
+ }
+ function drawChart(m){
+  const c=m.canvas,rect=c.getBoundingClientRect();if(rect.width<20)return;
+  const mode=m.mode,log=m.log,campaign=$("chart-time").value==="campaign",refs=m.refs.filter(r=>!log||r.value>0);
+  const allDates=historyPossibleDates(),ds=allDates.filter(d=>!excludedDates.has(d));
+  const dateIndex=new Map(ds.map((d,i)=>[d,i]));
   const xval=d=>campaign?dateIndex.get(d):Date.parse(d+"T00:00:00Z");
-  const series=historyRows.map(r=>({r,n:viewValue(r,mode),time:xval(r.fecha_muestreo)})).filter(d=>valid(d.n)&&(!log||d.n>0)&&Number.isFinite(d.time));
-  const dpr=window.devicePixelRatio||1,w=c.clientWidth||rect.width,h=c.clientHeight||280;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
-  const ctx=c.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.font="11px Arial";ctx.fillStyle=GRAY;chartMarkers=[];$("chart-tooltip").hidden=true;
-  const omitted=historyRows.length-series.length,ref=mode==="factor"?1:valid(p?.Referencia_nch1333)?p.Referencia_nch1333:null;
-  $("chart-note").textContent="● Cuantificado · ▽ límite censurado. "+(valid(ref)?"Línea discontinua: referencia para riego. ":"")+(campaign?"Campañas con espaciado uniforme, no proporcional al tiempo.":"Fechas en escala temporal real.")+" Sin interpolación. Selecciona un punto para consultar su valor."+ (omitted?" "+omitted+" registro(s) sin magnitud representable en esta escala; se conservan en la tabla.":"");
-  if(!series.length){ctx.fillText("Sin magnitudes representables en esta escala.",12,35);return;}
+  const series=m.rows.map(r=>({r,key:m.seriesKey(r),n:viewValue(r,mode),time:xval(r.fecha_muestreo)})).filter(d=>valid(d.n)&&(!log||d.n>0)&&Number.isFinite(d.time));
+  const dpr=Math.max(1,window.devicePixelRatio||1),w=rect.width,h=rect.height||280;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+  const ctx=c.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.font="11px Arial";ctx.fillStyle=GRAY;m.markers=[];m.tip.hidden=true;
+  const omitted=m.rows.length-series.length;
+  m.info.textContent="Símbolo lleno: cuantificado. Símbolo vacío con flecha hacia abajo: límite censurado. "+(refs.length?(mode==="factor"?"Línea discontinua: referencia para riego 1×. ":refs.length===1&&m.keys.length===1?"Línea discontinua: referencia para riego "+fmt(refs[0].value)+" "+m.unit+". ":"Líneas discontinuas: referencias para riego indicadas en la leyenda. "):"")+(campaign?"Campañas equidistantes, no proporcionales al tiempo.":"Fechas cronológicas.")+($("connect-series").checked?" Las líneas unen solo observaciones cuantificadas únicas de campañas consecutivas; no implican monitoreo continuo.":" Sin interpolación.")+(omitted?" "+omitted+" registro(s) sin magnitud representable en esta escala; permanecen en la tabla.":"");
+  const positive=series.filter(d=>d.n>0).map(d=>d.n);
+  if(!log&&positive.length>1&&Math.max(...positive)/Math.min(...positive)>=100)m.info.textContent+=" Para distinguir valores pequeños, prueba la escala logarítmica.";
+  if(!series.length){ctx.fillText("Sin magnitudes representables en esta escala.",12,36);return;}
   const tf=n=>log?Math.log10(n):n,inv=n=>log?10**n:n;
   const dates=ds.map(xval).filter(Number.isFinite);
   let xmin=Math.min(...dates),xmax=Math.max(...dates);
   if(xmin===xmax){xmin-=campaign?.5:86400000;xmax+=campaign?.5:86400000;}
-  const ys=series.map(d=>tf(d.n));if(valid(ref)&&(!log||ref>0))ys.push(tf(ref));
+  const ys=series.map(d=>tf(d.n));for(const r of refs)ys.push(tf(r.value));
   let ymin=Math.min(...ys),ymax=Math.max(...ys),ticks=[];
   if(log){
    const low=Math.floor(ymin),high=Math.ceil(ymax);
    if(ymax-ymin<1){ymin=low-.12;ymax=Math.max(high,low+1)+.12;}else{ymin-=.15;ymax+=.18;}
-   const first=Math.ceil(ymin),last=Math.floor(ymax),interval=Math.max(1,Math.ceil((last-first)/9));
+   const first=Math.ceil(ymin),last=Math.floor(ymax),interval=Math.max(1,Math.ceil((last-first)/8));
    for(let k=first;k<=last;k+=interval)ticks.push(k);
    if(mode==="factor"&&ymin<=0&&ymax>=0&&!ticks.includes(0))ticks.push(0);
   }else{
@@ -495,15 +805,15 @@ document.addEventListener("DOMContentLoaded", async () => {
    const span=ymax-ymin,rough=span/4,mult=10**Math.floor(Math.log10(rough));
    const step=([1,2,2.5,5,10].find(x=>x*mult>=rough)||10)*mult;
    ymin=Math.floor(ymin/step)*step;ymax=Math.ceil(ymax/step)*step;
-   if(series.every(d=>d.n>=0)&&ymin<0)ymin=0;
+   if(series.every(d=>d.n>=0)&&refs.every(r=>r.value>=0)&&ymin<0)ymin=0;
    for(let i=0;i<=Math.ceil((ymax-ymin)/step+1e-8);i++){const n=ymin+i*step;if(n<=ymax+step*1e-8)ticks.push(Math.abs(n)<step*1e-9?0:n);}
    const pad=(ymax-ymin)*.04;ymin-=pad;ymax+=pad;
   }
   if(ymax<=ymin){ymin-=.5;ymax+=.5;}
-  const left=64,right=w-24,top=20,bottom=h-48;
-  const X=t=>left+8+(t-xmin)/(xmax-xmin)*(right-left-16),Y=n=>bottom-(tf(n)-ymin)/(ymax-ymin)*(bottom-top);
-  ctx.lineWidth=1;
+  const left=Math.min(72,Math.max(53,w*.15)),right=w-19,top=21,bottom=h-43;
+  const X=t=>left+7+(t-xmin)/(xmax-xmin)*(right-left-14),Y=n=>bottom-(tf(n)-ymin)/(ymax-ymin)*(bottom-top);
   const axisFmt=n=>new Intl.NumberFormat("es-CL",{maximumSignificantDigits:4}).format(n);
+  ctx.lineWidth=1;
   for(const t of ticks.sort((a,b)=>a-b)){
    const y=bottom-(t-ymin)/(ymax-ymin)*(bottom-top);
    ctx.strokeStyle="#e6ebec";ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
@@ -513,40 +823,101 @@ document.addEventListener("DOMContentLoaded", async () => {
   let lastX=-Infinity;
   for(let i=0;i<ds.length;i++){
    const d=ds[i],x=X(xval(d));
-   if(i!==ds.length-1&&(x-lastX<38||(i!==0&&X(xval(ds.at(-1)))-x<38)))continue;
-   if(i===ds.length-1&&x-lastX<30&&ds.length>1)continue;
-   ctx.fillStyle=GRAY;ctx.textAlign="center";ctx.fillText(fecha(d).slice(0,5),x,bottom+16);lastX=x;
+   if(i!==ds.length-1&&(x-lastX<40||(i!==0&&X(xval(ds.at(-1)))-x<40)))continue;
+   if(i===ds.length-1&&x-lastX<28&&ds.length>1)continue;
+   ctx.fillStyle=GRAY;ctx.textAlign="center";ctx.fillText(fecha(d).slice(0,5),x,bottom+15);lastX=x;
   }
-  ctx.textAlign="center";ctx.fillText((campaign?"Campañas":"Fecha de muestreo")+" ("+ds[0].slice(0,4)+")",(left+right)/2,h-8);
-  if(valid(ref)&&(!log||ref>0)){
-   const y=Y(ref);ctx.strokeStyle="#20343c";ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.setLineDash([]);
-   ctx.fillStyle="#20343c";ctx.textAlign="right";ctx.fillText(mode==="factor"?"Referencia 1×":"Referencia",right-3,y-5);
+  ctx.textAlign="center";ctx.fillStyle=GRAY;ctx.fillText((campaign?"Campañas":"Fecha de muestreo")+" ("+ds[0].slice(0,4)+")",(left+right)/2,h-7);
+  for(const ref of refs){
+   const y=Y(ref.value);ctx.strokeStyle=mode==="raw"&&m.keys.length>1&&ref.keys.length===1?colorForParam(ref.keys[0]):"#20343c";ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.setLineDash([]);
+  }
+  if($("connect-series").checked){
+   for(const key of m.seriesKeys){
+    const group=new Map();
+    const pkey=key.split("\n")[1];
+    const campaignDates=unique(filteredBase().filter(r=>paramKey(r)===pkey&&r.fecha_muestreo>=$("date-from").value&&r.fecha_muestreo<=$("date-to").value).map(r=>r.fecha_muestreo)).sort();
+    const fullDateIndex=new Map(campaignDates.map((d,i)=>[d,i]));
+    // Count every determination in the selected series, including censored/uninterpretable
+    // and explicitly removed records, so the line never masks ambiguity or gaps.
+    for(const r of historyRows.filter(r=>m.seriesKey(r)===key&&(m.mode!=="factor"||hasRef(r)))){if(!group.has(r.fecha_muestreo))group.set(r.fecha_muestreo,[]);group.get(r.fecha_muestreo).push(r);}
+    const points=series.filter(d=>d.key===key&&interpreted(d.r)&&group.get(d.r.fecha_muestreo)?.length===1).sort((a,b)=>a.time-b.time);
+    ctx.lineWidth=1.5;ctx.strokeStyle=m.colors.get(key);ctx.globalAlpha=.72;
+    for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];if(fullDateIndex.get(b.r.fecha_muestreo)-fullDateIndex.get(a.r.fecha_muestreo)!==1)continue;ctx.beginPath();ctx.moveTo(X(a.time),Y(a.n));ctx.lineTo(X(b.time),Y(b.n));ctx.stroke();}
+    ctx.globalAlpha=1;
+   }
   }
   for(const d of series){
-   const x=X(d.time),y=Y(d.n);chartMarkers.push({x,y,r:d.r});
-   ctx.strokeStyle=stateColor(d.r);ctx.fillStyle=stateColor(d.r);ctx.lineWidth=1.7;ctx.beginPath();
-   if(censored(d.r)){ctx.moveTo(x-5,y-4);ctx.lineTo(x+5,y-4);ctx.lineTo(x,y+5);ctx.closePath();ctx.stroke();}
-   else{ctx.arc(x,y,4.7,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=.6;ctx.stroke();}
+   const x=X(d.time),y=Y(d.n);m.markers.push({x,y,r:d.r});
+   const s=shapeForStation(d.r.id_estacion_web);
+   drawSymbol(ctx,s,m.colors.get(d.key)||GRAY,x,y,s.number?8:5.9,censored(d.r));
   }
-  c.setAttribute("aria-label",paramName(p.parametro_homologado)+", "+(mode==="factor"?"veces el valor de referencia":p.unidad_homologada||"unidad pendiente")+", escala "+(log?"logarítmica":"lineal")+", "+(campaign?"campañas equidistantes":"fechas cronológicas")+", "+series.length+" observaciones. Tabla de valores disponible debajo.");
+  c.setAttribute("aria-label",m.name+", escala "+(log?"logarítmica":"lineal")+", "+series.length+" observaciones. Tabla de valores y selección disponibles debajo.");
  }
- function chartHover(ev){
-  const c=$("history-chart"),box=c.getBoundingClientRect(),x=ev.clientX-box.left,y=ev.clientY-box.top,tip=$("chart-tooltip");
-  const nearest=chartMarkers.map(d=>({...d,dist:Math.hypot(d.x-x,d.y-y)})).sort((a,b)=>a.dist-b.dist)[0];
-  if(!nearest||nearest.dist>22){tip.hidden=true;return;}
-  const same=chartMarkers.filter(d=>Math.hypot(d.x-nearest.x,d.y-nearest.y)<3);
-  tip.textContent=same.map(d=>fecha(d.r.fecha_muestreo)+" · "+resultText(d.r,$("mode").value)+($("mode").value==="factor"?" ("+resultText(d.r)+")":"")+"\n"+stateText(d.r)).join("\n");
+ function nearestPoints(ev,m){
+  const box=m.canvas.getBoundingClientRect(),x=ev.clientX-box.left,y=ev.clientY-box.top;
+  const nearest=m.markers.map(d=>({...d,dist:Math.hypot(d.x-x,d.y-y)})).sort((a,b)=>a.dist-b.dist)[0];
+  return nearest&&nearest.dist<18?m.markers.filter(d=>Math.hypot(d.x-nearest.x,d.y-nearest.y)<4):[];
+ }
+ function chartHover(ev,m){
+  const points=nearestPoints(ev,m),tip=m.tip,box=m.canvas.getBoundingClientRect();
+  if(!points.length){tip.hidden=true;return;}
+  tip.textContent=points.map(d=>stationName(d.r.id_estacion_web)+"\n"+fecha(d.r.fecha_muestreo)+" · "+paramName(d.r.parametro_homologado)+"\n"+resultText(d.r,m.mode)+(m.mode==="factor"?" ("+resultText(d.r)+")":"")+" · "+stateText(d.r)).join("\n\n");
   tip.hidden=false;tip.style.left="6px";tip.style.top="6px";
-  tip.style.left=Math.max(6,Math.min(nearest.x+10,box.width-tip.offsetWidth-6))+"px";
-  tip.style.top=Math.max(6,Math.min(nearest.y- tip.offsetHeight-10,box.height-tip.offsetHeight-6))+"px";
+  tip.style.left=Math.max(5,Math.min(points[0].x+10,box.width-tip.offsetWidth-5))+"px";
+  tip.style.top=Math.max(5,Math.min(points[0].y-tip.offsetHeight-10,box.height-tip.offsetHeight-5))+"px";
  }
- function render(){
-  const p=$("parameter").value;selected=filteredStation().filter(r=>r.fecha_muestreo===$("date").value&&paramKey(r)===p).sort((a,b)=>sort(a.etiqueta_selector,b.etiqueta_selector)||sort(a.hora_muestreo,b.hora_muestreo)||sort(a.id_registro,b.id_registro));
+ function chartClick(ev,m){
+  const points=nearestPoints(ev,m);
+  if(points.length===1)detail(points[0].r.id_registro);
+  else if(points.length>1){chartHover(ev,m);$("history-data-details").open=true;}
+ }
+ function saveBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+ function csvCell(v){if(v===null||v===undefined)return "";let t=typeof v==="object"?JSON.stringify(v):typeof v==="number"?String(v).replace(".",","):String(v);if(typeof v==="string"&&/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}
+ function downloadData(){
+  if(!historyIncluded.length)return;
+  const fields=unique(historyIncluded.flatMap(r=>Object.keys(r)));
+  const csv="\ufeff"+fields.map(csvCell).join(";")+"\r\n"+historyIncluded.map(r=>fields.map(k=>csvCell(r[k])).join(";")).join("\r\n");
+  saveBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"Mapocho_seleccion_historica.csv");
+ }
+ function downloadChart(i){
+  const m=chartModels[i];if(!m?.canvas||!m.canvas.width)return;
+  const scale=2,baseWidth=Math.max(660,m.canvas.clientWidth),pad=22;
+  const legendRows=[{header:"Estaciones · forma"},...m.ids.map(id=>({shape:shapeForStation(id),color:stationInk,text:stationName(id)})),{header:"Parámetros · color"},...m.keys.map(k=>{const ref=m.refs.find(r=>r.keys.includes(k));return {color:colorForParam(k),text:labelForParam(k)+(m.mode==="raw"&&ref?" · referencia "+fmt(ref.value)+" "+m.unit:"")};})];
+  const out=document.createElement("canvas"),measure=out.getContext("2d");
+  measure.font="11px Arial";
+  function wrapLines(text,width){const lines=[];let s="";for(const word of String(text).split(/\s+/)){if(s&&measure.measureText(s+" "+word).width>width){lines.push(s);s=word;}else s+=(s?" ":"")+word;}if(s)lines.push(s);return lines;}
+  const info=[...wrapLines(m.info.textContent,baseWidth),...wrapLines("Datos auditados · Proyecto independiente Luis Ignacio Figueroa Gómez · Sin inferencia de riesgo sanitario.",baseWidth)];
+  const lines=legendRows.map(r=>({...r,lines:r.header?[r.header]:wrapLines(r.text,baseWidth-26)}));
+  const legendHeight=lines.reduce((sum,r)=>sum+r.lines.length*16+4,0);
+  const h=40+m.canvas.clientHeight+legendHeight+info.length*16+32;
+  out.width=(baseWidth+pad*2)*scale;out.height=h*scale;
+  const ctx=out.getContext("2d");ctx.scale(scale,scale);ctx.fillStyle="#fff";ctx.fillRect(0,0,out.width/scale,h);ctx.fillStyle="#20343c";ctx.font="bold 15px Arial";
+  ctx.fillText(m.name,pad,23,baseWidth);
+  ctx.drawImage(m.canvas,pad+(baseWidth-m.canvas.clientWidth)/2,36,m.canvas.clientWidth,m.canvas.clientHeight);
+  let y=36+m.canvas.clientHeight+13;
+  for(const r of lines){
+   if(r.header){ctx.font="bold 12px Arial";ctx.fillStyle="#20343c";ctx.fillText(r.header,pad,y+4);}
+   else{
+    if(r.shape)drawSymbol(ctx,r.shape,r.color,pad+7,y,r.shape.number?7:5.5);else{ctx.fillStyle=r.color;ctx.fillRect(pad+1,y-5,12,10);}
+    ctx.font="11px Arial";ctx.fillStyle="#20343c";r.lines.forEach((line,j)=>ctx.fillText(line,pad+21,y+4+j*16));
+   }
+   y+=r.lines.length*16+4;
+  }
+  ctx.fillStyle=GRAY;ctx.font="11px Arial";info.forEach((line,j)=>ctx.fillText(line,pad,y+8+j*16));
+  out.toBlob(b=>{if(b)saveBlob(b,"Mapocho_comparacion_"+(i+1)+".png");},"image/png");
+ }
+ function renderCampaign(){
+  const p=$("parameter").value;
+  selected=filteredBase().filter(r=>r.fecha_muestreo===$("date").value&&paramKey(r)===p).sort((a,b)=>sort(a.etiqueta_selector,b.etiqueta_selector)||sort(a.hora_muestreo,b.hora_muestreo)||sort(a.id_registro,b.id_registro));
   $("status").textContent=selected.length?"Resultados de la campaña · "+fecha($("date").value):"No hay datos para estos filtros.";
-  renderSummary();renderTable();renderMap();renderHistory();
+  renderSummary();renderTable();renderCampaignMap();
  }
  function reset(){
-  $("sector").value="";$("source").value="";$("matrix").value="";$("mode").value="raw";$("chart-scale").value="linear";$("chart-time").value="campaign";$("advanced").open=false;setTab("results");updateOptions({station:"",date:meta.ultima_fecha_muestreo,parameter:JSON.stringify(["Mn_total","mg/L"])});
+  $("sector").value="";$("source").value="";$("matrix").value="";$("mode").value="raw";$("history-mode").value="raw";$("chart-scale").value="linear";$("chart-time").value="real";$("show-labels").checked=true;$("connect-series").checked=false;$("advanced").open=false;
+  $("date-from").value=meta.primera_fecha_muestreo;$("date-to").value=meta.ultima_fecha_muestreo;
+  selectedStations.clear();selectedParams.clear();excludedDates.clear();excludedRecords.clear();stationShapes.clear();paramColors.clear();builderCollapsed=false;$("group-params").checked=true;
+  updateCampaignOptions({parameter:JSON.stringify(["Mn_total","mg/L"]),date:meta.ultima_fecha_muestreo});
+  setTab("results");
  }
  try {
   [all,stations,params,meta]=await Promise.all(["datos_mediciones.json","catalogo_estaciones.json","catalogo_parametros.json","metadatos.json"].map(load));
@@ -556,18 +927,48 @@ document.addEventListener("DOMContentLoaded", async () => {
   setOptions("source",[["","Todas las fuentes"],...opts(unique(all.map(r=>r.base_origen)).sort(sort))],"","");
   setOptions("matrix",[["","Todas las matrices"],...unique(all.map(r=>r.matriz_clasificada)).sort(sort).map(v=>[v,matrixLabel(v)])],"","");
   for(const id of ["reset","tab-results","tab-history"])$(id).disabled=false;
-  for(const id of ["sector","source","matrix","station","date","parameter"])$(id).addEventListener("change",()=>updateOptions());
-  $("mode").addEventListener("change",()=>{if($("mode").value==="factor")$("chart-scale").value="log";render();});
-  $("chart-scale").addEventListener("change",drawHistory);$("chart-time").addEventListener("change",drawHistory);$("history-chart").addEventListener("pointermove",chartHover);$("history-chart").addEventListener("click",chartHover);$("history-chart").addEventListener("pointerleave",()=>{$("chart-tooltip").hidden=true;});$("reset").addEventListener("click",reset);$("center-map").addEventListener("click",fit);
+  for(const id of ["date-from","date-to"]){$(id).min=meta.primera_fecha_muestreo;$(id).max=meta.ultima_fecha_muestreo;}
+  for(const id of ["sector","source","matrix"])$(id).addEventListener("change",()=>{updateCampaignOptions();if(selectedTab==="history")renderHistorical();else renderCampaign();});
+  $("parameter").addEventListener("change",()=>{updateCampaignOptions();renderCampaign();});$("date").addEventListener("change",renderCampaign);$("mode").addEventListener("change",renderCampaign);
+  $("show-labels").addEventListener("change",renderLabels);
   $("tab-results").addEventListener("click",()=>setTab("results"));$("tab-history").addEventListener("click",()=>setTab("history"));
-  document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.detail){setTab("results");detail(b.dataset.detail);}if(b.dataset.history)openStation(b.dataset.history);if(b.hasAttribute("data-close"))$("detail-panel").hidden=true;});
-  window.addEventListener("resize",()=>{if(mapa)mapa.invalidateSize();drawHistory();});
-  reset();
+  $("history-station").addEventListener("change",()=>$("add-station").disabled=!$("history-station").value);
+  $("history-parameter").addEventListener("change",()=>$("add-parameter").disabled=!$("history-parameter").value);
+  $("add-station").addEventListener("click",()=>addStation($("history-station").value));
+  $("add-parameter").addEventListener("click",()=>addParam($("history-parameter").value));
+  $("clear-stations").addEventListener("click",()=>{selectedStations.clear();renderHistorical();});
+  $("clear-parameters").addEventListener("click",()=>{selectedParams.clear();renderHistorical();});
+  for(const id of ["date-from","date-to"])$(id).addEventListener("change",renderHistorical);
+  $("dates-reset").addEventListener("click",()=>{$("date-from").value=meta.primera_fecha_muestreo;$("date-to").value=meta.ultima_fecha_muestreo;excludedDates.clear();renderHistorical();});
+  $("dates-all").addEventListener("click",()=>{for(const d of historyPossibleDates())excludedDates.delete(d);renderHistorical();});
+  $("dates-none").addEventListener("click",()=>{for(const d of historyPossibleDates())excludedDates.add(d);renderHistorical();});
+  $("history-mode").addEventListener("change",()=>{if($("history-mode").value==="factor")$("chart-scale").value="log";renderHistorical();});
+  $("group-params").addEventListener("change",renderChartCards);$("history-toggle").addEventListener("click",toggleBuilder);
+  $("chart-scale").addEventListener("change",renderChartCards);$("chart-time").addEventListener("change",drawCharts);$("connect-series").addEventListener("change",drawCharts);
+  $("download-data").addEventListener("click",downloadData);$("restore-points").addEventListener("click",()=>{excludedRecords.clear();renderHistorical();});
+  $("reset").addEventListener("click",reset);$("center-map").addEventListener("click",()=>fit());$("show-all-stations").addEventListener("click",()=>fit(true));
+  document.addEventListener("change",ev=>{
+   const el=ev.target;
+   if(el.dataset.date){if(el.checked)excludedDates.delete(el.dataset.date);else excludedDates.add(el.dataset.date);renderHistorical();const next=[...$("date-checks").querySelectorAll("input")].find(x=>x.dataset.date===el.dataset.date);next?.focus();}
+   if(el.dataset.includeRecord){if(el.checked)excludedRecords.delete(el.dataset.includeRecord);else excludedRecords.add(el.dataset.includeRecord);renderHistorical();const next=[...$("history-points").querySelectorAll("input")].find(x=>x.dataset.includeRecord===el.dataset.includeRecord);next?.focus();}
+  });
+  document.addEventListener("click",ev=>{
+   const b=ev.target.closest("button");if(!b)return;
+   if(b.dataset.detail)detail(b.dataset.detail);
+   if(b.dataset.history)openStation(b.dataset.history);
+   if(b.hasAttribute("data-close"))$("detail-panel").hidden=true;
+   if(b.dataset.removeStation){selectedStations.delete(b.dataset.removeStation);renderHistorical();}
+   if(b.dataset.removeParameter){selectedParams.delete(b.dataset.removeParameter);renderHistorical();}
+   if(b.dataset.downloadChart!==undefined)downloadChart(Number(b.dataset.downloadChart));
+  });
+  window.addEventListener("resize",()=>{if(mapa)mapa.invalidateSize();drawCharts();});
+  ready=true;reset();
  } catch(error) {
   console.error(error);$("status").classList.add("error");$("status").textContent="No se pudieron cargar o validar los datos: "+error.message;
   $("rows").innerHTML='<tr><td colspan="2">Comprueba la carpeta datos/ y abre el sitio mediante un servidor HTTP o GitHub Pages, no con doble clic en el HTML.</td></tr>';
  }
 });
+
 </script>
 </body>
 </html>

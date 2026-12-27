@@ -1,13 +1,13 @@
 {
   "titulo": "Monitoreo de calidad de aguas superficiales durante la contingencia de la cuenca del río Mapocho",
-  "version_datos": "2.2",
+  "version_datos": "2.3",
   "inicio_contingencia": "2026-11-25",
   "primera_fecha_muestreo": "2024-07-22",
   "ultima_fecha_muestreo": "2026-12-23",
-  "determinaciones": 4520,
+  "determinaciones": 4729,
   "identidades_estaciones": 83,
   "estaciones_georreferenciadas": 46,
-  "determinaciones_georreferenciadas": 3261,
+  "determinaciones_georreferenciadas": 3470,
   "parametros": 58,
   "referencia": "NCh 1333.Of1978, modificada en 1987, tabla 1",
   "referencias_mg_L": {
@@ -27,5 +27,5 @@
   "alcance": "Comparación descriptiva con valores de referencia para riego. Las matrices superficiales probables se identifican como exploratorias. Los factores no representan equivalencias de toxicidad ni estimaciones de riesgo sanitario.",
   "cartografia": "Coordenadas oficiales de referencia BNA y coordenadas nominales CEA/RCA. Se conservan las advertencias geográficas.",
   "fecha_revision_fuente": "2026-12-27",
-  "nota_actualizacion": "Se incorporan 474 determinaciones históricas DGA (2024–2025) y 238 de la campaña CEA del 23/12/2026. Los informes y figuras científicos previamente publicados conservan sus periodos originales."
+  "nota_actualizacion": "Se incorporan 209 determinaciones verificadas de la campaña CEA del 17/12/2026 (15 estaciones). Se conservan las 4.520 determinaciones anteriores, incluidas 474 históricas DGA (2024–2025) y 238 CEA del 23/12/2026. Los informes y figuras científicos previamente publicados conservan sus periodos originales."
 }

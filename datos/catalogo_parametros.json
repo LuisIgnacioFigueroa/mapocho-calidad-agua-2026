@@ -50,9 +50,9 @@
   {
     "parametro_homologado": "As_total",
     "unidad_homologada": "mg/L",
-    "Determinaciones": 196,
+    "Determinaciones": 211,
     "Estaciones": 77,
-    "Registros_georreferenciados": 163,
+    "Registros_georreferenciados": 178,
     "Referencia_nch1333": 0.1
   },
   {
@@ -98,9 +98,9 @@
   {
     "parametro_homologado": "Cd_total",
     "unidad_homologada": "mg/L",
-    "Determinaciones": 144,
+    "Determinaciones": 159,
     "Estaciones": 58,
-    "Registros_georreferenciados": 110,
+    "Registros_georreferenciados": 125,
     "Referencia_nch1333": 0.01
   },
   {
@@ -154,9 +154,9 @@
   {
     "parametro_homologado": "Cu_total",
     "unidad_homologada": "mg/L",
-    "Determinaciones": 193,
+    "Determinaciones": 208,
     "Estaciones": 80,
-    "Registros_georreferenciados": 159,
+    "Registros_georreferenciados": 174,
     "Referencia_nch1333": 0.2
   },
   {
@@ -178,9 +178,9 @@
   {
     "parametro_homologado": "Fe_total",
     "unidad_homologada": "mg/L",
-    "Determinaciones": 193,
+    "Determinaciones": 208,
     "Estaciones": 80,
-    "Registros_georreferenciados": 159,
+    "Registros_georreferenciados": 174,
     "Referencia_nch1333": 5.0
   },
   {
@@ -210,9 +210,9 @@
   {
     "parametro_homologado": "Mn_disuelto",
     "unidad_homologada": "mg/L",
-    "Determinaciones": 147,
+    "Determinaciones": 162,
     "Estaciones": 56,
-    "Registros_georreferenciados": 115,
+    "Registros_georreferenciados": 130,
     "Referencia_nch1333": null
   },
   {
@@ -226,9 +226,9 @@
   {
     "parametro_homologado": "Mn_total",
     "unidad_homologada": "mg/L",
-    "Determinaciones": 149,
+    "Determinaciones": 164,
     "Estaciones": 58,
-    "Registros_georreferenciados": 115,
+    "Registros_georreferenciados": 130,
     "Referencia_nch1333": 0.2
   },
   {
@@ -250,9 +250,9 @@
   {
     "parametro_homologado": "Mo_total",
     "unidad_homologada": "mg/L",
-    "Determinaciones": 141,
+    "Determinaciones": 156,
     "Estaciones": 55,
-    "Registros_georreferenciados": 110,
+    "Registros_georreferenciados": 125,
     "Referencia_nch1333": 0.01
   },
   {
@@ -338,9 +338,9 @@
   {
     "parametro_homologado": "conductividad",
     "unidad_homologada": "µS/cm",
-    "Determinaciones": 212,
+    "Determinaciones": 227,
     "Estaciones": 77,
-    "Registros_georreferenciados": 181,
+    "Registros_georreferenciados": 196,
     "Referencia_nch1333": null
   },
   {
@@ -378,25 +378,25 @@
   {
     "parametro_homologado": "oxigeno_disuelto",
     "unidad_homologada": "mg/L",
-    "Determinaciones": 212,
+    "Determinaciones": 227,
     "Estaciones": 77,
-    "Registros_georreferenciados": 181,
+    "Registros_georreferenciados": 196,
     "Referencia_nch1333": null
   },
   {
     "parametro_homologado": "pH_laboratorio",
     "unidad_homologada": "unidad pH",
-    "Determinaciones": 102,
+    "Determinaciones": 117,
     "Estaciones": 17,
-    "Registros_georreferenciados": 102,
+    "Registros_georreferenciados": 117,
     "Referencia_nch1333": null
   },
   {
     "parametro_homologado": "pH_terreno",
     "unidad_homologada": "unidad pH",
-    "Determinaciones": 212,
+    "Determinaciones": 227,
     "Estaciones": 77,
-    "Registros_georreferenciados": 181,
+    "Registros_georreferenciados": 196,
     "Referencia_nch1333": null
   },
   {
@@ -410,9 +410,9 @@
   {
     "parametro_homologado": "potencial_redox",
     "unidad_homologada": "mV",
-    "Determinaciones": 101,
+    "Determinaciones": 116,
     "Estaciones": 17,
-    "Registros_georreferenciados": 101,
+    "Registros_georreferenciados": 116,
     "Referencia_nch1333": null
   },
   {
@@ -426,9 +426,9 @@
   {
     "parametro_homologado": "solidos_disueltos_totales",
     "unidad_homologada": "mg/L",
-    "Determinaciones": 101,
+    "Determinaciones": 116,
     "Estaciones": 17,
-    "Registros_georreferenciados": 101,
+    "Registros_georreferenciados": 116,
     "Referencia_nch1333": null
   },
   {
@@ -450,9 +450,9 @@
   {
     "parametro_homologado": "temperatura",
     "unidad_homologada": "°C",
-    "Determinaciones": 212,
+    "Determinaciones": 226,
     "Estaciones": 77,
-    "Registros_georreferenciados": 181,
+    "Registros_georreferenciados": 195,
     "Referencia_nch1333": null
   },
   {

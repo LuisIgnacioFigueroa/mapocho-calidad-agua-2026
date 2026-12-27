@@ -30,7 +30,10 @@ Periodo de muestreo: 22 de julio de 2024 al 23 de diciembre de 2026.
 - Incorporación de 238 determinaciones de la campaña CEA del 23 de diciembre de 2026, correspondientes a 17 estaciones de monitoreo.
 - Verificación de resultados, identificadores, coordenadas y trazabilidad documental.
 - Conservación de las determinaciones incorporadas en versiones anteriores.
-
+- Incorporación de 209 determinaciones verificadas de la campaña CEA
+  del 17 de diciembre de 2026, correspondientes a 15 estaciones
+  de monitoreo.
+  
 ## Informes de divulgación científica
 
 - **[Segunda versión — 25 de diciembre de 2026](Informe_calidad_aguas_Mapocho_2026_v2.pdf)**  

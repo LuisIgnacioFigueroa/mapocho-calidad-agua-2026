@@ -16,24 +16,26 @@ Periodo de muestreo: 22 de julio de 2024 al 23 de diciembre de 2026.
 
 | Indicador | Cantidad |
 |---|---:|
-| Determinaciones analíticas y fisicoquímicas | 4.520 |
+| Determinaciones analíticas y fisicoquímicas | 32.772 |
 | Identidades de monitoreo | 83 |
 | Identidades georreferenciadas | 46 |
-| Determinaciones georreferenciadas | 3.261 |
-| Parámetros | 58 |
-| Fechas de muestreo | 35 |
+| Determinaciones georreferenciadas | 27.562 |
+| Parámetros | 97 |
+| Fechas de muestreo | 131 |
 | Figuras científicas | 9 |
 
-### Actualización del 27 de diciembre de 2026
+### Actualizaciones del 27 de diciembre de 2026
 
 - Incorporación de 474 determinaciones históricas de la Dirección General de Aguas (DGA), correspondientes a los años 2024 y 2025.
 - Incorporación de 238 determinaciones de la campaña CEA del 23 de diciembre de 2026, correspondientes a 17 estaciones de monitoreo.
-- Verificación de resultados, identificadores, coordenadas y trazabilidad documental.
-- Conservación de las determinaciones incorporadas en versiones anteriores.
-- Incorporación de 209 determinaciones verificadas de la campaña CEA
-  del 17 de diciembre de 2026, correspondientes a 15 estaciones
-  de monitoreo.
-  
+- Incorporación de 209 determinaciones verificadas de la campaña CEA del 17 de diciembre de 2026, correspondientes a 15 estaciones de monitoreo.
+- Incorporación de 28.043 determinaciones históricas adicionales procedentes de documentación presentada ante la Superintendencia del Medio Ambiente (SMA).
+  - 27.943 determinaciones procedentes de planillas del titular, sometidas a una auditoría estructural.
+  - 100 determinaciones cotejadas individualmente con certificados analíticos e informes de terreno.
+- Enriquecimiento del respaldo documental de 25 registros preexistentes, sin duplicar determinaciones ni modificar sus valores originales.
+- Verificación de identificadores, consistencia analítica, unidades, coordenadas y trazabilidad documental.
+- Conservación de los registros incorporados en versiones anteriores.
+
 ## Informes de divulgación científica
 
 - **[Segunda versión — 25 de diciembre de 2026](Informe_calidad_aguas_Mapocho_2026_v2.pdf)**  
@@ -42,7 +44,7 @@ Periodo de muestreo: 22 de julio de 2024 al 23 de diciembre de 2026.
 - [Primera versión — 22 de diciembre de 2026](Informe_calidad_aguas_Mapocho_2026.pdf)  
   Antecedente documental del proyecto y análisis exploratorio inicial.
 
-Los informes y las figuras científicas conservan sus respectivos periodos de análisis. El visualizador incorpora información adicional posterior a su publicación.
+Los informes y las figuras científicas conservan sus respectivos periodos de análisis. El visualizador incorpora información adicional que aún no forma parte de esos análisis publicados.
 
 ## Funcionalidades
 
@@ -52,8 +54,10 @@ Los informes y las figuras científicas conservan sus respectivos periodos de an
 - Comparación histórica interactiva entre múltiples estaciones y parámetros.
 - Construcción personalizada de gráficos con escalas lineales y logarítmicas.
 - Identificación de estaciones mediante formas y de parámetros mediante colores.
+- Diferenciación de los niveles de evidencia documental.
+- Inclusión o exclusión de determinaciones históricas de planillas sin cotejo individual.
 - Selección de fechas y determinaciones individuales.
-- Descarga de datos seleccionados en formato CSV y gráficos en formato PNG.
+- Descarga de datos seleccionados en CSV, base completa en JSON y gráficos en PNG.
 - Identificación de resultados censurados y datos sin valor reportado.
 - Trazabilidad documental de las mediciones.
 - Galería de siete figuras principales y dos suplementarias.
@@ -62,23 +66,36 @@ Los informes y las figuras científicas conservan sus respectivos periodos de an
 
 La base integra antecedentes históricos de la Dirección General de Aguas (DGA), informes de monitoreo, certificados analíticos, documentación presentada ante la Superintendencia del Medio Ambiente (SMA) y otras fuentes identificadas.
 
-Cada registro conserva información sobre su procedencia, fecha de muestreo y documentación de respaldo.
+Entre las principales fuentes documentales se encuentran:
+
+- [DGA: informes del Laboratorio Ambiental](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/).
+- [SMA / SNIFA: expediente MP-016-2026](https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536).
+- Certificados analíticos e informes de terreno incorporados en los anexos del expediente.
+- Planilla histórica `FormatoSMA_Agua superficial2026_complementaria.xlsx`, hoja `DatosMonitoreo`.
+- Publicaciones municipales y otras fuentes documentales identificadas.
+
+Cada registro conserva información sobre su procedencia, fecha de muestreo y documentación de respaldo disponible.
 
 ## Consideraciones metodológicas
 
 - Los resultados censurados conservan sus límites analíticos y no se interpretan como concentraciones cuantificadas.
 - Las equivalencias entre estaciones se establecen mediante criterios documentales y geográficos.
-- Los registros sin coordenadas verificadas permanecen disponibles para consulta tabular.
+- Los registros sin coordenadas utilizables permanecen disponibles para consulta tabular.
+- Se conservan las advertencias geográficas y las discrepancias pendientes de revisión.
 - Se distingue entre matrices superficiales confirmadas y probables.
+- Se diferencian los registros cotejados con certificados analíticos de aquellos procedentes de planillas históricas sometidas a controles estructurales.
+- La presentación de planillas ante la SMA no equivale a una validación individual de sus resultados por dicho organismo.
 - Los valores de referencia para riego se utilizan con fines comparativos y descriptivos.
 - No se realizan interpolaciones espaciales de concentraciones.
 - Las diferencias temporales entre campañas no implican necesariamente cambios continuos entre las fechas de muestreo.
 
-Los resultados representan observaciones históricas y no constituyen una evaluación de potabilidad, toxicidad, riesgo sanitario ni cumplimiento normativo integral.
+Las mediciones corresponden a las fechas y estaciones de muestreo identificadas y se presentan con fines de consulta, análisis y divulgación científica.
+
+La interpretación técnica integral de los resultados corresponde a especialistas de las disciplinas pertinentes, mientras que la definición y adopción de medidas ambientales y sanitarias compete a las autoridades y organismos públicos responsables.
 
 ## Versiones
 
-- Interfaz del visualizador: 3.1.
-- Versión de datos: 2.2.
+- Interfaz del visualizador: 3.2.
+- Versión de datos: 2.4.
 - Última actualización: 27 de diciembre de 2026.
-- Última campaña incorporada: 23 de diciembre de 2026.
+- Último muestreo incorporado: 23 de diciembre de 2026.

@@ -154,6 +154,7 @@ body.history-view #status{margin:0 0 7px}
 #history-summary .summary-grid{margin:3px 0}
 @media(max-width:480px){.history-heading .section-title{font-size:15px}.history-heading .btn{font-size:11px;padding:6px 8px}}
 
+.evidence-control{border-left:3px solid #2c6b79;background:#f5f8f8;border-radius:4px;padding:7px 9px;margin:0 0 8px}.evidence-control .check-line{font-weight:600;font-size:12px;margin:0}.evidence-control .note{font-size:11px;margin:4px 0 0}.evidence-tag{display:block;font-size:11px;line-height:1.35;color:#53656a;margin-top:3px}.evidence-plan{font-weight:600;color:#735e39}.evidence-distinction{display:block;color:#53656a;font-size:11px;margin:5px 0 0}.map-key .evidence-distinction{max-width:174px}.marker-plan{opacity:.63;border-style:dashed!important}
 </style>
 </head>
 <body>
@@ -165,7 +166,7 @@ body.history-view #status{margin:0 0 7px}
   </div>
   <div class="top-actions">
     <button type="button" id="figures-open" class="btn" aria-haspopup="dialog" aria-controls="figures-dialog">Figuras científicas</button>
-    <a class="btn primary" href="Informe_calidad_aguas_Mapocho_2026_v2.pdf" target="_blank" rel="noopener noreferrer">Informe actualizado (PDF)</a>
+    <a class="btn primary" href="Informe_calidad_aguas_Mapocho_2026_v2.pdf" target="_blank" rel="noopener noreferrer">Informe del 25/12 (PDF)</a>
   </div>
 </header>
 <nav class="view-nav" aria-label="Modo de exploración">
@@ -185,7 +186,7 @@ body.history-view #status{margin:0 0 7px}
     <div id="map-history-hint" hidden>Haz clic en una estación para añadirla o quitarla del gráfico.</div>
   </div>
   <div id="map-key" class="map-key">
-    <span><i class="dot rust"></i> Sobre referencia</span><span><i class="dot teal"></i> Sin superación</span><span><i class="triangle">▽</i> Censurado</span><span><i class="dot gray"></i> Sin comparación</span>
+    <span><i class="dot rust"></i> Sobre referencia</span><span><i class="dot teal"></i> Sin superación</span><span><i class="triangle">▽</i> Censurado</span><span><i class="dot gray"></i> Sin comparación</span><span class="evidence-distinction">Trazo discontinuo o símbolo atenuado: planilla histórica sin cotejo individual.</span>
   </div>
   <div class="map-bottom-actions"><button id="center-map" disabled>Centrar resultados</button><button id="show-all-stations" hidden>Ver todas</button></div>
 </main>
@@ -194,6 +195,7 @@ body.history-view #status{margin:0 0 7px}
     <div id="coverage" class="coverage" aria-label="Cobertura de la base">
       <div><strong>—</strong><span>Determinaciones</span></div><div><strong>—</strong><span>Identidades de monitoreo</span></div><div><strong>—</strong><span>Estaciones en el mapa</span></div><div><strong>—</strong><span>Parámetros</span></div>
     </div>
+    <div class="evidence-control"><label class="check-line"><input type="checkbox" id="include-plan" checked disabled> Incluir datos históricos de planilla sin cotejo individual</label><p id="evidence-coverage" class="note tight"></p></div>
     <p id="status" role="status" aria-live="polite">Cargando datos auditados…</p>
   </div>
   <section id="results" role="tabpanel" aria-labelledby="tab-results">
@@ -254,32 +256,37 @@ body.history-view #status{margin:0 0 7px}
 <div><span class="legend-symbol" style="color:#59666b">○</span> Sin resultado interpretable</div>
 </div>
 <p class="note">Los círculos cuantificados cambian de tamaño según la magnitud relativa dentro del parámetro y campaña seleccionados. Los tamaños no son comparables entre campañas ni parámetros. Los límites censurados no son concentraciones y se dibujan con triángulos de tamaño fijo. pH y variables de escala no proporcional mantienen tamaño fijo.</p>
-<p class="note">Las estaciones utilizan coordenadas oficiales BNA o nominales CEA/RCA. Los puntos sin coordenadas se muestran únicamente en la tabla. Si hay varios registros en una estación, el marcador permite revisar cada uno; no se promedian.</p>
+<p class="note">El mapa por campaña utiliza las coordenadas de cada registro. La comparación histórica utiliza ubicaciones de referencia de las estaciones. Los puntos sin coordenadas utilizables se muestran únicamente en la tabla. Si hay varios registros en la misma ubicación, el marcador permite revisar cada uno; no se promedian.</p>
 <p class="note">Los colores no representan toxicidad, riesgo sanitario ni áreas contaminadas. Las comparaciones de matrices probables son exploratorias. Los rótulos de superación corresponden a factores cuantificados; si un lugar tiene varios valores superiores a la referencia, el rótulo muestra su rango. La ubicación del símbolo no cambia. En comparación histórica, las formas identifican estaciones y los colores identifican parámetros, no superaciones.</p>
 </details>
 <details><summary>Fuentes y metodología</summary>
 <p id="scope" class="note"></p>
+<p class="note"><strong>Actualización del 27/12/2026:</strong> 32.772 determinaciones de aguas superficiales confirmadas y probables, con muestreos entre el 22/07/2024 y el 23/12/2026. Se añadieron 28.043 determinaciones históricas (27.943 de planillas del titular y 100 cotejadas con certificados e informes de terreno); además, se completó el respaldo documental de 25 registros existentes sin duplicarlos.</p>
+<p class="note"><strong>Respaldo documental:</strong> se distingue entre certificados analíticos cotejados con la documentación disponible, resultados de informes de la Dirección General de Aguas (DGA), planillas históricas del titular presentadas ante la Superintendencia del Medio Ambiente (SMA) y otras fuentes identificadas. Las planillas históricas se sometieron a controles de consistencia de fechas, identidades, parámetros, unidades, resultados censurados y posibles repeticiones; esto no equivale a cotejar individualmente todos sus certificados ni a una validación por parte de la SMA. Los registros retenidos por inconsistencias o falta de información no se agregaron al visualizador.</p>
+<p class="note"><strong>Alcance de los informes:</strong> los informes y las nueve figuras científicas conservan sus períodos de análisis originales. El visor incluye mediciones adicionales que aún no forman parte de esos análisis publicados.</p>
 <ul class="linklist">
 <li><a href="Informe_calidad_aguas_Mapocho_2026_v2.pdf" target="_blank" rel="noopener noreferrer">Segunda versión del informe científico (25/12/2026)</a></li>
 <li><a href="Informe_calidad_aguas_Mapocho_2026.pdf" target="_blank" rel="noopener noreferrer">Primera versión del informe científico (22/12/2026)</a></li>
 <li><a href="https://lobarnechea.cl/Noticias/estudio-encargado-por-la-municipalidad-detecta-siete-metales-por-sobre-los-limites-para-aguas-de-riego-en-la-cuenca-del-rio-mapocho/" target="_blank" rel="noopener noreferrer">Municipalidad de Lo Barnechea: muestreo del 26/11/2026</a></li>
 <li><a href="https://snifa.sma.gob.cl/General/Descargar/2071300009351#page=10" target="_blank" rel="noopener noreferrer">Reporte a la SMA: resultados del 03/12/2026, tabla 6</a></li>
 <li><a href="https://snifa.sma.gob.cl/General/Descargar/2071300009351#page=8" target="_blank" rel="noopener noreferrer">Coordenadas CEA, tabla 3</a></li>
+<li><a href="https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536" target="_blank" rel="noopener noreferrer">SMA / SNIFA: expediente MP-016-2026</a> — anexos del 03/12/2026 (documento 10) y 17/12/2026 (documento 36); este último incluye la planilla <em>FormatoSMA_Agua superficial2026_complementaria.xlsx</em>, hoja DatosMonitoreo. También contiene los reportes de las demás campañas incorporadas.</li>
+<li><a href="https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/" target="_blank" rel="noopener noreferrer">DGA: informes del Laboratorio Ambiental</a> — resultados históricos recuperados del archivo resultados-informes.csv (2024–2026).</li>
 <li><a href="https://snifa.sma.gob.cl/" target="_blank" rel="noopener noreferrer">Sistema Nacional de Información de Fiscalización Ambiental (SNIFA)</a></li>
 <li><a href="https://radiojgm.uchile.cl/wp-content/uploads/2021/12/NCh1333-1978_Mod-1987.pdf#page=8" target="_blank" rel="noopener noreferrer">NCh 1333: referencia para riego</a></li>
 <li><a href="https://github.com/LuisIgnacioFigueroa/mapocho-calidad-agua-2026" target="_blank" rel="noopener noreferrer">Figuras, metodología y documentación en GitHub</a></li>
-<li><a href="datos/datos_mediciones.json" download>Descargar base de mediciones (JSON)</a></li>
+<li><button class="text-btn" id="download-base" disabled>Descargar base completa de mediciones (JSON)</button></li>
 </ul>
-<p class="note">Los enlaces específicos se muestran en el detalle cuando la fuente contiene una URL pública; los certificados o archivos sin URL se identifican por su denominación e informe. Las referencias utilizadas son exclusivamente las incorporadas en la base auditada; los parámetros sin referencia incorporada no se clasifican.</p>
+<p class="note">El detalle de cada determinación identifica su fuente y, cuando está disponible, el informe, el archivo, la hoja o la fila de origen. Para los anexos sin enlace individual, consulta el expediente correspondiente. Las referencias para riego empleadas son las previamente incorporadas a la base; los parámetros sin referencia comparable no se clasifican respecto de ella.</p>
 </details>
-<footer class="note">Los resultados son históricos, no representan necesariamente las condiciones actuales del agua y no constituyen una evaluación de potabilidad, toxicidad o riesgo sanitario.<p id="version"></p></footer>
+<footer class="note">Las mediciones corresponden a las fechas y estaciones de muestreo identificadas y se presentan con fines de consulta, análisis y divulgación científica. La interpretación técnica integral de los resultados corresponde a especialistas de las disciplinas pertinentes, mientras que la definición y adopción de medidas ambientales y sanitarias compete a las autoridades y organismos públicos responsables.<p id="version"></p></footer>
 </aside>
 </div>
 
 <dialog id="figures-dialog" aria-labelledby="figures-title" aria-describedby="figures-description">
 <header class="figure-header">
 <div><h2 id="figures-title">Figuras del análisis científico</h2>
-<p id="figures-description">Cuenca del río Mapocho, 2026 · 7 figuras principales y 2 suplementarias. Selecciona una imagen para ampliarla.</p></div>
+<p id="figures-description">7 figuras principales y 2 suplementarias del informe del 25/12/2026; conservan sus periodos originales de análisis. Selecciona una imagen para ampliarla.</p></div>
 <form method="dialog"><button type="submit" class="btn" id="figures-close" autofocus>Cerrar</button></form>
 </header>
 <div class="figure-content">
@@ -400,8 +407,13 @@ document.addEventListener("DOMContentLoaded", async () => {
  const sort = (a,b) => String(a).localeCompare(String(b),"es",{numeric:true});
  const unique = arr => [...new Set(arr)].filter(v=>v!==null&&v!==undefined&&v!=="");
  const matrixLabel = x => ({"agua_superficial":"Agua superficial","agua_superficial_probable":"Agua superficial probable"}[x]||x||"No informada");
- const chemical = {Ag:"Plata",Al:"Aluminio",As:"Arsénico",Ca:"Calcio",Cd:"Cadmio",Co:"Cobalto",Cr:"Cromo",Cu:"Cobre",Fe:"Hierro",Hg:"Mercurio",K:"Potasio",Mg:"Magnesio",Mn:"Manganeso",Mo:"Molibdeno",Na:"Sodio",Ni:"Níquel",Pb:"Plomo",Se:"Selenio",Zn:"Zinc"};
- const direct = {alcalinidad_total:"Alcalinidad total",cloruro:"Cloruro",conductividad:"Conductividad",fosfato_como_P:"Fosfato como P",fosfato_unidad_pendiente:"Fosfato (unidad pendiente)",nitrato_como_N:"Nitrato como N",nitrato_unidad_pendiente:"Nitrato (unidad pendiente)",oxigeno_disuelto:"Oxígeno disuelto",pH_laboratorio:"pH de laboratorio",pH_terreno:"pH de terreno",pH_tipo_no_indicado:"pH (tipo no indicado)",potencial_redox:"Potencial redox",saturacion_oxigeno:"Saturación de oxígeno",solidos_disueltos_totales:"Sólidos disueltos totales",sulfato:"Sulfato",sulfato_unidad_pendiente:"Sulfato (unidad pendiente)",temperatura:"Temperatura",turbiedad:"Turbiedad"};
+ const chemical = {Ag:"Plata",Al:"Aluminio",As:"Arsénico",Ca:"Calcio",Cd:"Cadmio",Co:"Cobalto",Cr:"Cromo",Cu:"Cobre",Fe:"Hierro",Hg:"Mercurio",K:"Potasio",Mg:"Magnesio",Mn:"Manganeso",Mo:"Molibdeno",Na:"Sodio",Ni:"Níquel",Pb:"Plomo",Se:"Selenio",Zn:"Zinc",Ba:"Bario",Be:"Berilio",Li:"Litio",P:"Fósforo",Sb:"Antimonio",V:"Vanadio"};
+ const direct = {DBO5:"Demanda bioquímica de oxígeno (5 días)",alcalinidad_total_como_CaCO3:"Alcalinidad total como CaCO₃",bicarbonato:"Bicarbonato",carbonato:"Carbonato",cianuro_total:"Cianuro total",coliformes_fecales:"Coliformes fecales",conductividad_laboratorio:"Conductividad (laboratorio)",fluoruro:"Fluoruro",hidrocarburos_fijos:"Hidrocarburos fijos",hidrocarburos_totales:"Hidrocarburos totales",hidroxidos:"Hidróxidos",nitrato_base_no_especificada:"Nitrato (base no especificada)",nitrito_base_no_especificada:"Nitrito (base no especificada)",nitrogeno_total_kjeldahl:"Nitrógeno total Kjeldahl",potencial_redox_laboratorio:"Potencial redox (laboratorio)",sodio_porcentual:"Sodio porcentual",solidos_disueltos_totales_laboratorio:"Sólidos disueltos totales (laboratorio)",solidos_sedimentables_laboratorio:"Sólidos sedimentables (laboratorio)",solidos_sedimentables_terreno:"Sólidos sedimentables (terreno)",solidos_suspendidos_totales:"Sólidos suspendidos totales",sulfuro:"Sulfuro",temperatura_laboratorio:"Temperatura (laboratorio)",tetracloroeteno:"Tetracloroeteno",triclorometano:"Triclorometano",alcalinidad_total:"Alcalinidad total",cloruro:"Cloruro",conductividad:"Conductividad",fosfato_como_P:"Fosfato como P",fosfato_unidad_pendiente:"Fosfato (unidad pendiente)",nitrato_como_N:"Nitrato como N",nitrato_unidad_pendiente:"Nitrato (unidad pendiente)",oxigeno_disuelto:"Oxígeno disuelto",pH_laboratorio:"pH de laboratorio",pH_terreno:"pH de terreno",pH_tipo_no_indicado:"pH (tipo no indicado)",potencial_redox:"Potencial redox",saturacion_oxigeno:"Saturación de oxígeno",solidos_disueltos_totales:"Sólidos disueltos totales",sulfato:"Sulfato",sulfato_unidad_pendiente:"Sulfato (unidad pendiente)",temperatura:"Temperatura",turbiedad:"Turbiedad"};
+ const PLAN="resultado_planilla_titular_presentada_SMA_sin_cotejo_individual";
+ const isPlan=r=>r.nivel_evidencia===PLAN;
+ const evidenceText=r=>({[PLAN]:"Planilla histórica del titular · sin cotejo individual",registro_con_certificado_en_anexos_SMA:"Certificado cotejado en anexos SMA",resultado_en_csv_de_informes:"Resultado en CSV de informes DGA",reporte_titular_en_SMA:"Reporte del titular ante SMA",publicacion_municipal:"Publicación municipal",publicacion_GORE:"Publicación GORE",secundaria:"Fuente secundaria"}[r.nivel_evidencia]||r.nivel_evidencia||"No informado");
+ const evidenceTag=r=>'<span class="evidence-tag'+(isPlan(r)?' evidence-plan':'')+'">'+esc(evidenceText(r))+'</span>';
+ function evidenceSummary(rows){const p=rows.filter(isPlan).length,c=rows.filter(r=>r.nivel_evidencia==="registro_con_certificado_en_anexos_SMA").length;return rows.length?'<div class="evidence-distinction">'+intFmt(p)+' planilla sin cotejo individual · '+intFmt(c)+' certificado cotejado'+(rows.length-p-c?' · '+intFmt(rows.length-p-c)+' otras fuentes identificadas':'')+'.</div>':'';}
  function paramName(p){if(direct[p])return direct[p];const [el,...rest]=p.split("_");return (chemical[el]||el)+({"total":" total","disuelto":el==="Ag"?" disuelta":" disuelto","fraccion_no_indicada":" (fracción no indicada)"}[rest.join("_")]||"");}
  const paramKey = r => JSON.stringify([r.parametro_homologado,r.unidad_homologada ?? null]);
  const paramLabel = (p,u) => paramName(p)+(u?" · "+u:" · unidad pendiente");
@@ -426,7 +438,7 @@ document.addEventListener("DOMContentLoaded", async () => {
  }
  function safeLink(url){try{const u=new URL(url);return ["http:","https:"].includes(u.protocol)?u.href:null}catch{return null}}
  function linkSource(r){const u=safeLink(r.fuente_documental);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Consultar fuente original</a>':esc(r.fuente_documental||"No informada");}
- const fixedRadius = r => !r.unidad_homologada || /^pH_/.test(r.parametro_homologado)||["temperatura","potencial_redox"].includes(r.parametro_homologado);
+ const fixedRadius = r => !r.unidad_homologada || /^pH_/.test(r.parametro_homologado)||/^(temperatura|potencial_redox)(_|$)/.test(r.parametro_homologado);
  let mapa=null,capa=null,labels=null,positions=[],selected=[],rowsByID=new Map(),stationByID=new Map(),paramByKey=new Map(),all=[],stations=[],params=[],meta={},selectedTab="results",mapTilesFailed=false,labelsData=[],ready=false,chartModels=[];
  const selectedStations=new Set(),selectedParams=new Set(),excludedDates=new Set(),excludedRecords=new Set();
  const PALETTE=["#2c6b79","#b2503b","#77639c","#ae7629","#457b55","#5b6d99","#a34b70","#5b7379","#846039","#2e8790","#705f39","#43577d","#934535","#3c793d","#196d9c","#a14b96","#6c4b25","#4e6762","#7d5c85","#8b5c69"];
@@ -473,14 +485,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   mapMessage("");
  } catch(error){console.warn(error);mapMessage("La cartografía no está disponible. Puedes consultar los resultados y construir gráficos con los selectores.");}
  const coord = s => s&&s.apto_mapa_estacion===true&&valid(s.latitud_estacion_web)&&valid(s.longitud_estacion_web)&&Math.abs(s.latitud_estacion_web)<=90&&Math.abs(s.longitud_estacion_web)<=180;
- const geo = r => r.apto_mapa_integrado===true&&coord(stationByID.get(r.id_estacion_web));
- async function load(name){const res=await fetch("datos/"+name);if(!res.ok)throw Error(name+": HTTP "+res.status);return res.json();}
+ const geo = r => r.apto_mapa_integrado===true&&coord(stationByID.get(r.id_estacion_web))&&valid(r.latitud_mapa)&&valid(r.longitud_mapa)&&Math.abs(r.latitud_mapa)<=90&&Math.abs(r.longitud_mapa)<=180;
+ async function load(name,revision){
+  const url="datos/"+name+"?v="+encodeURIComponent(revision);
+  const res=await fetch(url,{cache:"no-store"});
+  if(!res.ok)throw Error(name+": HTTP "+res.status);
+  return res.json();
+ }
  function audit(){
   if(!Array.isArray(all)||!Array.isArray(stations)||!Array.isArray(params))throw Error("Estructura JSON inválida");
   if(new Set(all.map(r=>r.id_registro)).size!==all.length||stationByID.size!==stations.length||paramByKey.size!==params.length)throw Error("Identificadores duplicados");
   if(all.some(r=>!stationByID.has(r.id_estacion_web)||!paramByKey.has(paramKey(r))))throw Error("Registros sin catálogo");
   if(all.some(r=>r.apto_mapa_integrado===true&&!geo(r)))throw Error("Registro cartográfico sin estación válida");
   if(all.length!==meta.determinaciones||stations.length!==meta.identidades_estaciones||stations.filter(coord).length!==meta.estaciones_georreferenciadas||all.filter(geo).length!==meta.determinaciones_georreferenciadas||new Set(all.map(r=>r.parametro_homologado)).size!==meta.parametros)throw Error("Metadatos no coinciden con las bases");
+  if(all.filter(isPlan).length!==meta.niveles_evidencia[PLAN])throw Error("Cobertura de evidencia no coincide");
  }
  function setOptions(id,options,preferred,defaultValue){
   const el=$(id);const old=preferred===undefined?el.value:preferred;
@@ -490,12 +508,13 @@ document.addEventListener("DOMContentLoaded", async () => {
  }
  const opts = values => values.map(v=>[v,v]);
  function filteredBase(){
-  return all.filter(r=>(!$("sector").value||r.sector_hidrografico===$("sector").value)&&(!$("source").value||r.base_origen===$("source").value)&&(!$("matrix").value||r.matriz_clasificada===$("matrix").value));
+  return all.filter(r=>($("include-plan").checked||!isPlan(r))&&(!$("sector").value||r.sector_hidrografico===$("sector").value)&&(!$("source").value||r.base_origen===$("source").value)&&(!$("matrix").value||r.matriz_clasificada===$("matrix").value));
  }
  function renderCoverage(){
   $("coverage").innerHTML=[["determinaciones","Determinaciones"],["identidades_estaciones","Identidades de monitoreo"],["estaciones_georreferenciadas","Estaciones en el mapa"],["parametros","Parámetros"]].map(([k,label])=>'<div><strong>'+esc(intFmt(meta[k]))+'</strong><span>'+esc(label)+'</span></div>').join("")+'<span class="dates">Muestreos: '+fecha(meta.primera_fecha_muestreo)+' – '+fecha(meta.ultima_fecha_muestreo)+'</span>';
   $("scope").textContent=meta.alcance+" "+meta.cartografia;
-  $("version").textContent="Versión de datos "+meta.version_datos+" · Interfaz 3.1 · Último muestreo: "+fecha(meta.ultima_fecha_muestreo)+".";
+  $("evidence-coverage").textContent=intFmt(meta.niveles_evidencia[PLAN])+" de "+intFmt(meta.determinaciones)+" determinaciones corresponden a planillas del titular con auditoría estructural, sin cotejo individual. Puedes excluirlas de ambas vistas.";
+  $("version").textContent="Versión de datos "+meta.version_datos+" · Interfaz 3.2 · Última actualización: "+fecha(meta.fecha_revision_fuente)+" · Último muestreo incorporado: "+fecha(meta.ultima_fecha_muestreo)+".";
  }
  function renderSummary(){
   const e=$("selection-summary");e.hidden=false;
@@ -505,25 +524,25 @@ document.addEventListener("DOMContentLoaded", async () => {
   e.innerHTML='<strong>'+esc(p?paramLabel(p.parametro_homologado,p.unidad_homologada):"Sin resultados")+'</strong><div class="summary-grid"><div><b>'+n+'</b>Registros</div><div><b>'+sites+'</b>Identidades</div><div><b>'+mapSites+'</b>En mapa</div></div>'+
   '<div>'+geoCount+' de '+n+' determinaciones con coordenadas utilizables.</div>'+
   (p&&valid(p.Referencia_nch1333)?'<div>Referencia para riego: <b>'+fmt(p.Referencia_nch1333)+' mg/L (1×)</b> · '+exceeds+' superaciones cuantificadas.</div>':'<div>Sin referencia incorporada para este parámetro y unidad.</div>')+
-  '<div>'+cens+' censuradas · '+noVal+' sin valor reportado.</div>'+
+  '<div>'+cens+' censuradas · '+noVal+' sin valor reportado.</div>'+evidenceSummary(selected)+
   (probable?'<div class="warning">'+probable+' de matriz probable; comparación exploratoria cuando corresponde.</div>':'')+
   (p&&!p.unidad_homologada?'<div class="warning">Unidad pendiente de confirmación. Se conserva el registro original; no se grafica su magnitud.</div>':'')+
   (n&&geoCount===0?'<div class="warning">Sin coordenadas utilizables en esta selección; consultar la tabla.</div>':'');
  }
  function renderTable(){
   const mode=$("mode").value;
-  $("rows").innerHTML=selected.length?selected.map(r=>'<tr><td><button class="row-button" data-detail="'+esc(r.id_registro)+'">'+esc(r.etiqueta_selector)+'</button><span class="data-meta">'+esc(r.red_monitoreo)+' · '+esc(matrixLabel(r.matriz_clasificada))+'</span><span class="data-meta">'+esc(r.hora_muestreo||"Hora no informada")+' · '+esc(r.informe_laboratorio||"Informe no informado")+'</span>'+(!geo(r)?'<span class="data-meta">Sin marcador geográfico</span>':'')+(r.advertencia_geografica?'<span class="data-meta warning">'+esc(r.advertencia_geografica)+'</span>':'')+'</td><td><strong>'+esc(resultText(r,mode))+'</strong>'+(mode==="factor"?'<span class="data-meta">'+esc(resultText(r,"raw"))+'</span>':'')+'<span class="result-status" style="color:'+stateColor(r)+'">'+esc(stateText(r))+'</span><span class="data-meta">'+esc(r.base_origen)+'</span></td></tr>').join(""):'<tr><td colspan="2">No hay determinaciones para esta selección.</td></tr>';
+  $("rows").innerHTML=selected.length?selected.map(r=>'<tr><td><button class="row-button" data-detail="'+esc(r.id_registro)+'">'+esc(r.etiqueta_selector)+'</button><span class="data-meta">'+esc(r.red_monitoreo)+' · '+esc(matrixLabel(r.matriz_clasificada))+'</span><span class="data-meta">'+esc(r.hora_muestreo||"Hora no informada")+' · '+esc(r.informe_laboratorio||"Informe no informado")+'</span>'+evidenceTag(r)+(!geo(r)?'<span class="data-meta">Sin marcador geográfico</span>':'')+(r.advertencia_geografica?'<span class="data-meta warning">'+esc(r.advertencia_geografica)+'</span>':'')+'</td><td><strong>'+esc(resultText(r,mode))+'</strong>'+(mode==="factor"?'<span class="data-meta">'+esc(resultText(r,"raw"))+'</span>':'')+'<span class="result-status" style="color:'+stateColor(r)+'">'+esc(stateText(r))+'</span><span class="data-meta">'+esc(r.base_origen)+'</span></td></tr>').join(""):'<tr><td colspan="2">No hay determinaciones para esta selección.</td></tr>';
   $("detail-panel").hidden=true;
  }
  function detail(id){
   const r=rowsByID.get(id);if(!r)return;
   const fields=[
-   ["Registro",r.id_registro],["Estación",r.etiqueta_selector],["Fecha de muestreo",fecha(r.fecha_muestreo)],["Hora",r.hora_muestreo],["Parámetro",paramName(r.parametro_homologado)],["Resultado",resultText(r)],["Resultado original",r.resultado_original],["Unidad homologada",r.unidad_homologada],["Estado de unidad",r.estado_unidad],["Fracción",r.fraccion],["Estado analítico",r.estado_resultado_analitico],["Referencia",hasRef(r)?fmt(r.referencia_nch1333)+" mg/L":null],["Factor",hasRef(r)?resultText(r,"factor"):null],["Comparación",stateText(r)],["Alcance",r.alcance_comparacion_referencia],["Matriz",matrixLabel(r.matriz_clasificada)],["Tipo de cuerpo",r.tipo_cuerpo_agua],["Laboratorio",r.laboratorio],["Método analítico",r.metodo_analitico],["Informe",r.informe_laboratorio],["Muestra",r.id_muestra_origen],["Fecha documento",fecha(r.fecha_documento)],["Fecha publicación",fecha(r.fecha_publicacion_documento)],["Fuente",r.base_origen],["Referencia documental",r.referencia_documental],["Nivel de evidencia",r.nivel_evidencia],["Verificación valor",r.verificacion_valor],["Tipo de coordenada del registro",r.tipo_coordenada_mapa],["Advertencia geográfica",r.advertencia_geografica]
+   ["Registro",r.id_registro],["Estación",r.etiqueta_selector],["Fecha de muestreo",fecha(r.fecha_muestreo)],["Hora",r.hora_muestreo],["Parámetro",paramName(r.parametro_homologado)],["Resultado",resultText(r)],["Resultado original",r.resultado_original],["Unidad homologada",r.unidad_homologada],["Estado de unidad",r.estado_unidad],["Fracción",r.fraccion],["Estado analítico",r.estado_resultado_analitico],["Referencia",hasRef(r)?fmt(r.referencia_nch1333)+" mg/L":null],["Factor",hasRef(r)?resultText(r,"factor"):null],["Comparación",stateText(r)],["Alcance",r.alcance_comparacion_referencia],["Matriz",matrixLabel(r.matriz_clasificada)],["Tipo de cuerpo",r.tipo_cuerpo_agua],["Laboratorio",r.laboratorio],["Método analítico",r.metodo_analitico],["Informe",r.informe_laboratorio],["Muestra",r.id_muestra_origen],["Fecha documento",fecha(r.fecha_documento)],["Fecha publicación",fecha(r.fecha_publicacion_documento)],["Fuente",r.base_origen],["Referencia documental",r.referencia_documental],["Nivel de evidencia",evidenceText(r)],["Verificación valor",r.verificacion_valor],["Archivo de origen",r.archivo_origen],["Anexo",r.archivo_zip],["Planilla",r.archivo_planilla],["Hoja / fila",[r.hoja_planilla,r.fila_planilla].filter(v=>v!=null).join(" / ")||null],["Certificado",r.archivo_certificado_lab],["Informe de terreno",r.informe_terreno],["Auditoría",r.notas_auditoria],["Tipo de coordenada del registro",r.tipo_coordenada_mapa],["Advertencia geográfica",r.advertencia_geografica]
   ];
   const panel=$("detail-panel");panel.innerHTML='<button class="close" aria-label="Cerrar detalle" data-close>×</button><h2>Detalle de la determinación</h2><dl class="detail-list">'+fields.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v??"No informado")+'</dd>').join("")+'</dl><p>'+linkSource(r)+'</p><button class="btn" data-history="'+esc(r.id_estacion_web)+'">Ver evolución de esta estación</button>';panel.hidden=false;panel.scrollIntoView({block:"nearest",behavior:"smooth"});
  }
  function popup(rows,s){
-  return '<div class="popup-detail"><h3>'+esc(s.etiqueta_selector)+'</h3><p>'+fecha(rows[0].fecha_muestreo)+' · '+esc(s.tipo_coordenada_estacion_web)+'</p>'+rows.map(r=>'<hr><p><b>'+esc(resultText(r,$("mode").value))+'</b>'+(hasRef(r)&&$("mode").value==="raw"?' · '+esc(resultText(r,"factor"))+' referencia para riego':'')+' · '+esc(stateText(r))+'</p><p>'+esc(matrixLabel(r.matriz_clasificada))+' · '+esc(r.informe_laboratorio||"Informe no informado")+'</p>'+(r.advertencia_geografica?'<p class="warning">'+esc(r.advertencia_geografica)+'</p>':'')+'<p>'+linkSource(r)+'</p><button class="btn" data-detail="'+esc(r.id_registro)+'">Detalle de la medición</button>').join("")+'<hr><button class="btn primary" data-history="'+esc(s.id_estacion_web)+'">Ver evolución temporal</button></div>';
+  return '<div class="popup-detail"><h3>'+esc(s.etiqueta_selector)+'</h3><p>'+fecha(rows[0].fecha_muestreo)+' · '+esc(rows[0].tipo_coordenada_mapa)+'</p>'+rows.map(r=>'<hr><p><b>'+esc(resultText(r,$("mode").value))+'</b>'+(hasRef(r)&&$("mode").value==="raw"?' · '+esc(resultText(r,"factor"))+' referencia para riego':'')+' · '+esc(stateText(r))+'</p><p>'+esc(matrixLabel(r.matriz_clasificada))+' · '+esc(r.informe_laboratorio||"Informe no informado")+'</p>'+evidenceTag(r)+(r.advertencia_geografica?'<p class="warning">'+esc(r.advertencia_geografica)+'</p>':'')+'<p>'+linkSource(r)+'</p><button class="btn" data-detail="'+esc(r.id_registro)+'">Detalle de la medición</button>').join("")+'<hr><button class="btn primary" data-history="'+esc(s.id_estacion_web)+'">Ver evolución temporal</button></div>';
  }
  function paramOptions(keys){return params.filter(p=>keys.has(paramKey(p))).sort((a,b)=>sort(paramLabel(a.parametro_homologado,a.unidad_homologada),paramLabel(b.parametro_homologado,b.unidad_homologada))).map(p=>[paramKey(p),paramLabel(p.parametro_homologado,p.unidad_homologada)]);}
  function updateCampaignOptions({parameter,date}={}){
@@ -594,11 +613,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   if(!mapa||!capa){$("center-map").disabled=true;return;}
   capa.clearLayers();labels.clearLayers();
   const groups=new Map(),mode=$("mode").value;
-  for(const r of selected.filter(geo)){if(!groups.has(r.id_estacion_web))groups.set(r.id_estacion_web,[]);groups.get(r.id_estacion_web).push(r);}
+  for(const r of selected.filter(geo)){const k=JSON.stringify([r.id_estacion_web,r.latitud_mapa,r.longitud_mapa]);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r);}
   const max=Math.max(0,...selected.filter(geo).filter(interpreted).map(r=>viewValue(r,mode)).filter(valid).map(n=>Math.max(0,n)));
-  for(const [id,rs] of groups){
-   const s=stationByID.get(id),pos=[s.latitud_estacion_web,s.longitud_estacion_web];positions.push(pos);
-   const allRows=selected.filter(r=>r.id_estacion_web===id);
+  for(const [key,rs] of groups){
+   const id=rs[0].id_estacion_web,s=stationByID.get(id),pos=[rs[0].latitud_mapa,rs[0].longitud_mapa];positions.push(pos);
+   const allRows=rs,planOnly=rs.every(isPlan);
    const known=rs.filter(r=>valid(viewValue(r,mode))),r=known[0]||rs[0];let marker;
    const superados=rs.filter(x=>interpreted(x)&&x.estado_comparacion==="Superación cuantificada"&&valid(x.factor_nch1333));
    if(superados.length){
@@ -609,14 +628,14 @@ document.addEventListener("DOMContentLoaded", async () => {
    }
    if(known.length>1){
     const border=superados.length?RUST:GRAY;
-    marker=L.marker(pos,{icon:L.divIcon({className:"",html:'<div class="marker-group" style="border-color:'+border+';color:'+border+'">'+known.length+'</div>',iconSize:[24,24],iconAnchor:[12,12]})});
+    marker=L.marker(pos,{icon:L.divIcon({className:"",html:'<div class="marker-group'+(planOnly?' marker-plan':'')+'" style="border-color:'+border+';color:'+border+'">'+known.length+'</div>',iconSize:[24,24],iconAnchor:[12,12]})});
    }else if(censored(r)&&valid(viewValue(r,mode))){
-    marker=L.marker(pos,{icon:L.divIcon({className:"marker-triangle",html:'<span style="color:'+stateColor(r)+'">▽</span>',iconSize:[20,20],iconAnchor:[10,10]})});
+    marker=L.marker(pos,{icon:L.divIcon({className:"marker-triangle"+(planOnly?" marker-plan":""),html:'<span style="color:'+stateColor(r)+'">▽</span>',iconSize:[20,20],iconAnchor:[10,10]})});
    }else{
     const n=viewValue(r,mode),has=interpreted(r)&&valid(n),radius=groups.size===1?7:has&&!fixedRadius(r)&&max>0?4.5+5.5*Math.sqrt(Math.max(n,0)/max):6;
-    marker=L.circleMarker(pos,{radius,color:has?stateColor(r):GRAY,fillColor:has?stateColor(r):"#fff",fillOpacity:has?.73:0,weight:1.5});
+    marker=L.circleMarker(pos,{radius,color:has?stateColor(r):GRAY,fillColor:has?stateColor(r):"#fff",fillOpacity:has?(planOnly?.42:.73):0,weight:1.5,dashArray:planOnly?"3 3":undefined});
    }
-   marker.bindTooltip(esc(s.etiqueta_selector)+": "+esc(known.length>1?known.length+" resultados":resultText(r,mode)),{direction:"top"}).bindPopup(popup(allRows,s),{maxWidth:330}).addTo(capa);
+   marker.bindTooltip(esc(s.etiqueta_selector)+": "+esc(known.length>1?known.length+" resultados":resultText(r,mode))+" · "+esc(planOnly?"Planilla sin cotejo individual":rs.some(isPlan)?"Respaldo mixto":evidenceText(r)),{direction:"top"}).bindPopup(popup(allRows,s),{maxWidth:330}).addTo(capa);
   }
   $("center-map").disabled=!positions.length;
   mapMessage(positions.length?(mapTilesFailed?"No se pudo cargar el fondo OpenStreetMap. Los resultados permanecen disponibles.":""):"Esta selección no tiene coordenadas utilizables. Consulta la tabla.");
@@ -764,10 +783,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   if(!historyRows.length){$("charts").replaceChildren();chartModels=[];return;}
   const mode=$("history-mode").value,missingRef=mode==="factor"?historyIncluded.filter(r=>!hasRef(r)).length:0;
   const excluded=historyRows.length-historyIncluded.length,dates=unique(historyIncluded.map(r=>r.fecha_muestreo)).length;
-  $("history-summary").innerHTML='<div class="summary-grid"><div><b>'+historyIncluded.length+'</b>Determinaciones incluidas</div><div><b>'+new Set(historyIncluded.map(r=>r.id_estacion_web)).size+'</b>Estaciones con datos</div><div><b>'+dates+'</b>Fechas</div></div>'+(excluded?'<div>'+excluded+' determinaciones omitidas por elección del usuario; siguen en la base.</div>':"")+(missingRef?'<div class="warning">'+missingRef+' resultados sin referencia no se grafican como factores; permanecen en la tabla y en la descarga.</div>':"")+(mode==="factor"?'<div class="note">1× referencia para riego. Los factores no representan equivalencias de toxicidad ni riesgo.</div>':"");
+  $("history-summary").innerHTML='<div class="summary-grid"><div><b>'+historyIncluded.length+'</b>Determinaciones incluidas</div><div><b>'+new Set(historyIncluded.map(r=>r.id_estacion_web)).size+'</b>Estaciones con datos</div><div><b>'+dates+'</b>Fechas</div></div>'+(excluded?'<div>'+excluded+' determinaciones omitidas por elección del usuario; siguen en la base.</div>':"")+(missingRef?'<div class="warning">'+missingRef+' resultados sin referencia no se grafican como factores; permanecen en la tabla y en la descarga.</div>':"")+(mode==="factor"?'<div class="note">1× referencia para riego. Los factores no representan equivalencias de toxicidad ni riesgo.</div>':"")+evidenceSummary(historyIncluded);
   $("history-data-title").textContent="Determinaciones de la selección ("+historyIncluded.length+" de "+historyRows.length+")";
   $("download-data").disabled=!historyIncluded.length;$("restore-points").disabled=!excludedRecords.size;
-  $("history-points").innerHTML='<table><thead><tr><th>Incluir</th><th>Fecha · estación</th><th>Parámetro y resultado</th></tr></thead><tbody>'+historyRows.map(r=>'<tr class="'+(excludedRecords.has(r.id_registro)?"excluded":"")+'"><td><input class="point-check" aria-label="Incluir '+esc(r.id_registro)+'" type="checkbox" data-include-record="'+esc(r.id_registro)+'" '+(!excludedRecords.has(r.id_registro)?"checked":"")+'></td><td><button class="row-button" data-detail="'+esc(r.id_registro)+'">'+fecha(r.fecha_muestreo)+' · '+esc(r.etiqueta_selector)+'</button><span class="data-meta">'+esc(r.hora_muestreo||"")+' · '+esc(r.informe_laboratorio||"")+'</span><span class="data-meta">'+esc(r.base_origen)+'</span></td><td><strong>'+esc(paramName(r.parametro_homologado))+'</strong><span class="data-meta">'+esc(resultText(r,mode))+(mode==="factor"?" · "+esc(resultText(r)):"")+'</span><span class="data-meta">'+esc(stateText(r))+'</span></td></tr>').join("")+'</tbody></table>';
+  $("history-points").innerHTML='<table><thead><tr><th>Incluir</th><th>Fecha · estación</th><th>Parámetro y resultado</th></tr></thead><tbody>'+historyRows.map(r=>'<tr class="'+(excludedRecords.has(r.id_registro)?"excluded":"")+'"><td><input class="point-check" aria-label="Incluir '+esc(r.id_registro)+'" type="checkbox" data-include-record="'+esc(r.id_registro)+'" '+(!excludedRecords.has(r.id_registro)?"checked":"")+'></td><td><button class="row-button" data-detail="'+esc(r.id_registro)+'">'+fecha(r.fecha_muestreo)+' · '+esc(r.etiqueta_selector)+'</button><span class="data-meta">'+esc(r.hora_muestreo||"")+' · '+esc(r.informe_laboratorio||"")+'</span><span class="data-meta">'+esc(r.base_origen)+'</span>'+evidenceTag(r)+'</td><td><strong>'+esc(paramName(r.parametro_homologado))+'</strong><span class="data-meta">'+esc(resultText(r,mode))+(mode==="factor"?" · "+esc(resultText(r)):"")+'</span><span class="data-meta">'+esc(stateText(r))+'</span></td></tr>').join("")+'</tbody></table>';
   renderChartCards();
  }
  function drawCharts(){
@@ -784,7 +803,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const dpr=Math.max(1,window.devicePixelRatio||1),w=rect.width,h=rect.height||280;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
   const ctx=c.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.font="11px Arial";ctx.fillStyle=GRAY;m.markers=[];m.tip.hidden=true;
   const omitted=m.rows.length-series.length;
-  m.info.textContent="Símbolo lleno: cuantificado. Símbolo vacío con flecha hacia abajo: límite censurado. "+(refs.length?(mode==="factor"?"Línea discontinua: referencia para riego 1×. ":refs.length===1&&m.keys.length===1?"Línea discontinua: referencia para riego "+fmt(refs[0].value)+" "+m.unit+". ":"Líneas discontinuas: referencias para riego indicadas en la leyenda. "):"")+(campaign?"Campañas equidistantes, no proporcionales al tiempo.":"Fechas cronológicas.")+($("connect-series").checked?" Las líneas unen solo observaciones cuantificadas únicas de campañas consecutivas; no implican monitoreo continuo.":" Sin interpolación.")+(omitted?" "+omitted+" registro(s) sin magnitud representable en esta escala; permanecen en la tabla.":"");
+  m.info.textContent="Símbolo lleno: cuantificado. Símbolo vacío con flecha hacia abajo: límite censurado. "+(refs.length?(mode==="factor"?"Línea discontinua: referencia para riego 1×. ":refs.length===1&&m.keys.length===1?"Línea discontinua: referencia para riego "+fmt(refs[0].value)+" "+m.unit+". ":"Líneas discontinuas: referencias para riego indicadas en la leyenda. "):"")+(campaign?"Campañas equidistantes, no proporcionales al tiempo.":"Fechas cronológicas.")+($("connect-series").checked?" Las líneas unen solo observaciones cuantificadas únicas de campañas consecutivas del mismo nivel de evidencia; no implican monitoreo continuo.":" Sin interpolación.")+(omitted?" "+omitted+" registro(s) sin magnitud representable en esta escala; permanecen en la tabla.":"");
+  if(m.rows.some(isPlan))m.info.textContent+=" Símbolo atenuado: planilla histórica del titular sin cotejo individual. ";
   const positive=series.filter(d=>d.n>0).map(d=>d.n);
   if(!log&&positive.length>1&&Math.max(...positive)/Math.min(...positive)>=100)m.info.textContent+=" Para distinguir valores pequeños, prueba la escala logarítmica.";
   if(!series.length){ctx.fillText("Sin magnitudes representables en esta escala.",12,36);return;}
@@ -842,14 +862,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     for(const r of historyRows.filter(r=>m.seriesKey(r)===key&&(m.mode!=="factor"||hasRef(r)))){if(!group.has(r.fecha_muestreo))group.set(r.fecha_muestreo,[]);group.get(r.fecha_muestreo).push(r);}
     const points=series.filter(d=>d.key===key&&interpreted(d.r)&&group.get(d.r.fecha_muestreo)?.length===1).sort((a,b)=>a.time-b.time);
     ctx.lineWidth=1.5;ctx.strokeStyle=m.colors.get(key);ctx.globalAlpha=.72;
-    for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];if(fullDateIndex.get(b.r.fecha_muestreo)-fullDateIndex.get(a.r.fecha_muestreo)!==1)continue;ctx.beginPath();ctx.moveTo(X(a.time),Y(a.n));ctx.lineTo(X(b.time),Y(b.n));ctx.stroke();}
+    for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];if(fullDateIndex.get(b.r.fecha_muestreo)-fullDateIndex.get(a.r.fecha_muestreo)!==1||a.r.nivel_evidencia!==b.r.nivel_evidencia)continue;ctx.globalAlpha=isPlan(a.r)?.45:.72;ctx.beginPath();ctx.moveTo(X(a.time),Y(a.n));ctx.lineTo(X(b.time),Y(b.n));ctx.stroke();}
     ctx.globalAlpha=1;
    }
   }
   for(const d of series){
    const x=X(d.time),y=Y(d.n);m.markers.push({x,y,r:d.r});
    const s=shapeForStation(d.r.id_estacion_web);
-   drawSymbol(ctx,s,m.colors.get(d.key)||GRAY,x,y,s.number?8:5.9,censored(d.r));
+   ctx.save();if(isPlan(d.r))ctx.globalAlpha=.55;drawSymbol(ctx,s,m.colors.get(d.key)||GRAY,x,y,s.number?8:5.9,censored(d.r));ctx.restore();
   }
   c.setAttribute("aria-label",m.name+", escala "+(log?"logarítmica":"lineal")+", "+series.length+" observaciones. Tabla de valores y selección disponibles debajo.");
  }
@@ -861,7 +881,7 @@ document.addEventListener("DOMContentLoaded", async () => {
  function chartHover(ev,m){
   const points=nearestPoints(ev,m),tip=m.tip,box=m.canvas.getBoundingClientRect();
   if(!points.length){tip.hidden=true;return;}
-  tip.textContent=points.map(d=>stationName(d.r.id_estacion_web)+"\n"+fecha(d.r.fecha_muestreo)+" · "+paramName(d.r.parametro_homologado)+"\n"+resultText(d.r,m.mode)+(m.mode==="factor"?" ("+resultText(d.r)+")":"")+" · "+stateText(d.r)).join("\n\n");
+  tip.textContent=points.map(d=>stationName(d.r.id_estacion_web)+"\n"+fecha(d.r.fecha_muestreo)+" · "+paramName(d.r.parametro_homologado)+"\n"+resultText(d.r,m.mode)+(m.mode==="factor"?" ("+resultText(d.r)+")":"")+" · "+stateText(d.r)+"\n"+evidenceText(d.r)).join("\n\n");
   tip.hidden=false;tip.style.left="6px";tip.style.top="6px";
   tip.style.left=Math.max(5,Math.min(points[0].x+10,box.width-tip.offsetWidth-5))+"px";
   tip.style.top=Math.max(5,Math.min(points[0].y-tip.offsetHeight-10,box.height-tip.offsetHeight-5))+"px";
@@ -886,7 +906,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const out=document.createElement("canvas"),measure=out.getContext("2d");
   measure.font="11px Arial";
   function wrapLines(text,width){const lines=[];let s="";for(const word of String(text).split(/\s+/)){if(s&&measure.measureText(s+" "+word).width>width){lines.push(s);s=word;}else s+=(s?" ":"")+word;}if(s)lines.push(s);return lines;}
-  const info=[...wrapLines(m.info.textContent,baseWidth),...wrapLines("Datos auditados · Proyecto independiente Luis Ignacio Figueroa Gómez · Sin inferencia de riesgo sanitario.",baseWidth)];
+  const info=[...wrapLines(m.info.textContent,baseWidth),...wrapLines("Fuentes diferenciadas según su respaldo · Proyecto independiente Luis Ignacio Figueroa Gómez · Sin inferencia de riesgo sanitario.",baseWidth)];
   const lines=legendRows.map(r=>({...r,lines:r.header?[r.header]:wrapLines(r.text,baseWidth-26)}));
   const legendHeight=lines.reduce((sum,r)=>sum+r.lines.length*16+4,0);
   const h=40+m.canvas.clientHeight+legendHeight+info.length*16+32;
@@ -913,22 +933,34 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderSummary();renderTable();renderCampaignMap();
  }
  function reset(){
-  $("sector").value="";$("source").value="";$("matrix").value="";$("mode").value="raw";$("history-mode").value="raw";$("chart-scale").value="linear";$("chart-time").value="real";$("show-labels").checked=true;$("connect-series").checked=false;$("advanced").open=false;
+  $("include-plan").checked=true;$("sector").value="";$("source").value="";$("matrix").value="";$("mode").value="raw";$("history-mode").value="raw";$("chart-scale").value="linear";$("chart-time").value="real";$("show-labels").checked=true;$("connect-series").checked=false;$("advanced").open=false;
   $("date-from").value=meta.primera_fecha_muestreo;$("date-to").value=meta.ultima_fecha_muestreo;
   selectedStations.clear();selectedParams.clear();excludedDates.clear();excludedRecords.clear();stationShapes.clear();paramColors.clear();builderCollapsed=false;$("group-params").checked=true;
   updateCampaignOptions({parameter:JSON.stringify(["Mn_total","mg/L"]),date:meta.ultima_fecha_muestreo});
   setTab("results");
  }
  try {
-  [all,stations,params,meta]=await Promise.all(["datos_mediciones.json","catalogo_estaciones.json","catalogo_parametros.json","metadatos.json"].map(load));
+  meta=await load("metadatos.json",Date.now());
+  const revisionDatos=String(meta.version_datos);
+  [stations,params]=await Promise.all(["catalogo_estaciones.json","catalogo_parametros.json"].map(name=>load(name,revisionDatos)));
+  all=[];
+  for(const [i,name] of meta.archivos_mediciones.entries()){
+   $("status").textContent="Cargando datos · "+(i+1)+" de "+meta.archivos_mediciones.length+" archivos…";
+   const payload=await load(name,revisionDatos);
+   if(!Array.isArray(payload.columnas)||!Array.isArray(payload.filas))throw Error("Estructura inválida: "+name);
+   for(const fila of payload.filas){
+    if(fila.length!==payload.columnas.length)throw Error("Longitud de registro inválida: "+name);
+    const row={};for(let j=0;j<payload.columnas.length;j++)row[payload.columnas[j]]=fila[j];all.push(row);
+   }
+  }
   rowsByID=new Map(all.map(r=>[r.id_registro,r]));stationByID=new Map(stations.map(s=>[s.id_estacion_web,s]));paramByKey=new Map(params.map(p=>[paramKey(p),p]));
   audit();renderCoverage();
   setOptions("sector",[["","Todos los sectores"],...opts(unique(all.map(r=>r.sector_hidrografico)).sort(sort))],"","");
   setOptions("source",[["","Todas las fuentes"],...opts(unique(all.map(r=>r.base_origen)).sort(sort))],"","");
   setOptions("matrix",[["","Todas las matrices"],...unique(all.map(r=>r.matriz_clasificada)).sort(sort).map(v=>[v,matrixLabel(v)])],"","");
-  for(const id of ["reset","tab-results","tab-history"])$(id).disabled=false;
+  for(const id of ["reset","tab-results","tab-history","include-plan","download-base"])$(id).disabled=false;
   for(const id of ["date-from","date-to"]){$(id).min=meta.primera_fecha_muestreo;$(id).max=meta.ultima_fecha_muestreo;}
-  for(const id of ["sector","source","matrix"])$(id).addEventListener("change",()=>{updateCampaignOptions();if(selectedTab==="history")renderHistorical();else renderCampaign();});
+  for(const id of ["sector","source","matrix","include-plan"])$(id).addEventListener("change",()=>{updateCampaignOptions({parameter:$("parameter").value,date:$("date").value});if(selectedTab==="history")renderHistorical();else renderCampaign();});
   $("parameter").addEventListener("change",()=>{updateCampaignOptions();renderCampaign();});$("date").addEventListener("change",renderCampaign);$("mode").addEventListener("change",renderCampaign);
   $("show-labels").addEventListener("change",renderLabels);
   $("tab-results").addEventListener("click",()=>setTab("results"));$("tab-history").addEventListener("click",()=>setTab("history"));
@@ -945,7 +977,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("history-mode").addEventListener("change",()=>{if($("history-mode").value==="factor")$("chart-scale").value="log";renderHistorical();});
   $("group-params").addEventListener("change",renderChartCards);$("history-toggle").addEventListener("click",toggleBuilder);
   $("chart-scale").addEventListener("change",renderChartCards);$("chart-time").addEventListener("change",drawCharts);$("connect-series").addEventListener("change",drawCharts);
-  $("download-data").addEventListener("click",downloadData);$("restore-points").addEventListener("click",()=>{excludedRecords.clear();renderHistorical();});
+  $("download-base").addEventListener("click",()=>saveBlob(new Blob([JSON.stringify(all)],{type:"application/json;charset=utf-8"}),"Mapocho_mediciones_v2_4.json"));$("download-data").addEventListener("click",downloadData);$("restore-points").addEventListener("click",()=>{excludedRecords.clear();renderHistorical();});
   $("reset").addEventListener("click",reset);$("center-map").addEventListener("click",()=>fit());$("show-all-stations").addEventListener("click",()=>fit(true));
   document.addEventListener("change",ev=>{
    const el=ev.target;

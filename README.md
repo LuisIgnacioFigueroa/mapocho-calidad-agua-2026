@@ -2,7 +2,7 @@
 
 Proyecto independiente de análisis de datos y divulgación científica.
 
-**Autor:** Luis Ignacio Figueroa Gómez, Bioquímico.
+**Autor:** Luis Ignacio Figueroa Gómez, Bioquímico USACH.
 
 ## Visor interactivo
 
